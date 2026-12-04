@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consultation with Han's Agent AI — Primary Needs</title>
+  <title>Consulting with Han's Agent AI — Ekosistem Layanan & Konsultasi Terpadu</title>
+  <meta name="description" content="Portal Ekosistem Terpadu Consulting with Han's Agent AI oleh Raihan Cahtra Rizqy Prian Pratama: Prudential, Brighton Real Estate, Generation Academy, Tanur Muthmainnah, Nongkrong Academy, dan EXA.ID." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -13,569 +20,1687 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
-          boxShadow: {
-            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.06)',
-            'glow': '0 0 30px -5px rgba(16, 185, 129, 0.25)',
+          colors: {
+            brand: {
+              mint: '#1BD898',
+              teal: '#27B6C1',
+              navy: '#124060',
+              deep: '#071521',
+              gold: '#FDD315',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
           }
         }
       }
-    }
+    };
   </script>
-  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
+    /* Custom Glassmorphism & Smooth Scrollbar */
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
-    /* Subtle architectural dot grid */
-    .bg-dot-pattern {
-      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 24px 24px;
+
+    .glass-panel {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    .dark .bg-dot-pattern {
-      background-image: radial-gradient(#1e293b 1px, transparent 1px);
-      background-size: 24px 24px;
+
+    .dark .glass-card {
+      background: rgba(15, 36, 56, 0.62);
+      border: 1px solid rgba(39, 182, 193, 0.18);
+      box-shadow: 0 20px 45px -15px rgba(2, 10, 18, 0.7);
     }
-    /* Custom scrollbar for chat modal */
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(18, 64, 96, 0.1);
+      box-shadow: 0 18px 40px -15px rgba(18, 64, 96, 0.12);
+    }
+
+    .dark .glass-card:hover {
+      border-color: rgba(27, 216, 152, 0.45);
+      box-shadow: 0 24px 50px -12px rgba(27, 216, 152, 0.18);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(39, 182, 193, 0.5);
+      box-shadow: 0 24px 50px -12px rgba(39, 182, 193, 0.2);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #1BD898 0%, #27B6C1 55%, #FDD315 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .light .gradient-text {
+      background: linear-gradient(135deg, #0d9468 0%, #124060 65%, #1d8a94 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Ambient Mesh Grid */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(39, 182, 193, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 182, 193, 0.06) 1px, transparent 1px);
+    }
+
+    /* Game Canvas Styling */
+    #ecosystemGameCanvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Custom Scrollbar for AI Chat */
     .chat-scroll::-webkit-scrollbar {
-      width: 5px;
+      width: 6px;
     }
     .chat-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
     .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.35);
-      border-radius: 9999px;
+      background: rgba(39, 182, 193, 0.35);
+      border-radius: 999px;
     }
   </style>
-  <script>
-    // Apply saved theme immediately to prevent flash
-    if (localStorage.getItem('hans_ai_theme') === 'dark' || 
-       (!localStorage.getItem('hans_ai_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  </script>
 </head>
-<body class="bg-white dark:bg-[#090D16] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col justify-between transition-colors duration-300 relative overflow-x-hidden">
 
-  <!-- AMBIENT BACKGROUND DECORATION -->
-  <div class="fixed inset-0 bg-dot-pattern opacity-60 dark:opacity-50 pointer-events-none z-0"></div>
-  <div class="fixed top-[-120px] left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-gradient-to-r from-emerald-400/15 via-cyan-400/15 to-indigo-500/15 dark:from-emerald-500/10 dark:via-cyan-500/10 dark:to-indigo-500/15 blur-3xl rounded-full pointer-events-none z-0"></div>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#06111c] dark:text-slate-100 transition-colors duration-300 selection:bg-brand-mint selection:text-brand-deep">
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3">
-    <!-- Left Brand Pill -->
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-extrabold text-sm shadow-sm">
-        H<span class="text-emerald-400 dark:text-emerald-600">.</span>
-      </div>
-      <div class="leading-tight">
-        <span class="text-xs font-extrabold tracking-tight text-slate-900 dark:text-white block">HAN’S ECOSYSTEM</span>
-        <span class="text-[11px] text-slate-400 dark:text-slate-500 font-medium">AI Concierge Portal</span>
+  <!-- Ambient Background Glow Orbs -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-grid-pattern">
+    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-brand-mint/15 dark:bg-brand-mint/10 blur-3xl animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-brand-teal/15 dark:bg-brand-teal/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-brand-gold/10 dark:bg-brand-gold/5 blur-3xl"></div>
+  </div>
+
+  <!-- 1. TOP GLASS NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-panel bg-white/75 dark:bg-[#06111c]/80 border-b border-slate-200/70 dark:border-brand-teal/15 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-mint via-brand-teal to-brand-navy p-[2px] shadow-lg shadow-brand-mint/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full rounded-[14px] bg-white dark:bg-[#081826] flex items-center justify-center">
+            <svg class="w-6 h-6 text-brand-teal dark:text-brand-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
+              Consulting with <span class="text-brand-teal dark:text-brand-mint">Han's Agent AI</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-mint opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-mint"></span>
+            </span>
+            <span>AI System Online • v2.6</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/70 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-800">
+        <a href="#ai-router" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-teal dark:hover:text-brand-mint transition-all">
+          AI Routing
+        </a>
+        <a href="#ekosistem" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-teal dark:hover:text-brand-mint transition-all">
+          Ekosistem Layanan (6)
+        </a>
+        <a href="#mini-game" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-gold transition-all flex items-center gap-1.5">
+          <span>🎮</span> AI Quest Game
+        </a>
+        <a href="#konsultasi" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-teal dark:hover:text-brand-mint transition-all">
+          Konsultasi Cepat
+        </a>
+      </nav>
+
+      <!-- Right Actions: Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Terang/Gelap"
+          class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-brand-gold hover:scale-105 active:scale-95 transition-all">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-brand-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="#ekosistem"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/25 hover:brightness-105 active:scale-95 transition-all">
+          <span>Jelajahi Rumah</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Menu Navigasi"
+          class="lg:hidden p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Right Status & Theme Toggle -->
-    <div class="flex items-center gap-2.5">
-      <div class="inline-flex items-center gap-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3.5 py-2 rounded-full border border-slate-200/80 dark:border-slate-800 shadow-sm text-xs font-semibold text-slate-700 dark:text-slate-200">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-        </span>
-        <span>6 Agent AI Aktif • 24/7</span>
-      </div>
-
-      <!-- Light / Dark Mode Switch -->
-      <button id="themeToggle" onclick="toggleTheme()" aria-label="Ganti Tema Light/Dark"
-        class="p-2.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-sm transition-all">
-        <!-- Sun Icon (shown in dark mode) -->
-        <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-        </svg>
-        <!-- Moon Icon (shown in light mode) -->
-        <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-        </svg>
-      </button>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-slate-200/60 dark:border-slate-800 space-y-1.5">
+      <a href="#ai-router" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">🤖 AI Smart Routing</a>
+      <a href="#ekosistem" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">🏛️ 6 Rumah Layanan Ekosistem</a>
+      <a href="#mini-game" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">🎮 Mainkan Mini-Game AI Quest</a>
+      <a href="#konsultasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">💬 Konsultasi Cepat WhatsApp</a>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 md:py-10 flex-1 flex flex-col items-center">
+  <main id="top" class="relative z-10">
 
-    <!-- HERO HEADER -->
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold tracking-wider uppercase mb-4">
-        <span>Consultation With</span>
-      </div>
-
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]">
-        Han’s Agent AI
-        <span class="block font-serif italic font-normal text-3xl sm:text-4xl md:text-[44px] text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400 mt-1">
-          Primary Needs
-        </span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-4 leading-relaxed">
-        Pilih unit layanan sesuai kebutuhan Anda untuk langsung terhubung dan berkonsultasi dengan <strong class="text-slate-800 dark:text-slate-200 font-semibold">Karyawan Agent AI spesialis</strong> kami.
-      </p>
-    </div>
-
-    <!-- CATEGORY FILTER PILLS -->
-    <div class="flex flex-wrap items-center justify-center gap-2 mb-8" id="filterBar">
-      <button onclick="filterCards('all', this)" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold transition-all bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
-        Semua Layanan (6)
-      </button>
-      <button onclick="filterCards('finance-property', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700">
-        Keuangan & Properti
-      </button>
-      <button onclick="filterCards('education', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700">
-        Edukasi & Skill
-      </button>
-      <button onclick="filterCards('travel', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700">
-        Umrah & Haji
-      </button>
-      <button onclick="filterCards('tech', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700">
-        Digital Agency & IT Solution
-      </button>
-    </div>
-
-    <!-- 6 BUSINESS CARDS GRID (3x2 SYMMETRICAL DESKTOP LAYOUT) -->
-    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full mb-10">
-
-      <!-- 01. Prudential -->
-      <div data-category="finance-property" class="service-card group bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/90 shadow-soft hover:shadow-xl hover:-translate-y-1 hover:border-rose-300/80 dark:hover:border-rose-500/40 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-rose-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div>
-          <div class="flex justify-between items-center mb-5">
-            <span class="text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">01</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Proteksi
+    <!-- 2. HERO SECTION & INTERACTIVE "HAN'S AGENT AI" SMART ROUTER -->
+    <section id="ai-router" class="pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Column: Executive Hero Pitch -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- Founder Credential Toggle Pill -->
+          <div class="inline-flex flex-col sm:flex-row sm:items-center gap-2 p-2 pr-4 rounded-2xl glass-card">
+            <span class="px-3 py-1 rounded-xl text-xs font-mono font-bold bg-brand-mint/20 text-emerald-700 dark:text-brand-mint">
+              EXECUTIVE HUB
             </span>
+            <button id="toggleCredentialBtn" type="button" class="text-left text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-mint transition-colors flex items-center gap-1.5">
+              <span id="founderNameDisplay">Raihan Cahtra Rizqy Prian Pratama</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-lg bg-brand-gold/20 text-amber-700 dark:text-brand-gold font-mono">Gelar ▾</span>
+            </button>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
+            Satu Ekosistem Cerdas untuk <span class="gradient-text">Proteksi, Aset, Edukasi & Digital.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Selamat datang di portal terpadu <strong>Consulting with Han's Agent AI</strong>. Asisten pintar kami membantu mengarahkan kebutuhan finansial, properti, bimbingan belajar, perjalanan ibadah Umrah, hingga inkubasi bisnis & solusi IT langsung ke <strong>rumah layanan resminya</strong>.
+          </p>
+
+          <!-- Primary Hero Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#ekosistem"
+              class="px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-xl shadow-brand-mint/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+              <span>Pilih Rumah Layanan</span>
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a href="#mini-game"
+              class="px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base glass-card text-slate-800 dark:text-white hover:border-brand-gold/60 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
+              <span>🎮</span>
+              <span>Mainkan AI Quest</span>
+            </a>
           </div>
-          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1.5">PRUDENTIAL</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Asuransi Jiwa, Kesehatan & Perencanaan Keuangan Keluarga</p>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Konvensional</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Syariah</span>
+
+          <!-- Quick Ecosystem Metrics -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-lg">
+            <div class="p-3.5 rounded-2xl glass-card">
+              <div class="text-xl sm:text-2xl font-extrabold text-brand-teal dark:text-brand-mint">6 Pilar</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Ekosistem Terintegrasi</div>
+            </div>
+            <div class="p-3.5 rounded-2xl glass-card">
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">4 Aktif</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Portal Resmi Siap Akses</div>
+            </div>
+            <div class="p-3.5 rounded-2xl glass-card">
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-brand-gold">2 Segera</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Nongkrong & EXA.ID</div>
+            </div>
           </div>
         </div>
-        <button onclick="openAIChat('prudential')" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-rose-600 dark:bg-slate-800 dark:hover:bg-rose-600 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 group/btn">
-          <span>Konsultasi AI</span>
-          <span class="group-hover/btn:translate-x-0.5 transition-transform">→</span>
-        </button>
-      </div>
 
-      <!-- 02. Brighton Real Estate -->
-      <div data-category="finance-property" class="service-card group bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/90 shadow-soft hover:shadow-xl hover:-translate-y-1 hover:border-amber-300/80 dark:hover:border-amber-500/40 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 to-yellow-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div>
-          <div class="flex justify-between items-center mb-5">
-            <span class="text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">02</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Properti
-            </span>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-100 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h5m-5 0V9m0 4h.01M11 13h.01M13 13h.01M11 17h.01M13 17h.01"></path></svg>
-          </div>
-          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1.5">BRIGHTON REAL ESTATE</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Konsultan Jual, Beli, Sewa & Investasi Properti Terpercaya</p>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Titip Jual</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">KPR & Aset</span>
+        <!-- Right Column: Interactive Han's Agent AI Smart Router Widget -->
+        <div class="lg:col-span-6">
+          <div class="rounded-[28px] glass-card p-5 sm:p-6 relative overflow-hidden">
+            <!-- Top Decorative Accent Line -->
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-mint via-brand-teal to-brand-gold"></div>
+
+            <!-- Widget Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-700/70">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-mint to-brand-teal flex items-center justify-center text-brand-deep font-extrabold shadow-md">
+                  AI
+                </div>
+                <div>
+                  <h2 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Han's Smart Routing Agent</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Tanya kebutuhan Anda, AI akan arahkan ke rumah yang tepat</p>
+                </div>
+              </div>
+              <button id="resetChatBtn" type="button" title="Reset Percakapan"
+                class="text-xs font-mono px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-teal transition-colors">
+                Reset
+              </button>
+            </div>
+
+            <!-- Chat Messages Container -->
+            <div id="aiChatMessages" class="chat-scroll h-64 sm:h-72 overflow-y-auto py-4 space-y-3.5 pr-1">
+              <!-- Initial AI Welcome Message -->
+              <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-xl bg-brand-mint/20 text-emerald-700 dark:text-brand-mint flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+                  AI
+                </div>
+                <div class="rounded-2xl rounded-tl-sm bg-slate-100/90 dark:bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed max-w-[88%]">
+                  Halo! Saya <strong>Han's Agent AI</strong>. Silakan pilih topik di bawah atau ketik kebutuhan Anda (misal: <em>"hitung premi asuransi"</em>, <em>"cari rumah di Semarang"</em>, <em>"daftar umrah"</em>, atau <em>"buat website sekolah"</em>).
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Intent Pills -->
+            <div class="pt-2 pb-3">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Pilih Topik Cepat:</div>
+              <div class="flex flex-wrap gap-1.5" id="quickIntentContainer">
+                <button type="button" data-intent="proteksi" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-brand-mint border border-emerald-500/20 hover:bg-brand-mint hover:text-brand-deep transition-all">
+                  🛡️ Proteksi & Keuangan
+                </button>
+                <button type="button" data-intent="properti" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-brand-gold border border-amber-500/20 hover:bg-brand-gold hover:text-brand-deep transition-all">
+                  🏠 Cari Properti
+                </button>
+                <button type="button" data-intent="edukasi" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-brand-teal border border-cyan-500/20 hover:bg-brand-teal hover:text-brand-deep transition-all">
+                  🎓 Bimbel & Edukasi
+                </button>
+                <button type="button" data-intent="umrah" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 hover:bg-teal-400 hover:text-brand-deep transition-all">
+                  🕋 Perjalanan Umrah
+                </button>
+                <button type="button" data-intent="bisnis" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 hover:bg-purple-400 hover:text-brand-deep transition-all">
+                  🚀 Kelas Bisnis (Segera)
+                </button>
+                <button type="button" data-intent="it" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 hover:bg-sky-400 hover:text-brand-deep transition-all">
+                  💻 Solusi IT & Web (Segera)
+                </button>
+              </div>
+            </div>
+
+            <!-- AI Chat Input Form -->
+            <form id="aiChatForm" class="flex items-center gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+              <input id="aiChatInput" type="text" placeholder="Ketik kebutuhan Anda di sini..." autocomplete="off"
+                class="flex-1 px-4 py-3 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-mint" />
+              <button type="submit" aria-label="Kirim Pesan"
+                class="px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep font-bold text-sm hover:brightness-105 active:scale-95 transition-all shrink-0">
+                Kirim
+              </button>
+            </form>
           </div>
         </div>
-        <button onclick="openAIChat('brighton')" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-amber-600 dark:bg-slate-800 dark:hover:bg-amber-600 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 group/btn">
-          <span>Konsultasi AI</span>
-          <span class="group-hover/btn:translate-x-0.5 transition-transform">→</span>
-        </button>
+      </div>
+    </section>
+
+    <!-- 3. 6 ECOSYSTEM DIVISIONS GRID ("RUMAH LAYANAN TERPADU") -->
+    <section id="ekosistem" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <!-- Section Header & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-teal/15 text-brand-teal dark:text-brand-mint text-xs font-mono font-bold">
+            <span>🏛️ DIREKTORI RESMI EKOSISTEM</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            6 Rumah Layanan Terpadu
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Setiap tombol diarahkan langsung ke portal resmi masing-masing divisi. Untuk unit yang sedang dalam tahap penyempurnaan sistem, Anda dapat mendaftar <strong>Waitlist Prioritas</strong>.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="inline-flex p-1.5 rounded-2xl glass-card self-start md:self-auto" role="tablist">
+          <button type="button" data-filter="all" class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-mint text-brand-deep transition-all">
+            Semua (6)
+          </button>
+          <button type="button" data-filter="active" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-brand-mint transition-all">
+            Aktif Sekarang (4)
+          </button>
+          <button type="button" data-filter="coming-soon" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-brand-gold transition-all">
+            Masih Dibuatkan (2)
+          </button>
+        </div>
       </div>
 
-      <!-- 03. Generation Academy -->
-      <div data-category="education" class="service-card group bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/90 shadow-soft hover:shadow-xl hover:-translate-y-1 hover:border-emerald-300/80 dark:hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div>
-          <div class="flex justify-between items-center mb-5">
-            <span class="text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">03</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Edukasi
-            </span>
+      <!-- Cards Grid -->
+      <div id="ecosystemGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+
+        <!-- CARD 1: PRUDENTIAL LIFE ASSURANCE -->
+        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-600/20 border border-rose-500/30 flex items-center justify-center text-rose-500 group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+                Portal Aktif
+              </span>
+            </div>
+
+            <div class="text-xs font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400 font-semibold mb-1">
+              01 • Financial & Protection Advisory
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
+              Prudential Life Assurance
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Perencanaan proteksi kesehatan, perlindungan jiwa, dana pendidikan, dan warisan keluarga secara terukur melalui kalkulator proteksi resmi Polisku Prudential.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Simulasi & Kalkulator Kebutuhan Proteksi
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Asuransi Kesehatan & Perlindungan Penghasilan
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Konsultasi Perencanaan Keuangan Syariah & Konvensional
+              </li>
+            </ul>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
+              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Buka Kalkulator Polisku</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
           </div>
-          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1.5">GENERATION ACADEMY</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Bimbingan Belajar Privat 1-on-1 & Personalized Learning</p>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">UTBK & OSN</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Coding & Sains</span>
+        </article>
+
+        <!-- CARD 2: BRIGHTON REAL ESTATE -->
+        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-yellow-500/20 border border-amber-400/35 flex items-center justify-center text-amber-500 dark:text-brand-gold group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+                Portal Aktif
+              </span>
+            </div>
+
+            <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-brand-gold font-semibold mb-1">
+              02 • Property & Investment Advisory
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
+              Brighton Real Estate
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Layanan jual, beli, sewa, dan investasi properti residensial maupun komersial di seluruh Indonesia bersama jaringan agen properti terpercaya Brighton.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Katalog Rumah, Ruko, Tanah & Apartemen
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Pendampingan KPR Bank & Legalitas Transaksi
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Titip Jual / Sewa Properti Jaringan Nasional
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
+              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Kunjungi Profil Brighton</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 3: GENERATION ACADEMY -->
+        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 border border-cyan-400/35 flex items-center justify-center text-cyan-600 dark:text-brand-teal group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+                Portal Aktif
+              </span>
+            </div>
+
+            <div class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-brand-teal font-semibold mb-1">
+              03 • EdTech & Private Tutoring
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
+              Generation Academy
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Lembaga bimbingan belajar modern dan pendampingan akademik personal untuk mencetak generasi unggul, berprestasi, dan siap menghadapi tantangan masa depan.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Les Privat & Bimbingan Akademik Terstruktur
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Persiapan Ujian Sekolah, UTBK & Kompetisi
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Tutor Berpengalaman & Laporan Perkembangan Siswa
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer"
+              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Masuk ke EduGenerasi</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 4: TANUR MUTHMAINNAH -->
+        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-600/20 border border-emerald-400/35 flex items-center justify-center text-emerald-600 dark:text-brand-mint group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+                Portal Aktif
+              </span>
+            </div>
+
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-brand-mint font-semibold mb-1">
+              04 • Umrah & Halal Travel Partner
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
+              Tanur Muthmainnah
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Biro perjalanan ibadah Umrah dan wisata halal berizin resmi dengan pelayanan amanah, pembimbing ibadah berpengalaman, serta kenyamanan fasilitas terbaik.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Paket Umrah Reguler, VIP & Umrah Plus
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Jadwal Keberangkatan Pasti & Legalitas Resmi
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-mint font-bold">✓</span> Pendampingan Manasik & Muthawwif Profesional
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
+              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Buka Portal Tanur Muthmainnah</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 5: NONGKRONG ACADEMY (MASIH DIBUATKAN) -->
+        <article data-status="coming-soon" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-600/20 border border-purple-500/35 flex items-center justify-center text-purple-600 dark:text-purple-400 group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-brand-gold border border-amber-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
+                Masih Dibuatkan
+              </span>
+            </div>
+
+            <div class="text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400 font-semibold mb-1">
+              05 • #ENTREPRENEURCLASS Hub
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
+              Nongkrong Academy
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Komunitas dan akademi praktis wirausaha modern (#ENTREPRENEURCLASS) yang memadukan praktik bisnis nyata, kreasi konten digital, investasi properti, dan literasi keamanan siber.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-brand-gold font-bold">★</span> Entrepreneurship & Business Blueprint
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-gold font-bold">★</span> Content Creation & Personal Branding
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-gold font-bold">★</span> Property Mastery & Cyber Security Awareness
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <button type="button" data-division="Nongkrong Academy"
+              class="open-waitlist-btn w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-slate-900 dark:bg-slate-800 text-amber-400 dark:text-brand-gold border border-amber-500/40 hover:bg-brand-gold hover:text-brand-deep active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Masih Dibuatkan • Daftar Waitlist</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 6: EXA.ID (MASIH DIBUATKAN) -->
+        <article data-status="coming-soon" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/20 border border-sky-500/35 flex items-center justify-center text-sky-600 dark:text-sky-400 group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-brand-gold border border-amber-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
+                Masih Dibuatkan
+              </span>
+            </div>
+
+            <div class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-1">
+              06 • Digital Agency & IT Solution
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
+              EXA.ID
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+              Mitra transformasi digital dan pengadaan infrastruktur teknologi informasi terpadu untuk bisnis, instansi, hingga laboratorium komputer sekolah modern.
+            </p>
+
+            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-brand-gold font-bold">★</span> Pengembangan Website, Aplikasi & Sistem Informasi
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-gold font-bold">★</span> Pengadaan Hardware, Software & Infrastruktur Jaringan
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-brand-gold font-bold">★</span> Solusi Setup & Maintenance Lab Komputer Sekolah
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
+            <button type="button" data-division="EXA.ID"
+              class="open-waitlist-btn w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-slate-900 dark:bg-slate-800 text-amber-400 dark:text-brand-gold border border-amber-500/40 hover:bg-brand-gold hover:text-brand-deep active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Masih Dibuatkan • Daftar Waitlist</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE MINI-GAME: "HAN'S ECOSYSTEM DASH (AI AGENT QUEST)" -->
+    <section id="mini-game" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="rounded-[32px] glass-card p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-mint via-brand-gold to-brand-teal"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Info & Rewards Panel -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/15 text-amber-700 dark:text-brand-gold text-xs font-mono font-bold">
+              <span>🎮 INTERACTIVE MINI-GAME</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">
+              Han's Ecosystem Dash: <span class="text-brand-teal dark:text-brand-mint">AI Agent Quest</span>
+            </h2>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Kendalikan <strong>AI Core Drone</strong> melintasi jalur data! Kumpulkan node ekosistem positif (<em>Proteksi, Properti, Edukasi, Umrah, Bisnis, IT</em>) dan hindari <em>System Glitch</em> merah.
+            </p>
+
+            <!-- Score & High Score Cards -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center">
+                <div class="text-[11px] font-mono text-slate-500">SKOR SAAT INI</div>
+                <div id="gameScoreDisplay" class="text-xl sm:text-2xl font-extrabold text-brand-teal dark:text-brand-mint font-mono">0</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center">
+                <div class="text-[11px] font-mono text-slate-500">COMBO</div>
+                <div id="gameComboDisplay" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-brand-gold font-mono">x1</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center">
+                <div class="text-[11px] font-mono text-slate-500">REKOR TERTINGGI</div>
+                <div id="gameHighScoreDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white font-mono">0</div>
+              </div>
+            </div>
+
+            <!-- Unlockable Priority Voucher Box -->
+            <div id="rewardBanner" class="p-4 rounded-2xl border border-dashed border-brand-mint/40 bg-brand-mint/5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-emerald-700 dark:text-brand-mint">🎁 TARGET REWARD: 150 POIN</span>
+                <span id="rewardStatusBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Terkunci</span>
+              </div>
+              <p id="rewardDescription" class="text-xs text-slate-600 dark:text-slate-300">
+                Capai <strong>150 poin</strong> untuk membuka <em>Kode Prioritas VIP Konsultasi</em> yang bisa langsung dilampirkan ke WhatsApp!
+              </p>
+              <div id="unlockedCodeBox" class="hidden pt-1 flex items-center justify-between gap-2">
+                <code class="px-3 py-1.5 rounded-xl bg-brand-deep text-brand-mint font-mono text-xs font-bold tracking-wider">HAN-VIP-AI2026</code>
+                <button type="button" id="applyRewardBtn" class="px-3 py-1.5 rounded-xl bg-brand-mint text-brand-deep text-xs font-bold hover:brightness-105">
+                  Pakai di Konsultasi ↓
+                </button>
+              </div>
+            </div>
+
+            <!-- Game Controls & Audio Toggle -->
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="startGameBtn" type="button"
+                class="px-5 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/25 hover:brightness-105 active:scale-95 transition-all">
+                ▶ Mulai Permainan
+              </button>
+              <button id="toggleSoundBtn" type="button"
+                class="px-4 py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-teal transition-all">
+                🔊 Suara: ON
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Kontrol: Geser jari/mouse di layar game atau gunakan tombol panah <strong>← / →</strong> (A / D).
+            </p>
+          </div>
+
+          <!-- Right Game Canvas Container -->
+          <div class="lg:col-span-7">
+            <div id="gameContainer" class="relative w-full h-[360px] sm:h-[410px] rounded-[24px] overflow-hidden border-2 border-slate-200 dark:border-brand-teal/30 bg-[#071521] shadow-2xl">
+              <canvas id="ecosystemGameCanvas" class="w-full h-full block"></canvas>
+
+              <!-- Game Overlay (Start / Game Over) -->
+              <div id="gameOverlay" class="absolute inset-0 bg-[#06111c]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-mint to-brand-teal flex items-center justify-center text-3xl shadow-lg shadow-brand-mint/30 mb-4 animate-float">
+                  🛸
+                </div>
+                <h3 id="gameOverlayTitle" class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+                  Siap Menjelajahi Ekosistem?
+                </h3>
+                <p id="gameOverlaySubtitle" class="text-xs sm:text-sm text-slate-300 max-w-md mb-6">
+                  Tangkap node layanan (🛡️ 🏠 🎓 🕋 🚀 💻) untuk menambah skor & kombo, dan hindari bug merah (👾)!
+                </p>
+                <button id="overlayStartBtn" type="button"
+                  class="px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-xl shadow-brand-mint/30 hover:scale-105 active:scale-95 transition-all">
+                  Mulai Misi Sekarang
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <button onclick="openAIChat('generation')" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-emerald-600 dark:bg-slate-800 dark:hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 group/btn">
-          <span>Konsultasi AI</span>
-          <span class="group-hover/btn:translate-x-0.5 transition-transform">→</span>
-        </button>
       </div>
+    </section>
 
-      <!-- 04. Tanur Muthmainnah -->
-      <div data-category="travel" class="service-card group bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/90 shadow-soft hover:shadow-xl hover:-translate-y-1 hover:border-teal-300/80 dark:hover:border-teal-500/40 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-400 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div>
-          <div class="flex justify-between items-center mb-5">
-            <span class="text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">04</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-600 dark:text-teal-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> Ibadah
-            </span>
+    <!-- 5. QUICK CONSULTATION & WHATSAPP DIRECT GENERATOR -->
+    <section id="konsultasi" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="rounded-[32px] glass-card p-6 sm:p-10">
+        <div class="text-center max-w-2xl mx-auto mb-8 space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mint/15 text-emerald-700 dark:text-brand-mint text-xs font-mono font-bold">
+            <span>💬 DIRECT EXECUTIVE DESK</span>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-500/10 border border-teal-100 dark:border-teal-500/20 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path></svg>
-          </div>
-          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1.5">TANUR MUTHMAINNAH</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Travel Umrah & Haji Khusus Resmi Berizin Kemenag</p>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Paket Umrah</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Haji Plus</span>
-          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Konsultasi Cepat via WhatsApp
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Pilih pilar layanan yang Anda minati, tulis ringkasan kebutuhan, dan langsung terhubung dengan tim konsultan <strong>Raihan Cahtra Rizqy Prian Pratama</strong>.
+          </p>
         </div>
-        <button onclick="openAIChat('tanur')" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-teal-600 dark:bg-slate-800 dark:hover:bg-teal-600 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 group/btn">
-          <span>Konsultasi AI</span>
-          <span class="group-hover/btn:translate-x-0.5 transition-transform">→</span>
-        </button>
-      </div>
 
-      <!-- 05. Nongkrong Academy -->
-      <div data-category="education" class="service-card group bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/90 shadow-soft hover:shadow-xl hover:-translate-y-1 hover:border-indigo-300/80 dark:hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 to-violet-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div>
-          <div class="flex justify-between items-center mb-5">
-            <span class="text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">05</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Digital Skill
-            </span>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-          </div>
-          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1.5">NONGKRONG ACADEMY</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Akademi Skill Digital, Content Creator & Bisnis Praktis</p>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Entrepreneur</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Creator</span>
-          </div>
-        </div>
-        <button onclick="openAIChat('nongkrong')" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-600 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 group/btn">
-          <span>Konsultasi AI</span>
-          <span class="group-hover/btn:translate-x-0.5 transition-transform">→</span>
-        </button>
-      </div>
+        <form id="whatsappConsultForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                Nama Lengkap Anda *
+              </label>
+              <input id="clientName" type="text" required placeholder="Contoh: Budi Santoso"
+                class="w-full px-4 py-3.5 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-brand-mint" />
+            </div>
 
-      <!-- 06. EXA.ID -->
-      <div data-category="tech" class="service-card group bg-white dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800/90 shadow-soft hover:shadow-xl hover:-translate-y-1 hover:border-blue-300/80 dark:hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <div>
-          <div class="flex justify-between items-center mb-5">
-            <span class="text-[11px] font-bold tracking-wider text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-md">06</span>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400">
-              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> IT & Digital
-            </span>
+            <div>
+              <label for="serviceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                Pilih Rumah Layanan *
+              </label>
+              <select id="serviceSelect"
+                class="w-full px-4 py-3.5 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-brand-mint">
+                <option value="Prudential Life Assurance (Proteksi & Keuangan)">01. Prudential Life Assurance (Proteksi & Keuangan)</option>
+                <option value="Brighton Real Estate (Jual/Beli/Sewa Properti)">02. Brighton Real Estate (Properti & Investasi)</option>
+                <option value="Generation Academy (Bimbel & Les Privat)">03. Generation Academy (Edukasi & Les Privat)</option>
+                <option value="Tanur Muthmainnah (Paket Ibadah Umrah)">04. Tanur Muthmainnah (Perjalanan Ibadah Umrah)</option>
+                <option value="Nongkrong Academy (#ENTREPRENEURCLASS - Waitlist)">05. Nongkrong Academy (Waitlist Kelas Bisnis)</option>
+                <option value="EXA.ID (Digital Agency & Pengadaan IT - Waitlist)">06. EXA.ID (Waitlist Solusi IT & Website)</option>
+              </select>
+            </div>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
-            </svg>
-          </div>
-          <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1.5">EXA.ID</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">Digital Agency & IT Solution (Hardware, Software, and Network)</p>
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Hardware</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Software</span>
-            <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-700/70">Network</span>
-          </div>
-        </div>
-        <button onclick="openAIChat('exaid')" class="w-full py-2.5 px-4 bg-slate-900 hover:bg-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 group/btn">
-          <span>Konsultasi AI</span>
-          <span class="group-hover/btn:translate-x-0.5 transition-transform">→</span>
-        </button>
-      </div>
 
-    </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="sm:col-span-2">
+              <label for="clientNeeds" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                Ringkasan Kebutuhan / Pertanyaan *
+              </label>
+              <textarea id="clientNeeds" rows="3" required placeholder="Tuliskan detail singkat kebutuhan Anda agar kami dapat menyiapkan solusi terbaik..."
+                class="w-full px-4 py-3 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-brand-mint"></textarea>
+            </div>
+
+            <div>
+              <label for="vipCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                Kode Prioritas (Opsional)
+              </label>
+              <input id="vipCodeInput" type="text" placeholder="Contoh: HAN-VIP-AI2026"
+                class="w-full px-4 py-3.5 rounded-2xl text-sm font-mono bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-brand-mint focus:outline-none focus:border-brand-mint" />
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                Dapatkan kode VIP dengan meraih 150 poin di mini-game AI Quest.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
+            <button type="button" id="copyBriefBtn"
+              class="px-5 py-3.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-teal transition-all">
+              📋 Salin Pesan Konsultasi
+            </button>
+
+            <button type="submit"
+              class="px-7 py-3.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-xl shadow-brand-mint/25 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Kirim ke WhatsApp Sekarang</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <!-- FOOTER -->
-  <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 dark:text-slate-500 gap-3">
-    <div class="flex items-center gap-2">
-      <strong class="text-slate-700 dark:text-slate-300 font-bold">Han's Agent AI</strong>
-      <span>•</span>
-      <span>Multi-Business AI Customer Service Ecosystem</span>
-    </div>
-    <div class="inline-flex items-center gap-2 bg-slate-50 dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-400 font-medium">
-      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-      <span>Interactive AI Agent Router v2.1</span>
+  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/90 bg-white/60 dark:bg-[#050e17]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-extrabold text-lg text-slate-900 dark:text-white">
+            Consulting with <span class="text-brand-teal dark:text-brand-mint">Han's Agent AI</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Portal ekosistem konsultasi multi-sektor & transformasi digital yang dikelola oleh <strong>Raihan Cahtra Rizqy Prian Pratama</strong>. Menghubungkan kebutuhan masyarakat dengan solusi profesional terpercaya.
+          </p>
+          <div class="text-xs font-mono text-slate-500">
+            WhatsApp Resmi: +62 857-2963-7865
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">Portal Resmi Aktif</div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">1. Prudential Life Assurance ↗</a></li>
+            <li><a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">2. Brighton Real Estate ↗</a></li>
+            <li><a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">3. Generation Academy ↗</a></li>
+            <li><a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">4. Tanur Muthmainnah ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">Pengembangan Sistem</div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <li>
+              <button type="button" data-division="Nongkrong Academy" class="open-waitlist-btn hover:text-brand-gold transition-colors text-left">
+                5. Nongkrong Academy <span class="text-[11px] font-mono text-amber-500">(Masih Dibuatkan)</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-division="EXA.ID" class="open-waitlist-btn hover:text-brand-gold transition-colors text-left">
+                6. EXA.ID <span class="text-[11px] font-mono text-amber-500">(Masih Dibuatkan)</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 Consulting with Han's Agent AI. All rights reserved.</div>
+        <div class="font-mono">Built for Modern Multi-Sector Advisory Ecosystem</div>
+      </div>
     </div>
   </footer>
 
-  <!-- INTERACTIVE AI CHAT MODAL -->
-  <div id="aiModal" onclick="handleBackdropClick(event)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 transition-opacity">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col transform transition-all">
-      
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-200/70 dark:border-slate-800 flex justify-between items-center">
-        <div class="flex items-center gap-3">
-          <div class="relative">
-            <div id="modalAvatar" class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">
-              AI
-            </div>
-            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
-          </div>
-          <div>
-            <h4 id="modalAgentName" class="font-bold text-slate-900 dark:text-white text-sm">Agent AI</h4>
-            <p id="modalAgentDiv" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1">Divisi Spesialis • Online</p>
-          </div>
+  <!-- WAITLIST MODAL FOR COMING SOON DIVISIONS (NONGKRONG ACADEMY & EXA.ID) -->
+  <div id="waitlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-[28px] glass-card bg-white dark:bg-[#0b1d2e] p-6 sm:p-7 relative shadow-2xl border border-brand-gold/30">
+      <button id="closeWaitlistModalBtn" type="button" aria-label="Tutup Modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center font-bold">
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/15 text-amber-700 dark:text-brand-gold text-xs font-mono font-bold mb-3">
+        <span>🚧 STATUS: MASIH DIBUATKAN</span>
+      </div>
+
+      <h3 id="waitlistDivisionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+        Nongkrong Academy
+      </h3>
+      <p id="waitlistDivisionDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+        Platform digital khusus untuk unit ini sedang dalam tahap pengembangan intensif. Daftarkan kontak Anda untuk mendapatkan notifikasi peluncuran & akses prioritas!
+      </p>
+
+      <form id="waitlistForm" class="space-y-4">
+        <input type="hidden" id="waitlistDivisionInput" value="" />
+        <div>
+          <label for="waitlistName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Anda *</label>
+          <input id="waitlistName" type="text" required placeholder="Nama lengkap"
+            class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-brand-gold" />
         </div>
-        <button onclick="closeAIChat()" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors text-lg font-bold">
-          &times;
-        </button>
-      </div>
-
-      <!-- Chat Simulation Area -->
-      <div id="chatMessages" class="p-5 bg-white dark:bg-slate-950/50 h-[220px] overflow-y-auto chat-scroll flex flex-col gap-3 text-xs">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- Quick Prompt Chips -->
-      <div class="px-5 pt-3 pb-1 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800/80">
-        <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Pertanyaan Cepat:</p>
-        <div id="quickPrompts" class="flex flex-wrap gap-1.5">
-          <!-- Populated dynamically -->
+        <div>
+          <label for="waitlistContact" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp atau Email *</label>
+          <input id="waitlistContact" type="text" required placeholder="0812xxxx atau email@domain.com"
+            class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-brand-gold" />
         </div>
-      </div>
-
-      <!-- Custom Message Input -->
-      <form onsubmit="handleChatSubmit(event)" class="px-5 py-3 bg-white dark:bg-slate-900 flex items-center gap-2">
-        <input id="chatInput" type="text" placeholder="Ketik kebutuhan Anda di sini..." autocomplete="off"
-          class="flex-1 bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-colors" />
-        <button type="submit" class="px-3.5 py-2.5 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-semibold transition-colors">
-          Kirim
+        <button type="submit"
+          class="w-full py-3.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-brand-gold to-amber-400 text-brand-deep shadow-lg shadow-brand-gold/25 hover:brightness-105 active:scale-[0.98] transition-all">
+          Simpan ke Daftar Prioritas (Waitlist)
         </button>
       </form>
 
-      <!-- WhatsApp Handoff Footer -->
-      <div class="px-5 pb-5 pt-1 bg-white dark:bg-slate-900 flex flex-col gap-2">
-        <a id="waDirectBtn" href="#" target="_blank" rel="noopener noreferrer"
-          class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl text-center shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-          <span>Lanjut ke WhatsApp via AI Agent</span>
-        </a>
-      </div>
+      <div id="waitlistSavedCount" class="mt-4 text-center text-[11px] font-mono text-slate-400"></div>
     </div>
   </div>
 
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl glass-card bg-slate-900/95 text-white px-4 py-3.5 shadow-2xl border border-brand-mint/40 flex items-center gap-3 text-xs sm:text-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-mint shrink-0"></span>
+    <span id="toastMessage">Notifikasi berhasil!</span>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
   <script>
-    // NOMOR WHATSAPP UTAMA (Ganti dengan nomor WhatsApp Anda, format 628xxx)
-    const WA_NUMBER = "628xxxxxxxxxx";
+    (function () {
+      'use strict';
 
-    const AGENTS_DATA = {
-      prudential: {
-        name: "Prudential AI",
-        division: "Asuransi & Perencanaan Keuangan",
-        initials: "PR",
-        color: "bg-rose-600",
-        greeting: "Halo! Saya spesialis AI dari Prudential. Apakah Anda ingin menghitung ilustrasi asuransi kesehatan keluarga, proteksi aset, atau dana pendidikan?",
-        prompts: ["Ilustrasi Asuransi Kesehatan", "Proteksi Jiwa & Waris", "Program Syariah"],
-        autoReply: "Siap! Untuk menyusun ilustrasi yang akurat sesuai usia dan kebutuhan keluarga Anda, silakan klik tombol hijau di bawah agar terhubung langsung dengan konsultasi WhatsApp."
-      },
-      brighton: {
-        name: "Brighton Real Estate AI",
-        division: "Konsultan Jual, Beli & Sewa Properti",
-        initials: "BR",
-        color: "bg-amber-600",
-        greeting: "Selamat datang di Brighton Real Estate AI! Sedang mencari hunian impian, ruko strategis, atau ingin menitipkan properti Anda agar cepat terjual?",
-        prompts: ["Cari Rumah / Tanah", "Titip Jual Properti", "Simulasi KPR"],
-        autoReply: "Baik, kami memiliki jaringan listing properti luas dan bantuan pengurusan KPR bank. Mari lanjutkan detail lokasi & budget Anda melalui WhatsApp di bawah ini."
-      },
-      generation: {
-        name: "Generation Academy AI",
-        division: "Bimbingan Belajar & Personalized Learning",
-        initials: "GA",
-        color: "bg-emerald-600",
-        greeting: "Halo! Saya konsultan akademik Generation Academy. Kami siap membantu program les privat 1-on-1 untuk Matematika, Fisika, Informatika, Coding, OSN, hingga persiapan UTBK/SNBT.",
-        prompts: ["Daftar Les Privat 1-on-1", "Persiapan UTBK / OSN", "Kelas Coding & Informatika"],
-        autoReply: "Jadwal dan metode belajar dapat disesuaikan dengan kebutuhan siswa (Online maupun Guru ke Rumah). Klik tombol WhatsApp di bawah untuk penjadwalan asesmen awal!"
-      },
-      tanur: {
-        name: "Tanur Muthmainnah AI",
-        division: "Travel Umrah & Haji Resmi",
-        initials: "TM",
-        color: "bg-teal-600",
-        greeting: "Assalamu'alaikum! Saya asisten AI Tanur Muthmainnah Tour. Siap membantu informasi jadwal keberangkatan Umrah terbaru, paket keluarga, maupun pendaftaran Haji Khusus.",
-        prompts: ["Jadwal & Biaya Umrah", "Umrah Plus Wisata", "Info Haji Khusus"],
-        autoReply: "Alhamdulillah, tersedia berbagai pilihan paket Umrah dengan fasilitas hotel dekat pelataran masjid. Silakan klik tombol WhatsApp di bawah untuk menerima brosur resmi terbaru."
-      },
-      nongkrong: {
-        name: "Nongkrong Academy AI",
-        division: "Akademi Skill Digital & Bisnis",
-        initials: "NA",
-        color: "bg-indigo-600",
-        greeting: "Halo Kreator & Pengusaha! Saya AI dari Nongkrong Academy. Tertarik belajar Content Creation, membangun bisnis digital, atau kelas Web & Cyber Security?",
-        prompts: ["Kelas Content Creator", "Track Entrepreneur", "Web & Cyber Security"],
-        autoReply: "Semua materi dirancang praktis berbasis studi kasus nyata. Klik tombol WhatsApp di bawah untuk mendapatkan akses kurikulum dan jadwal kelas terdekat!"
-      },
-      exaid: {
-        name: "EXA.ID AI",
-        division: "Digital Agency & IT Solution (Hardware, Software, and Network)",
-        initials: "EX",
-        color: "bg-blue-600",
-        greeting: "Halo! Selamat datang di EXA.ID AI. Kami siap membantu kebutuhan Digital Agency & IT Solution terpadu—mulai dari pengembangan Website/Software, pengadaan & perbaikan Hardware, hingga instalasi Network.",
-        prompts: ["Website & Software Custom", "Pengadaan & Servis Hardware", "Instalasi Jaringan & Server"],
-        autoReply: "Tim engineer dan digital strategist EXA.ID siap menyusun proposal teknis maupun estimasi biaya sesuai kebutuhan proyek Anda. Silakan klik tombol WhatsApp di bawah untuk diskusi langsung!"
+      /* =====================================================================
+       * 1. THEME MANAGEMENT (DARK / LIGHT MODE) & NAVIGATION
+       * ===================================================================== */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const savedTheme = localStorage.getItem('hans_ai_theme');
+
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+      } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
       }
-    };
 
-    let currentAgentKey = 'prudential';
-    let userLatestQuery = '';
-
-    // Theme Switcher
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('hans_ai_theme', isDark ? 'dark' : 'light');
-    }
-
-    // Category Filter
-    function filterCards(category, btnElement) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm');
-        btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-      });
-
-      btnElement.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-      btnElement.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm');
-
-      document.querySelectorAll('.service-card').forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.classList.remove('hidden');
-          card.classList.add('flex');
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.contains('dark');
+        if (isDark) {
+          htmlEl.classList.remove('dark');
+          htmlEl.classList.add('light');
+          localStorage.setItem('hans_ai_theme', 'light');
         } else {
-          card.classList.add('hidden');
-          card.classList.remove('flex');
+          htmlEl.classList.add('dark');
+          htmlEl.classList.remove('light');
+          localStorage.setItem('hans_ai_theme', 'dark');
         }
       });
-    }
 
-    // Open AI Modal
-    function openAIChat(agentKey) {
-      currentAgentKey = agentKey;
-      userLatestQuery = '';
-      const data = AGENTS_DATA[agentKey];
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
 
-      document.getElementById('modalAgentName').innerText = data.name;
-      document.getElementById('modalAgentDiv').innerText = `${data.division} • Online`;
-      
-      const avatarEl = document.getElementById('modalAvatar');
-      avatarEl.innerText = data.initials;
-      avatarEl.className = `w-10 h-10 rounded-xl ${data.color} text-white font-bold text-sm flex items-center justify-center shadow-sm`;
+      // Toggle Founder Academic & Professional Credentials
+      const toggleCredentialBtn = document.getElementById('toggleCredentialBtn');
+      const founderNameDisplay = document.getElementById('founderNameDisplay');
+      let showFullTitle = false;
+      toggleCredentialBtn.addEventListener('click', () => {
+        showFullTitle = !showFullTitle;
+        founderNameDisplay.textContent = showFullTitle
+          ? 'Prof. Dr. Raihan Cahtra Rizqy Prian Pratama, S.Kom., MM., CSM., CRA®'
+          : 'Raihan Cahtra Rizqy Prian Pratama';
+      });
 
-      // Reset chat bubbles
-      const chatBox = document.getElementById('chatMessages');
-      chatBox.innerHTML = `
-        <div class="bg-slate-100 dark:bg-slate-800/90 p-3.5 rounded-2xl rounded-tl-none max-w-[88%] text-slate-700 dark:text-slate-200 leading-relaxed shadow-xs">
-          ${data.greeting}
-        </div>
-      `;
-
-      // Render quick prompts
-      const promptsContainer = document.getElementById('quickPrompts');
-      promptsContainer.innerHTML = data.prompts.map(prompt => `
-        <button type="button" onclick="sendSimulatedMessage('${prompt}')"
-          class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-950/60 text-slate-600 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300 border border-slate-200/70 dark:border-slate-700 transition-colors">
-          ${prompt}
-        </button>
-      `).join('');
-
-      updateWhatsAppLink();
-
-      const modal = document.getElementById('aiModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      sendSimulatedMessage(text);
-    }
-
-    function sendSimulatedMessage(text) {
-      userLatestQuery = text;
-      const chatBox = document.getElementById('chatMessages');
-      const data = AGENTS_DATA[currentAgentKey];
-
-      // Append user bubble
-      const userBubble = document.createElement('div');
-      userBubble.className = "self-end bg-slate-900 dark:bg-emerald-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[82%] leading-relaxed shadow-xs";
-      userBubble.innerText = text;
-      chatBox.appendChild(userBubble);
-
-      // Append typing indicator
-      const typingId = 'typing-' + Date.now();
-      const typingBubble = document.createElement('div');
-      typingBubble.id = typingId;
-      typingBubble.className = "bg-slate-100 dark:bg-slate-800/90 px-4 py-3 rounded-2xl rounded-tl-none w-fit text-slate-400 flex items-center gap-1";
-      typingBubble.innerHTML = `<span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce"></span><span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay:0.15s"></span><span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay:0.3s"></span>`;
-      chatBox.appendChild(typingBubble);
-      chatBox.scrollTop = chatBox.scrollHeight;
-
-      updateWhatsAppLink();
-
-      // Simulate instant AI response
-      setTimeout(() => {
-        const indicator = document.getElementById(typingId);
-        if (indicator) indicator.remove();
-
-        const aiBubble = document.createElement('div');
-        aiBubble.className = "bg-slate-100 dark:bg-slate-800/90 p-3.5 rounded-2xl rounded-tl-none max-w-[88%] text-slate-700 dark:text-slate-200 leading-relaxed shadow-xs";
-        aiBubble.innerText = data.autoReply;
-        chatBox.appendChild(aiBubble);
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }, 550);
-    }
-
-    function updateWhatsAppLink() {
-      const data = AGENTS_DATA[currentAgentKey];
-      const baseMsg = userLatestQuery
-        ? `Halo ${data.name}, saya ingin konsultasi mengenai *${data.division}*.\n\nTopik/Kebutuhan: "${userLatestQuery}"\n(Dikirim via Han's Agent AI Portal)`
-        : `Halo ${data.name}, saya ingin konsultasi mengenai *${data.division}* melalui sistem Han's Agent AI.`;
-      
-      document.getElementById('waDirectBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(baseMsg)}`;
-    }
-
-    function closeAIChat() {
-      const modal = document.getElementById('aiModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target.id === 'aiModal') {
-        closeAIChat();
+      // Toast Notification Utility
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimeout = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 3600);
       }
-    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAIChat();
-    });
+      /* =====================================================================
+       * 2. HAN'S AGENT AI SMART ROUTER WIDGET
+       * ===================================================================== */
+      const aiChatMessages = document.getElementById('aiChatMessages');
+      const aiChatForm = document.getElementById('aiChatForm');
+      const aiChatInput = document.getElementById('aiChatInput');
+      const resetChatBtn = document.getElementById('resetChatBtn');
+
+      const ROUTING_KNOWLEDGE = {
+        proteksi: {
+          title: 'Prudential Life Assurance',
+          reply: 'Untuk perencanaan perlindungan kesehatan, jiwa, dan simulasi premi keluarga, rumah layanan yang tepat adalah <strong>Prudential Life Assurance</strong>. Anda dapat langsung menggunakan kalkulator proteksi resminya.',
+          ctaLabel: 'Buka Kalkulator Polisku Prudential ↗',
+          url: 'https://polisku.prudential.co.id/kalkulator/',
+          isComingSoon: false
+        },
+        properti: {
+          title: 'Brighton Real Estate',
+          reply: 'Untuk kebutuhan jual, beli, sewa rumah, ruko, tanah, maupun pendampingan KPR, silakan menuju portal resmi <strong>Brighton Real Estate</strong> bersama Raihan Cahtra Rizqy Prian Pratama.',
+          ctaLabel: 'Kunjungi Portal Brighton Real Estate ↗',
+          url: 'https://www.brighton.co.id/raihancahtrarizqyprianpratama',
+          isComingSoon: false
+        },
+        edukasi: {
+          title: 'Generation Academy',
+          reply: 'Untuk layanan bimbingan belajar, les privat, dan pendampingan akademik siswa berprestasi, rumah layanan resminya adalah <strong>Generation Academy (EduGenerasi)</strong>.',
+          ctaLabel: 'Masuk ke Generation Academy ↗',
+          url: 'https://edugenerasi.com/',
+          isComingSoon: false
+        },
+        umrah: {
+          title: 'Tanur Muthmainnah',
+          reply: 'Untuk perjalanan ibadah Umrah dan wisata halal berizin resmi dengan pembimbing amanah, silakan akses rumah layanan mitra kami di <strong>Tanur Muthmainnah</strong>.',
+          ctaLabel: 'Buka Portal Tanur Muthmainnah ↗',
+          url: 'https://www.tanurmuthmainnah.com/',
+          isComingSoon: false
+        },
+        bisnis: {
+          title: 'Nongkrong Academy',
+          reply: '<strong>Nongkrong Academy (#ENTREPRENEURCLASS)</strong> berfokus pada kelas wirausaha, konten kreator, properti, dan cyber security. Saat ini portalnya <strong>masih dibuatkan</strong> — Anda bisa mendaftar Waitlist Prioritas sekarang.',
+          ctaLabel: 'Daftar Waitlist Nongkrong Academy',
+          division: 'Nongkrong Academy',
+          isComingSoon: true
+        },
+        it: {
+          title: 'EXA.ID',
+          reply: '<strong>EXA.ID</strong> melayani pembuatan website, aplikasi, pengadaan hardware/software, jaringan, hingga lab komputer sekolah. Saat ini portalnya <strong>masih dibuatkan</strong> — Anda bisa masuk daftar prioritas pre-launch.',
+          ctaLabel: 'Daftar Waitlist EXA.ID',
+          division: 'EXA.ID',
+          isComingSoon: true
+        }
+      };
+
+      function appendChatBubble(sender, htmlContent, routeData = null) {
+        const wrapper = document.createElement('div');
+        wrapper.className = sender === 'user'
+          ? 'flex items-end justify-end gap-2'
+          : 'flex items-start gap-2.5';
+
+        if (sender === 'user') {
+          wrapper.innerHTML = `
+            <div class="rounded-2xl rounded-tr-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep font-medium p-3 text-xs sm:text-sm max-w-[82%] shadow-sm">
+              ${htmlContent}
+            </div>
+          `;
+        } else {
+          let actionHtml = '';
+          if (routeData) {
+            if (routeData.isComingSoon) {
+              actionHtml = `
+                <button type="button" data-division="${routeData.division}"
+                  class="open-waitlist-btn mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-gold text-brand-deep hover:brightness-105 transition-all">
+                  <span>🚧 ${routeData.ctaLabel}</span>
+                </button>
+              `;
+            } else {
+              actionHtml = `
+                <a href="${routeData.url}" target="_blank" rel="noopener noreferrer"
+                  class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-mint text-brand-deep hover:brightness-105 transition-all">
+                  <span>${routeData.ctaLabel}</span>
+                </a>
+              `;
+            }
+          }
+
+          wrapper.innerHTML = `
+            <div class="w-7 h-7 rounded-xl bg-brand-mint/20 text-emerald-700 dark:text-brand-mint flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
+              AI
+            </div>
+            <div class="rounded-2xl rounded-tl-sm bg-slate-100/95 dark:bg-slate-800/95 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed max-w-[88%]">
+              <div>${htmlContent}</div>
+              ${actionHtml}
+            </div>
+          `;
+        }
+
+        aiChatMessages.appendChild(wrapper);
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+      }
+
+      function detectIntentFromText(text) {
+        const q = text.toLowerCase();
+        if (q.includes('asuransi') || q.includes('proteksi') || q.includes('prudential') || q.includes('premi') || q.includes('kesehatan') || q.includes('jiwa') || q.includes('keuangan')) {
+          return 'proteksi';
+        }
+        if (q.includes('properti') || q.includes('rumah') || q.includes('tanah') || q.includes('ruko') || q.includes('apartemen') || q.includes('brighton') || q.includes('kpr')) {
+          return 'properti';
+        }
+        if (q.includes('bimbel') || q.includes('belajar') || q.includes('les') || q.includes('privat') || q.includes('edukasi') || q.includes('generation') || q.includes('sekolah')) {
+          return 'edukasi';
+        }
+        if (q.includes('umrah') || q.includes('umroh') || q.includes('haji') || q.includes('tanur') || q.includes('travel') || q.includes('ibadah')) {
+          return 'umrah';
+        }
+        if (q.includes('bisnis') || q.includes('wirausaha') || q.includes('entrepreneur') || q.includes('nongkrong') || q.includes('konten') || q.includes('cyber')) {
+          return 'bisnis';
+        }
+        if (q.includes('website') || q.includes('web') || q.includes('aplikasi') || q.includes('it') || q.includes('exa') || q.includes('komputer') || q.includes('jaringan') || q.includes('software')) {
+          return 'it';
+        }
+        return null;
+      }
+
+      function handleIntentSelection(intentKey, userDisplayLabel = null) {
+        const route = ROUTING_KNOWLEDGE[intentKey];
+        if (!route) return;
+        if (userDisplayLabel) {
+          appendChatBubble('user', userDisplayLabel);
+        }
+        setTimeout(() => {
+          appendChatBubble('ai', route.reply, route);
+        }, 220);
+      }
+
+      document.querySelectorAll('.intent-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const intent = btn.getAttribute('data-intent');
+          handleIntentSelection(intent, btn.textContent.trim());
+        });
+      });
+
+      aiChatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawText = aiChatInput.value.trim();
+        if (!rawText) return;
+
+        // Sanitize basic HTML characters
+        const safeText = rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendChatBubble('user', safeText);
+        aiChatInput.value = '';
+
+        const detected = detectIntentFromText(rawText);
+        setTimeout(() => {
+          if (detected) {
+            const route = ROUTING_KNOWLEDGE[detected];
+            appendChatBubble('ai', route.reply, route);
+          } else {
+            appendChatBubble(
+              'ai',
+              'Terima kasih! Untuk pertanyaan spesifik tersebut, Anda dapat memilih salah satu dari 6 pilar ekosistem kami di bawah atau langsung berdiskusi melalui form <strong>Konsultasi Cepat WhatsApp</strong>.'
+            );
+          }
+        }, 280);
+      });
+
+      resetChatBtn.addEventListener('click', () => {
+        aiChatMessages.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <div class="w-7 h-7 rounded-xl bg-brand-mint/20 text-emerald-700 dark:text-brand-mint flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">AI</div>
+            <div class="rounded-2xl rounded-tl-sm bg-slate-100/90 dark:bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed max-w-[88%]">
+              Percakapan direset. Silakan pilih topik layanan atau ketik kebutuhan Anda!
+            </div>
+          </div>
+        `;
+      });
+
+      /* =====================================================================
+       * 3. ECOSYSTEM FILTER TABS & WAITLIST MODAL (COMING SOON DIVISIONS)
+       * ===================================================================== */
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const ecosystemCards = document.querySelectorAll('.ecosystem-card');
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+
+          filterTabs.forEach(t => {
+            t.classList.remove('active', 'bg-brand-mint', 'text-brand-deep');
+            t.classList.add('text-slate-600', 'dark:text-slate-300');
+          });
+          tab.classList.add('active', 'bg-brand-mint', 'text-brand-deep');
+          tab.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+          ecosystemCards.forEach(card => {
+            const status = card.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Waitlist Modal Logic
+      const waitlistModal = document.getElementById('waitlistModal');
+      const closeWaitlistModalBtn = document.getElementById('closeWaitlistModalBtn');
+      const waitlistDivisionTitle = document.getElementById('waitlistDivisionTitle');
+      const waitlistDivisionDesc = document.getElementById('waitlistDivisionDesc');
+      const waitlistDivisionInput = document.getElementById('waitlistDivisionInput');
+      const waitlistForm = document.getElementById('waitlistForm');
+      const waitlistSavedCount = document.getElementById('waitlistSavedCount');
+
+      function openWaitlistModal(divisionName) {
+        waitlistDivisionTitle.textContent = divisionName;
+        waitlistDivisionInput.value = divisionName;
+        waitlistDivisionDesc.textContent = divisionName === 'EXA.ID'
+          ? 'Portal resmi EXA.ID (Digital Agency & Pengadaan IT) masih dibuatkan. Daftarkan kontak Anda untuk prioritas konsultasi proyek & peluncuran.'
+          : 'Portal resmi Nongkrong Academy (#ENTREPRENEURCLASS) masih dibuatkan. Daftarkan kontak Anda untuk akses gelombang pertama kelas bisnis.';
+
+        const existing = JSON.parse(localStorage.getItem('hans_ai_waitlist') || '[]');
+        waitlistSavedCount.textContent = existing.length > 0
+          ? `Anda telah terdaftar pada ${existing.length} antrean prioritas.`
+          : 'Jadilah yang pertama mendapat akses saat portal rilis.';
+
+        waitlistModal.classList.remove('hidden');
+        waitlistModal.classList.add('flex');
+      }
+
+      function closeWaitlistModal() {
+        waitlistModal.classList.add('hidden');
+        waitlistModal.classList.remove('flex');
+      }
+
+      // Event delegation for dynamically created waitlist buttons inside AI Chat too
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.open-waitlist-btn');
+        if (btn) {
+          const division = btn.getAttribute('data-division') || 'Nongkrong Academy';
+          openWaitlistModal(division);
+        }
+      });
+
+      closeWaitlistModalBtn.addEventListener('click', closeWaitlistModal);
+      waitlistModal.addEventListener('click', (e) => {
+        if (e.target === waitlistModal) closeWaitlistModal();
+      });
+
+      waitlistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const division = waitlistDivisionInput.value;
+        const name = document.getElementById('waitlistName').value.trim();
+        const contact = document.getElementById('waitlistContact').value.trim();
+        if (!name || !contact) return;
+
+        const existing = JSON.parse(localStorage.getItem('hans_ai_waitlist') || '[]');
+        existing.push({ division, name, contact, timestamp: new Date().toISOString() });
+        localStorage.setItem('hans_ai_waitlist', JSON.stringify(existing));
+
+        waitlistForm.reset();
+        closeWaitlistModal();
+        showToast(`Berhasil! ${name} terdaftar di Waitlist Prioritas ${division}.`);
+      });
+
+      /* =====================================================================
+       * 4. INTERACTIVE MINI-GAME: "HAN'S ECOSYSTEM DASH (AI AGENT QUEST)"
+       * ===================================================================== */
+      const canvas = document.getElementById('ecosystemGameCanvas');
+      const ctx = canvas.getContext('2d');
+      const gameContainer = document.getElementById('gameContainer');
+      const gameOverlay = document.getElementById('gameOverlay');
+      const gameOverlayTitle = document.getElementById('gameOverlayTitle');
+      const gameOverlaySubtitle = document.getElementById('gameOverlaySubtitle');
+      const overlayStartBtn = document.getElementById('overlayStartBtn');
+      const startGameBtn = document.getElementById('startGameBtn');
+      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+
+      const gameScoreDisplay = document.getElementById('gameScoreDisplay');
+      const gameComboDisplay = document.getElementById('gameComboDisplay');
+      const gameHighScoreDisplay = document.getElementById('gameHighScoreDisplay');
+      const rewardStatusBadge = document.getElementById('rewardStatusBadge');
+      const unlockedCodeBox = document.getElementById('unlockedCodeBox');
+      const applyRewardBtn = document.getElementById('applyRewardBtn');
+
+      let highScore = parseInt(localStorage.getItem('hans_ai_highscore') || '0', 10);
+      gameHighScoreDisplay.textContent = highScore;
+      if (highScore >= 150) {
+        unlockVipReward();
+      }
+
+      function unlockVipReward() {
+        rewardStatusBadge.textContent = 'Terbuka!';
+        rewardStatusBadge.className = 'text-[11px] font-mono px-2 py-0.5 rounded-md bg-brand-mint text-brand-deep font-bold';
+        unlockedCodeBox.classList.remove('hidden');
+      }
+
+      applyRewardBtn.addEventListener('click', () => {
+        const vipInput = document.getElementById('vipCodeInput');
+        vipInput.value = 'HAN-VIP-AI2026';
+        document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
+        showToast('Kode Prioritas HAN-VIP-AI2026 diterapkan ke form konsultasi!');
+      });
+
+      // Synthesized Web Audio Sound Effects (No external URLs needed)
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (err) {
+          // Audio blocked by browser policy until interaction
+        }
+      }
+
+      toggleSoundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        toggleSoundBtn.textContent = soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+      });
+
+      // Game State
+      const NODES = [
+        { icon: '🛡️', label: 'Proteksi', color: '#fb7185', points: 15 },
+        { icon: '🏠', label: 'Properti', color: '#FDD315', points: 15 },
+        { icon: '🎓', label: 'Edukasi', color: '#27B6C1', points: 15 },
+        { icon: '🕋', label: 'Umrah', color: '#1BD898', points: 20 },
+        { icon: '🚀', label: 'Bisnis', color: '#c084fc', points: 20 },
+        { icon: '💻', label: 'EXA.ID', color: '#38bdf8', points: 20 }
+      ];
+
+      let gameRunning = false;
+      let score = 0;
+      let combo = 1;
+      let playerX = 0.5; // Normalized 0..1
+      let targetX = 0.5;
+      let entities = [];
+      let particles = [];
+      let lastTimestamp = 0;
+      let spawnTimer = 0;
+      let keysPressed = {};
+
+      function resizeCanvas() {
+        const rect = gameContainer.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      function spawnEntity() {
+        const isBug = Math.random() < Math.min(0.26 + score * 0.0005, 0.48);
+        const x = 0.1 + Math.random() * 0.8;
+        const baseSpeed = 165 + Math.min(score * 0.65, 240);
+
+        if (isBug) {
+          entities.push({
+            type: 'bug',
+            x,
+            y: -30,
+            radius: 20,
+            speed: baseSpeed * 1.12,
+            icon: '👾',
+            color: '#ef4444'
+          });
+        } else {
+          const item = NODES[Math.floor(Math.random() * NODES.length)];
+          entities.push({
+            type: 'node',
+            x,
+            y: -30,
+            radius: 21,
+            speed: baseSpeed,
+            icon: item.icon,
+            label: item.label,
+            color: item.color,
+            points: item.points
+          });
+        }
+      }
+
+      function createBurst(px, py, color) {
+        for (let i = 0; i < 12; i++) {
+          const angle = (Math.PI * 2 * i) / 12;
+          const speed = 60 + Math.random() * 110;
+          particles.push({
+            x: px,
+            y: py,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0.45,
+            color
+          });
+        }
+      }
+
+      function startGame() {
+        resizeCanvas();
+        gameRunning = true;
+        score = 0;
+        combo = 1;
+        playerX = 0.5;
+        targetX = 0.5;
+        entities = [];
+        particles = [];
+        spawnTimer = 0;
+        lastTimestamp = performance.now();
+
+        gameScoreDisplay.textContent = '0';
+        gameComboDisplay.textContent = 'x1';
+        gameOverlay.classList.add('hidden');
+        playTone(520, 'triangle', 0.15, 0.08);
+      }
+
+      function endGame() {
+        gameRunning = false;
+        playTone(160, 'sawtooth', 0.35, 0.1);
+
+        if (score > highScore) {
+          highScore = score;
+          localStorage.setItem('hans_ai_highscore', String(highScore));
+          gameHighScoreDisplay.textContent = highScore;
+        }
+        if (score >= 150) {
+          unlockVipReward();
+        }
+
+        gameOverlayTitle.textContent = `Misi Selesai • Skor: ${score}`;
+        gameOverlaySubtitle.innerHTML = score >= 150
+          ? 'Luar biasa! Anda membuka <strong>Kode Prioritas VIP (HAN-VIP-AI2026)</strong>. Main lagi untuk pecahkan rekor!'
+          : `Kumpulkan <strong>${Math.max(0, 150 - score)} poin lagi</strong> untuk membuka Kode Prioritas VIP Konsultasi!`;
+        overlayStartBtn.textContent = 'Main Lagi';
+        gameOverlay.classList.remove('hidden');
+      }
+
+      function updateAndDrawGame(timestamp) {
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = timestamp;
+
+        const w = gameContainer.clientWidth;
+        const h = gameContainer.clientHeight;
+
+        // Clear background
+        ctx.fillStyle = '#071521';
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw subtle vertical data lanes
+        ctx.strokeStyle = 'rgba(39, 182, 193, 0.12)';
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 4; i++) {
+          const lx = (w / 5) * i;
+          ctx.beginPath();
+          ctx.moveTo(lx, 0);
+          ctx.lineTo(lx, h);
+          ctx.stroke();
+        }
+
+        if (gameRunning) {
+          // Keyboard movement
+          const moveSpeed = 1.15;
+          if (keysPressed['ArrowLeft'] || keysPressed['a'] || keysPressed['A']) {
+            targetX = Math.max(0.08, targetX - moveSpeed * dt);
+          }
+          if (keysPressed['ArrowRight'] || keysPressed['d'] || keysPressed['D']) {
+            targetX = Math.min(0.92, targetX + moveSpeed * dt);
+          }
+
+          // Smooth lerp player position
+          playerX += (targetX - playerX) * Math.min(1, dt * 16);
+
+          // Spawn entities
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) {
+            spawnEntity();
+            spawnTimer = Math.max(0.32, 0.85 - score * 0.0012);
+          }
+
+          const px = playerX * w;
+          const py = h - 52;
+          const playerRadius = 24;
+
+          // Update & Draw Entities
+          for (let i = entities.length - 1; i >= 0; i--) {
+            const ent = entities[i];
+            ent.y += ent.speed * dt;
+            const ex = ent.x * w;
+
+            // Collision Detection
+            const dist = Math.hypot(px - ex, py - ent.y);
+            if (dist < playerRadius + ent.radius - 4) {
+              if (ent.type === 'bug') {
+                createBurst(px, py, '#ef4444');
+                endGame();
+                break;
+              } else {
+                const earned = ent.points * combo;
+                score += earned;
+                combo = Math.min(5, combo + 1);
+                gameScoreDisplay.textContent = score;
+                gameComboDisplay.textContent = `x${combo}`;
+                createBurst(ex, ent.y, ent.color);
+                playTone(440 + combo * 75, 'sine', 0.12, 0.07);
+                if (score >= 150) unlockVipReward();
+                entities.splice(i, 1);
+                continue;
+              }
+            }
+
+            // Missed node resets combo
+            if (ent.y > h + 30) {
+              if (ent.type === 'node') {
+                combo = 1;
+                gameComboDisplay.textContent = 'x1';
+              }
+              entities.splice(i, 1);
+              continue;
+            }
+
+            // Draw Entity Glow Circle
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(ex, ent.y, ent.radius, 0, Math.PI * 2);
+            ctx.fillStyle = ent.type === 'bug' ? 'rgba(239, 68, 68, 0.22)' : 'rgba(27, 216, 152, 0.16)';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = ent.color;
+            ctx.stroke();
+
+            // Draw Emoji Icon
+            ctx.font = '20px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(ent.icon, ex, ent.y);
+            ctx.restore();
+          }
+
+          // Draw Player AI Core Drone
+          ctx.save();
+          const grad = ctx.createRadialGradient(px, py, 4, px, py, playerRadius + 10);
+          grad.addColorStop(0, '#1BD898');
+          grad.addColorStop(0.6, '#27B6C1');
+          grad.addColorStop(1, 'rgba(27, 216, 152, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, playerRadius + 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(px, py, playerRadius, 0, Math.PI * 2);
+          ctx.fillStyle = '#0b2236';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#1BD898';
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('AI', px, py);
+          ctx.restore();
+        }
+
+        // Update & Draw Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, p.life * 2);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(updateAndDrawGame);
+      }
+
+      // Pointer & Touch Controls on Canvas
+      function updatePointerPosition(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const relX = (clientX - rect.left) / rect.width;
+        targetX = Math.max(0.08, Math.min(0.92, relX));
+      }
+
+      canvas.addEventListener('mousemove', (e) => {
+        if (gameRunning) updatePointerPosition(e.clientX);
+      });
+      canvas.addEventListener('touchstart', (e) => {
+        if (gameRunning && e.touches[0]) updatePointerPosition(e.touches[0].clientX);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (gameRunning && e.touches[0]) updatePointerPosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        keysPressed[e.key] = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        keysPressed[e.key] = false;
+      });
+
+      startGameBtn.addEventListener('click', startGame);
+      overlayStartBtn.addEventListener('click', startGame);
+
+      /* =====================================================================
+       * 5. QUICK WHATSAPP CONSULTATION GENERATOR
+       * ===================================================================== */
+      const whatsappConsultForm = document.getElementById('whatsappConsultForm');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+
+      function buildConsultationMessage() {
+        const name = document.getElementById('clientName').value.trim() || 'Calon Klien';
+        const service = document.getElementById('serviceSelect').value;
+        const needs = document.getElementById('clientNeeds').value.trim() || '-';
+        const vip = document.getElementById('vipCodeInput').value.trim();
+
+        let msg = `Halo Tim *Consulting with Han's Agent AI*,\n\n`;
+        msg += `Perkenalkan, saya *${name}*.\n`;
+        msg += `• *Layanan:* ${service}\n`;
+        msg += `• *Kebutuhan:* ${needs}\n`;
+        if (vip) {
+          msg += `• *Kode Prioritas VIP:* ${vip}\n`;
+        }
+        msg += `\nMohon arahan dan jadwal konsultasinya. Terima kasih!`;
+        return msg;
+      }
+
+      copyBriefBtn.addEventListener('click', () => {
+        const text = buildConsultationMessage();
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+        showToast('Ringkasan pesan konsultasi berhasil disalin!');
+      });
+
+      whatsappConsultForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const message = buildConsultationMessage();
+        const waUrl = `https://wa.me/6285729637865?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Initialize Canvas & Start Render Loop on Window Load
+      window.onload = function () {
+        resizeCanvas();
+        lastTimestamp = performance.now();
+        requestAnimationFrame(updateAndDrawGame);
+      };
+    })();
   </script>
 </body>
 </html>
