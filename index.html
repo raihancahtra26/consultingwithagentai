@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consulting with Han's Agent AI — Ekosistem Layanan & Konsultasi Terpadu</title>
-  <meta name="description" content="Portal Ekosistem Terpadu Consulting with Han's Agent AI oleh Raihan Cahtra Rizqy Prian Pratama: Prudential, Brighton Real Estate, Generation Academy, Tanur Muthmainnah, Nongkrong Academy, dan EXA.ID." />
+  <title>Consulting with Han's Agent AI</title>
+  <meta name="description" content="Portal ekosistem layanan terpadu oleh Raihan Cahtra Rizqy Prian Pratama: Prudential, Brighton Real Estate, Generation Academy, Tanur Muthmainnah, Nongkrong Academy, dan EXA.ID." />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Unbounded & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -19,26 +20,23 @@
       theme: {
         extend: {
           fontFamily: {
+            unbounded: ['"Unbounded"', 'sans-serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
+            google: {
+              lightBg: '#FFFFFF',
+              lightBtn: '#F8F9FA',
+              lightFooter: '#F2F2F2',
+              darkBg: '#202124',
+              darkSurface: '#303134',
+              darkFooter: '#171717',
+            },
             brand: {
-              mint: '#1BD898',
-              teal: '#27B6C1',
               navy: '#124060',
-              deep: '#071521',
+              mint: '#1BD898',
+              cyan: '#27B6C1',
               gold: '#FDD315',
-            }
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
             }
           }
         }
@@ -47,935 +45,709 @@
   </script>
 
   <style>
-    /* Custom Glassmorphism & Smooth Scrollbar */
-    body {
+    html, body {
+      height: 100%;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .glass-panel {
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    .font-unbounded {
+      font-family: 'Unbounded', sans-serif;
     }
 
-    .dark .glass-card {
-      background: rgba(15, 36, 56, 0.62);
-      border: 1px solid rgba(39, 182, 193, 0.18);
-      box-shadow: 0 20px 45px -15px rgba(2, 10, 18, 0.7);
+    /* Classic Google Search Pill Elevation */
+    .google-search-pill {
+      transition: box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .google-search-pill:hover,
+    .google-search-pill:focus-within {
+      box-shadow: 0 1px 6px rgba(32, 33, 36, 0.22);
+    }
+    html.dark .google-search-pill:hover,
+    html.dark .google-search-pill:focus-within {
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(18, 64, 96, 0.1);
-      box-shadow: 0 18px 40px -15px rgba(18, 64, 96, 0.12);
+    /* Connected Autocomplete State */
+    .google-search-pill.is-open {
+      border-bottom-left-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+      border-bottom-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(32, 33, 36, 0.2);
+    }
+    html.dark .google-search-pill.is-open {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
-    .dark .glass-card:hover {
-      border-color: rgba(27, 216, 152, 0.45);
-      box-shadow: 0 24px 50px -12px rgba(27, 216, 152, 0.18);
+    /* Classic Google Action Button */
+    .google-action-btn {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .google-action-btn:hover {
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
     }
 
-    .glass-card:hover {
-      border-color: rgba(39, 182, 193, 0.5);
-      box-shadow: 0 24px 50px -12px rgba(39, 182, 193, 0.2);
+    /* App Shortcut Hover Circle */
+    .shortcut-item:hover .shortcut-tile {
+      background-color: rgba(32, 33, 36, 0.05);
+    }
+    html.dark .shortcut-item:hover .shortcut-tile {
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
-    .gradient-text {
-      background: linear-gradient(135deg, #1BD898 0%, #27B6C1 55%, #FDD315 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Standalone Squircle Logo Elevation */
+    .squircle-logo-shadow {
+      filter: drop-shadow(0 12px 24px rgba(14, 116, 214, 0.18));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
     }
-
-    .light .gradient-text {
-      background: linear-gradient(135deg, #0d9468 0%, #124060 65%, #1d8a94 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Ambient Mesh Grid */
-    .bg-grid-pattern {
-      background-size: 36px 36px;
-      background-image: 
-        linear-gradient(to right, rgba(39, 182, 193, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(39, 182, 193, 0.06) 1px, transparent 1px);
-    }
-
-    /* Game Canvas Styling */
-    #ecosystemGameCanvas {
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* Custom Scrollbar for AI Chat */
-    .chat-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(39, 182, 193, 0.35);
-      border-radius: 999px;
+    .squircle-logo-shadow:hover {
+      transform: translateY(-2px) scale(1.025);
+      filter: drop-shadow(0 16px 28px rgba(20, 184, 166, 0.24));
     }
   </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 dark:bg-[#06111c] dark:text-slate-100 transition-colors duration-300 selection:bg-brand-mint selection:text-brand-deep">
+<body class="min-h-screen flex flex-col justify-between bg-[#FFFFFF] text-[#202124] dark:bg-[#202124] dark:text-[#E8EAED] transition-colors duration-150 selection:bg-[#1BD898]/30">
 
-  <!-- Ambient Background Glow Orbs -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-grid-pattern">
-    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-brand-mint/15 dark:bg-brand-mint/10 blur-3xl animate-pulse-slow"></div>
-    <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-brand-teal/15 dark:bg-brand-teal/10 blur-3xl"></div>
-    <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-brand-gold/10 dark:bg-brand-gold/5 blur-3xl"></div>
-  </div>
+  <!-- 1. TOP MINIMAL UTILITY BAR (GOOGLE-STYLE RIGHT-ALIGNED) -->
+  <header class="w-full px-4 sm:px-6 h-16 flex items-center justify-end relative z-40">
+    <nav aria-label="Utilitas Atas" class="flex items-center gap-2.5 sm:gap-4 text-[13px]">
+      <button id="topConsultBtn" type="button"
+        class="text-[#202124] dark:text-[#E8EAED] hover:underline px-1.5 py-1">
+        Konsultasi
+      </button>
 
-  <!-- 1. TOP GLASS NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-panel bg-white/75 dark:bg-[#06111c]/80 border-b border-slate-200/70 dark:border-brand-teal/15 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Identity -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-mint via-brand-teal to-brand-navy p-[2px] shadow-lg shadow-brand-mint/20 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full rounded-[14px] bg-white dark:bg-[#081826] flex items-center justify-center">
-            <svg class="w-6 h-6 text-brand-teal dark:text-brand-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
-              Consulting with <span class="text-brand-teal dark:text-brand-mint">Han's Agent AI</span>
-            </span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-mint opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-mint"></span>
-            </span>
-            <span>AI System Online • v2.6</span>
-          </div>
-        </div>
-      </a>
+      <button id="topDoodleBtn" type="button"
+        class="text-[#202124] dark:text-[#E8EAED] hover:underline px-1.5 py-1">
+        Doodle Game
+      </button>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/70 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-800">
-        <a href="#ai-router" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-teal dark:hover:text-brand-mint transition-all">
-          AI Routing
-        </a>
-        <a href="#ekosistem" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-teal dark:hover:text-brand-mint transition-all">
-          Ekosistem Layanan (6)
-        </a>
-        <a href="#mini-game" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-gold transition-all flex items-center gap-1.5">
-          <span>🎮</span> AI Quest Game
-        </a>
-        <a href="#konsultasi" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800 hover:text-brand-teal dark:hover:text-brand-mint transition-all">
-          Konsultasi Cepat
-        </a>
-      </nav>
+      <!-- Light / Dark Theme Toggle -->
+      <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema"
+        class="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
 
-      <!-- Right Actions: Theme Toggle & Mobile Menu -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Terang/Gelap"
-          class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-brand-gold hover:scale-105 active:scale-95 transition-all">
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-brand-navy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      <!-- Classic Google 9-Dots App Launcher ("Waffle") -->
+      <div class="relative">
+        <button id="waffleToggleBtn" type="button" aria-label="Menu Layanan" aria-expanded="false" title="Layanan"
+          class="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z" />
           </svg>
         </button>
 
-        <a href="#ekosistem"
-          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/25 hover:brightness-105 active:scale-95 transition-all">
-          <span>Jelajahi Rumah</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" type="button" aria-label="Menu Navigasi"
-          class="lg:hidden p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden lg:hidden px-4 pb-4 pt-2 border-t border-slate-200/60 dark:border-slate-800 space-y-1.5">
-      <a href="#ai-router" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">🤖 AI Smart Routing</a>
-      <a href="#ekosistem" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">🏛️ 6 Rumah Layanan Ekosistem</a>
-      <a href="#mini-game" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">🎮 Mainkan Mini-Game AI Quest</a>
-      <a href="#konsultasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-brand-mint/10">💬 Konsultasi Cepat WhatsApp</a>
-    </div>
-  </header>
-
-  <main id="top" class="relative z-10">
-
-    <!-- 2. HERO SECTION & INTERACTIVE "HAN'S AGENT AI" SMART ROUTER -->
-    <section id="ai-router" class="pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        
-        <!-- Left Column: Executive Hero Pitch -->
-        <div class="lg:col-span-6 space-y-6">
-          <!-- Founder Credential Toggle Pill -->
-          <div class="inline-flex flex-col sm:flex-row sm:items-center gap-2 p-2 pr-4 rounded-2xl glass-card">
-            <span class="px-3 py-1 rounded-xl text-xs font-mono font-bold bg-brand-mint/20 text-emerald-700 dark:text-brand-mint">
-              EXECUTIVE HUB
-            </span>
-            <button id="toggleCredentialBtn" type="button" class="text-left text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-teal dark:hover:text-brand-mint transition-colors flex items-center gap-1.5">
-              <span id="founderNameDisplay">Raihan Cahtra Rizqy Prian Pratama</span>
-              <span class="text-[11px] px-2 py-0.5 rounded-lg bg-brand-gold/20 text-amber-700 dark:text-brand-gold font-mono">Gelar ▾</span>
-            </button>
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">
-            Satu Ekosistem Cerdas untuk <span class="gradient-text">Proteksi, Aset, Edukasi & Digital.</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            Selamat datang di portal terpadu <strong>Consulting with Han's Agent AI</strong>. Asisten pintar kami membantu mengarahkan kebutuhan finansial, properti, bimbingan belajar, perjalanan ibadah Umrah, hingga inkubasi bisnis & solusi IT langsung ke <strong>rumah layanan resminya</strong>.
-          </p>
-
-          <!-- Primary Hero Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#ekosistem"
-              class="px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-xl shadow-brand-mint/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
-              <span>Pilih Rumah Layanan</span>
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-
-            <a href="#mini-game"
-              class="px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base glass-card text-slate-800 dark:text-white hover:border-brand-gold/60 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
-              <span>🎮</span>
-              <span>Mainkan AI Quest</span>
-            </a>
-          </div>
-
-          <!-- Quick Ecosystem Metrics -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-lg">
-            <div class="p-3.5 rounded-2xl glass-card">
-              <div class="text-xl sm:text-2xl font-extrabold text-brand-teal dark:text-brand-mint">6 Pilar</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Ekosistem Terintegrasi</div>
-            </div>
-            <div class="p-3.5 rounded-2xl glass-card">
-              <div class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">4 Aktif</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Portal Resmi Siap Akses</div>
-            </div>
-            <div class="p-3.5 rounded-2xl glass-card">
-              <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-brand-gold">2 Segera</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">Nongkrong & EXA.ID</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Interactive Han's Agent AI Smart Router Widget -->
-        <div class="lg:col-span-6">
-          <div class="rounded-[28px] glass-card p-5 sm:p-6 relative overflow-hidden">
-            <!-- Top Decorative Accent Line -->
-            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-brand-mint via-brand-teal to-brand-gold"></div>
-
-            <!-- Widget Header -->
-            <div class="flex items-center justify-between pb-4 border-b border-slate-200/70 dark:border-slate-700/70">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-mint to-brand-teal flex items-center justify-center text-brand-deep font-extrabold shadow-md">
-                  AI
-                </div>
-                <div>
-                  <h2 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Han's Smart Routing Agent</h2>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Tanya kebutuhan Anda, AI akan arahkan ke rumah yang tepat</p>
-                </div>
-              </div>
-              <button id="resetChatBtn" type="button" title="Reset Percakapan"
-                class="text-xs font-mono px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-teal transition-colors">
-                Reset
-              </button>
-            </div>
-
-            <!-- Chat Messages Container -->
-            <div id="aiChatMessages" class="chat-scroll h-64 sm:h-72 overflow-y-auto py-4 space-y-3.5 pr-1">
-              <!-- Initial AI Welcome Message -->
-              <div class="flex items-start gap-2.5">
-                <div class="w-7 h-7 rounded-xl bg-brand-mint/20 text-emerald-700 dark:text-brand-mint flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-                  AI
-                </div>
-                <div class="rounded-2xl rounded-tl-sm bg-slate-100/90 dark:bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed max-w-[88%]">
-                  Halo! Saya <strong>Han's Agent AI</strong>. Silakan pilih topik di bawah atau ketik kebutuhan Anda (misal: <em>"hitung premi asuransi"</em>, <em>"cari rumah di Semarang"</em>, <em>"daftar umrah"</em>, atau <em>"buat website sekolah"</em>).
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Intent Pills -->
-            <div class="pt-2 pb-3">
-              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Pilih Topik Cepat:</div>
-              <div class="flex flex-wrap gap-1.5" id="quickIntentContainer">
-                <button type="button" data-intent="proteksi" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-brand-mint border border-emerald-500/20 hover:bg-brand-mint hover:text-brand-deep transition-all">
-                  🛡️ Proteksi & Keuangan
-                </button>
-                <button type="button" data-intent="properti" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-brand-gold border border-amber-500/20 hover:bg-brand-gold hover:text-brand-deep transition-all">
-                  🏠 Cari Properti
-                </button>
-                <button type="button" data-intent="edukasi" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-brand-teal border border-cyan-500/20 hover:bg-brand-teal hover:text-brand-deep transition-all">
-                  🎓 Bimbel & Edukasi
-                </button>
-                <button type="button" data-intent="umrah" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 hover:bg-teal-400 hover:text-brand-deep transition-all">
-                  🕋 Perjalanan Umrah
-                </button>
-                <button type="button" data-intent="bisnis" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 hover:bg-purple-400 hover:text-brand-deep transition-all">
-                  🚀 Kelas Bisnis (Segera)
-                </button>
-                <button type="button" data-intent="it" class="intent-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 hover:bg-sky-400 hover:text-brand-deep transition-all">
-                  💻 Solusi IT & Web (Segera)
-                </button>
-              </div>
-            </div>
-
-            <!-- AI Chat Input Form -->
-            <form id="aiChatForm" class="flex items-center gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
-              <input id="aiChatInput" type="text" placeholder="Ketik kebutuhan Anda di sini..." autocomplete="off"
-                class="flex-1 px-4 py-3 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-mint" />
-              <button type="submit" aria-label="Kirim Pesan"
-                class="px-4 py-3 rounded-2xl bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep font-bold text-sm hover:brightness-105 active:scale-95 transition-all shrink-0">
-                Kirim
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 6 ECOSYSTEM DIVISIONS GRID ("RUMAH LAYANAN TERPADU") -->
-    <section id="ekosistem" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <!-- Section Header & Filter Tabs -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="space-y-3 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-teal/15 text-brand-teal dark:text-brand-mint text-xs font-mono font-bold">
-            <span>🏛️ DIREKTORI RESMI EKOSISTEM</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            6 Rumah Layanan Terpadu
-          </h2>
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Setiap tombol diarahkan langsung ke portal resmi masing-masing divisi. Untuk unit yang sedang dalam tahap penyempurnaan sistem, Anda dapat mendaftar <strong>Waitlist Prioritas</strong>.
-          </p>
-        </div>
-
-        <!-- Filter Tabs -->
-        <div class="inline-flex p-1.5 rounded-2xl glass-card self-start md:self-auto" role="tablist">
-          <button type="button" data-filter="all" class="filter-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-mint text-brand-deep transition-all">
-            Semua (6)
-          </button>
-          <button type="button" data-filter="active" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-brand-mint transition-all">
-            Aktif Sekarang (4)
-          </button>
-          <button type="button" data-filter="coming-soon" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-brand-gold transition-all">
-            Masih Dibuatkan (2)
-          </button>
-        </div>
-      </div>
-
-      <!-- Cards Grid -->
-      <div id="ecosystemGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-
-        <!-- CARD 1: PRUDENTIAL LIFE ASSURANCE -->
-        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-600/20 border border-rose-500/30 flex items-center justify-center text-rose-500 group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Floating 9-Dots App Grid Popover (No redundant header text) -->
+        <div id="wafflePopover" role="menu"
+          class="hidden absolute right-0 mt-2 w-[310px] sm:w-[330px] rounded-3xl bg-[#F8FAFD] dark:bg-[#28292A] border border-[#E1E3E1] dark:border-[#3C4043] shadow-xl p-3 z-50">
+          <div class="bg-white dark:bg-[#1F1F1F] rounded-2xl p-3 grid grid-cols-3 gap-2">
+            <!-- 1. Prudential -->
+            <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
-                Portal Aktif
-              </span>
-            </div>
-
-            <div class="text-xs font-mono uppercase tracking-wider text-rose-600 dark:text-rose-400 font-semibold mb-1">
-              01 • Financial & Protection Advisory
-            </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
-              Prudential Life Assurance
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-              Perencanaan proteksi kesehatan, perlindungan jiwa, dana pendidikan, dan warisan keluarga secara terukur melalui kalkulator proteksi resmi Polisku Prudential.
-            </p>
-
-            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Simulasi & Kalkulator Kebutuhan Proteksi
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Asuransi Kesehatan & Perlindungan Penghasilan
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Konsultasi Perencanaan Keuangan Syariah & Konvensional
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
-            <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Buka Kalkulator Polisku</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Prudential</span>
             </a>
-          </div>
-        </article>
 
-        <!-- CARD 2: BRIGHTON REAL ESTATE -->
-        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/20 to-yellow-500/20 border border-amber-400/35 flex items-center justify-center text-amber-500 dark:text-brand-gold group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <!-- 2. Brighton -->
+            <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
-                Portal Aktif
-              </span>
-            </div>
-
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-brand-gold font-semibold mb-1">
-              02 • Property & Investment Advisory
-            </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
-              Brighton Real Estate
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-              Layanan jual, beli, sewa, dan investasi properti residensial maupun komersial di seluruh Indonesia bersama jaringan agen properti terpercaya Brighton.
-            </p>
-
-            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Katalog Rumah, Ruko, Tanah & Apartemen
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Pendampingan KPR Bank & Legalitas Transaksi
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Titip Jual / Sewa Properti Jaringan Nasional
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
-            <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Kunjungi Profil Brighton</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Brighton</span>
             </a>
-          </div>
-        </article>
 
-        <!-- CARD 3: GENERATION ACADEMY -->
-        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 border border-cyan-400/35 flex items-center justify-center text-cyan-600 dark:text-brand-teal group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
-                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+            <!-- 3. Generation -->
+            <a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                 </svg>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
-                Portal Aktif
-              </span>
-            </div>
-
-            <div class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-brand-teal font-semibold mb-1">
-              03 • EdTech & Private Tutoring
-            </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
-              Generation Academy
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-              Lembaga bimbingan belajar modern dan pendampingan akademik personal untuk mencetak generasi unggul, berprestasi, dan siap menghadapi tantangan masa depan.
-            </p>
-
-            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Les Privat & Bimbingan Akademik Terstruktur
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Persiapan Ujian Sekolah, UTBK & Kompetisi
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Tutor Berpengalaman & Laporan Perkembangan Siswa
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
-            <a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Masuk ke EduGenerasi</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Generation</span>
             </a>
-          </div>
-        </article>
 
-        <!-- CARD 4: TANUR MUTHMAINNAH -->
-        <article data-status="active" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400/20 to-teal-600/20 border border-emerald-400/35 flex items-center justify-center text-emerald-600 dark:text-brand-mint group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <!-- 4. Tanur -->
+            <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-[#1BD898] flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-brand-mint border border-emerald-500/25">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
-                Portal Aktif
-              </span>
-            </div>
-
-            <div class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-brand-mint font-semibold mb-1">
-              04 • Umrah & Halal Travel Partner
-            </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
-              Tanur Muthmainnah
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-              Biro perjalanan ibadah Umrah dan wisata halal berizin resmi dengan pelayanan amanah, pembimbing ibadah berpengalaman, serta kenyamanan fasilitas terbaik.
-            </p>
-
-            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Paket Umrah Reguler, VIP & Umrah Plus
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Jadwal Keberangkatan Pasti & Legalitas Resmi
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-mint font-bold">✓</span> Pendampingan Manasik & Muthawwif Profesional
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
-            <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/20 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Buka Portal Tanur Muthmainnah</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Tanur</span>
             </a>
-          </div>
-        </article>
 
-        <!-- CARD 5: NONGKRONG ACADEMY (MASIH DIBUATKAN) -->
-        <article data-status="coming-soon" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-600/20 border border-purple-500/35 flex items-center justify-center text-purple-600 dark:text-purple-400 group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <!-- 5. Nongkrong Academy -->
+            <button type="button" data-division="Nongkrong Academy"
+              class="open-waitlist-btn flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center relative">
+              <span class="absolute top-2 right-3 w-2 h-2 rounded-full bg-amber-400" title="Segera"></span>
+              <div class="w-10 h-10 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-brand-gold border border-amber-500/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
-                Masih Dibuatkan
-              </span>
-            </div>
-
-            <div class="text-xs font-mono uppercase tracking-wider text-purple-600 dark:text-purple-400 font-semibold mb-1">
-              05 • #ENTREPRENEURCLASS Hub
-            </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
-              Nongkrong Academy
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-              Komunitas dan akademi praktis wirausaha modern (#ENTREPRENEURCLASS) yang memadukan praktik bisnis nyata, kreasi konten digital, investasi properti, dan literasi keamanan siber.
-            </p>
-
-            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-brand-gold font-bold">★</span> Entrepreneurship & Business Blueprint
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-gold font-bold">★</span> Content Creation & Personal Branding
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-gold font-bold">★</span> Property Mastery & Cyber Security Awareness
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
-            <button type="button" data-division="Nongkrong Academy"
-              class="open-waitlist-btn w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-slate-900 dark:bg-slate-800 text-amber-400 dark:text-brand-gold border border-amber-500/40 hover:bg-brand-gold hover:text-brand-deep active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Masih Dibuatkan • Daftar Waitlist</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-              </svg>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Nongkrong</span>
             </button>
-          </div>
-        </article>
 
-        <!-- CARD 6: EXA.ID (MASIH DIBUATKAN) -->
-        <article data-status="coming-soon" class="ecosystem-card group rounded-[26px] glass-card p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 relative overflow-hidden">
-          <div>
-            <div class="flex items-start justify-between gap-4 mb-5">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/20 border border-sky-500/35 flex items-center justify-center text-sky-600 dark:text-sky-400 group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            <!-- 6. EXA.ID -->
+            <button type="button" data-division="EXA.ID"
+              class="open-waitlist-btn flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center relative">
+              <span class="absolute top-2 right-3 w-2 h-2 rounded-full bg-amber-400" title="Segera"></span>
+              <div class="w-10 h-10 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                 </svg>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-brand-gold border border-amber-500/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
-                Masih Dibuatkan
-              </span>
-            </div>
-
-            <div class="text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-1">
-              06 • Digital Agency & IT Solution
-            </div>
-            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2.5">
-              EXA.ID
-            </h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-              Mitra transformasi digital dan pengadaan infrastruktur teknologi informasi terpadu untuk bisnis, instansi, hingga laboratorium komputer sekolah modern.
-            </p>
-
-            <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
-              <li class="flex items-center gap-2">
-                <span class="text-brand-gold font-bold">★</span> Pengembangan Website, Aplikasi & Sistem Informasi
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-gold font-bold">★</span> Pengadaan Hardware, Software & Infrastruktur Jaringan
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="text-brand-gold font-bold">★</span> Solusi Setup & Maintenance Lab Komputer Sekolah
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-700/70">
-            <button type="button" data-division="EXA.ID"
-              class="open-waitlist-btn w-full py-3.5 px-5 rounded-2xl font-bold text-sm bg-slate-900 dark:bg-slate-800 text-amber-400 dark:text-brand-gold border border-amber-500/40 hover:bg-brand-gold hover:text-brand-deep active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Masih Dibuatkan • Daftar Waitlist</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-              </svg>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">EXA.ID</span>
             </button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- 4. INTERACTIVE MINI-GAME: "HAN'S ECOSYSTEM DASH (AI AGENT QUEST)" -->
-    <section id="mini-game" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="rounded-[32px] glass-card p-6 sm:p-10 relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-mint via-brand-gold to-brand-teal"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Left Info & Rewards Panel -->
-          <div class="lg:col-span-5 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/15 text-amber-700 dark:text-brand-gold text-xs font-mono font-bold">
-              <span>🎮 INTERACTIVE MINI-GAME</span>
-            </div>
-
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">
-              Han's Ecosystem Dash: <span class="text-brand-teal dark:text-brand-mint">AI Agent Quest</span>
-            </h2>
-
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Kendalikan <strong>AI Core Drone</strong> melintasi jalur data! Kumpulkan node ekosistem positif (<em>Proteksi, Properti, Edukasi, Umrah, Bisnis, IT</em>) dan hindari <em>System Glitch</em> merah.
-            </p>
-
-            <!-- Score & High Score Cards -->
-            <div class="grid grid-cols-3 gap-3">
-              <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center">
-                <div class="text-[11px] font-mono text-slate-500">SKOR SAAT INI</div>
-                <div id="gameScoreDisplay" class="text-xl sm:text-2xl font-extrabold text-brand-teal dark:text-brand-mint font-mono">0</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center">
-                <div class="text-[11px] font-mono text-slate-500">COMBO</div>
-                <div id="gameComboDisplay" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-brand-gold font-mono">x1</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center">
-                <div class="text-[11px] font-mono text-slate-500">REKOR TERTINGGI</div>
-                <div id="gameHighScoreDisplay" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white font-mono">0</div>
-              </div>
-            </div>
-
-            <!-- Unlockable Priority Voucher Box -->
-            <div id="rewardBanner" class="p-4 rounded-2xl border border-dashed border-brand-mint/40 bg-brand-mint/5 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-mono font-bold text-emerald-700 dark:text-brand-mint">🎁 TARGET REWARD: 150 POIN</span>
-                <span id="rewardStatusBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Terkunci</span>
-              </div>
-              <p id="rewardDescription" class="text-xs text-slate-600 dark:text-slate-300">
-                Capai <strong>150 poin</strong> untuk membuka <em>Kode Prioritas VIP Konsultasi</em> yang bisa langsung dilampirkan ke WhatsApp!
-              </p>
-              <div id="unlockedCodeBox" class="hidden pt-1 flex items-center justify-between gap-2">
-                <code class="px-3 py-1.5 rounded-xl bg-brand-deep text-brand-mint font-mono text-xs font-bold tracking-wider">HAN-VIP-AI2026</code>
-                <button type="button" id="applyRewardBtn" class="px-3 py-1.5 rounded-xl bg-brand-mint text-brand-deep text-xs font-bold hover:brightness-105">
-                  Pakai di Konsultasi ↓
-                </button>
-              </div>
-            </div>
-
-            <!-- Game Controls & Audio Toggle -->
-            <div class="flex flex-wrap items-center gap-3">
-              <button id="startGameBtn" type="button"
-                class="px-5 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-lg shadow-brand-mint/25 hover:brightness-105 active:scale-95 transition-all">
-                ▶ Mulai Permainan
-              </button>
-              <button id="toggleSoundBtn" type="button"
-                class="px-4 py-3 rounded-2xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-teal transition-all">
-                🔊 Suara: ON
-              </button>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Kontrol: Geser jari/mouse di layar game atau gunakan tombol panah <strong>← / →</strong> (A / D).
-            </p>
-          </div>
-
-          <!-- Right Game Canvas Container -->
-          <div class="lg:col-span-7">
-            <div id="gameContainer" class="relative w-full h-[360px] sm:h-[410px] rounded-[24px] overflow-hidden border-2 border-slate-200 dark:border-brand-teal/30 bg-[#071521] shadow-2xl">
-              <canvas id="ecosystemGameCanvas" class="w-full h-full block"></canvas>
-
-              <!-- Game Overlay (Start / Game Over) -->
-              <div id="gameOverlay" class="absolute inset-0 bg-[#06111c]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-mint to-brand-teal flex items-center justify-center text-3xl shadow-lg shadow-brand-mint/30 mb-4 animate-float">
-                  🛸
-                </div>
-                <h3 id="gameOverlayTitle" class="text-xl sm:text-2xl font-extrabold text-white mb-2">
-                  Siap Menjelajahi Ekosistem?
-                </h3>
-                <p id="gameOverlaySubtitle" class="text-xs sm:text-sm text-slate-300 max-w-md mb-6">
-                  Tangkap node layanan (🛡️ 🏠 🎓 🕋 🚀 💻) untuk menambah skor & kombo, dan hindari bug merah (👾)!
-                </p>
-                <button id="overlayStartBtn" type="button"
-                  class="px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-xl shadow-brand-mint/30 hover:scale-105 active:scale-95 transition-all">
-                  Mulai Misi Sekarang
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- 5. QUICK CONSULTATION & WHATSAPP DIRECT GENERATOR -->
-    <section id="konsultasi" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-      <div class="rounded-[32px] glass-card p-6 sm:p-10">
-        <div class="text-center max-w-2xl mx-auto mb-8 space-y-2.5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mint/15 text-emerald-700 dark:text-brand-mint text-xs font-mono font-bold">
-            <span>💬 DIRECT EXECUTIVE DESK</span>
+      <!-- Google Sign-In ("Masuk") / Signed-In Profile Avatar -->
+      <div class="relative">
+        <!-- Signed-Out Button -->
+        <button id="googleSignInBtn" type="button"
+          class="font-unbounded text-[11px] font-medium px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#202124] shadow-sm transition-colors flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+          </svg>
+          <span>Masuk</span>
+        </button>
+
+        <!-- Signed-In Avatar Trigger -->
+        <button id="accountAvatarBtn" type="button" aria-label="Akun Google"
+          class="hidden w-9 h-9 rounded-full p-0.5 ring-2 ring-[#1BD898] hover:ring-4 transition-all overflow-hidden bg-[#124060] text-white font-unbounded text-xs font-semibold items-center justify-center">
+          <img id="accountAvatarImg" src="" alt="Foto Profil" class="w-full h-full object-cover rounded-full hidden" />
+          <span id="accountAvatarFallback">G</span>
+        </button>
+
+        <!-- Google-Style Account Popover -->
+        <div id="accountPopover"
+          class="hidden absolute right-0 mt-2 w-[310px] rounded-3xl bg-[#F8FAFD] dark:bg-[#28292A] border border-[#E1E3E1] dark:border-[#3C4043] shadow-xl p-4 z-50">
+          <div class="bg-white dark:bg-[#1F1F1F] rounded-2xl p-4 text-center">
+            <div class="w-14 h-14 rounded-full mx-auto mb-2.5 overflow-hidden bg-[#124060] text-white font-unbounded text-lg font-semibold flex items-center justify-center ring-2 ring-[#1BD898]/60">
+              <img id="popoverAvatarImg" src="" alt="Profil" class="w-full h-full object-cover hidden" />
+              <span id="popoverAvatarFallback">G</span>
+            </div>
+            <p id="popoverUserName" class="font-unbounded text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+              Pengguna Google
+            </p>
+            <p id="popoverUserEmail" class="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
+              pengguna@gmail.com
+            </p>
+            <span id="popoverAuthModeBadge" class="inline-block mt-2 text-[10px] font-unbounded px-2.5 py-0.5 rounded-full bg-[#1BD898]/15 text-[#0F766E] dark:text-[#1BD898]">
+              Tersinkronisasi
+            </span>
+
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] text-left">
+              <div class="p-2 rounded-xl bg-[#F8F9FA] dark:bg-[#28292A]">
+                <span class="block text-[10px] text-[#5F6368] dark:text-[#9AA0A6]">Skor Doodle</span>
+                <strong id="popoverBestScore" class="font-unbounded text-xs text-[#202124] dark:text-[#E8EAED]">0</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-[#F8F9FA] dark:bg-[#28292A]">
+                <span class="block text-[10px] text-[#5F6368] dark:text-[#9AA0A6]">Waitlist</span>
+                <strong id="popoverWaitlistCount" class="font-unbounded text-xs text-[#202124] dark:text-[#E8EAED]">0</strong>
+              </div>
+            </div>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-            Konsultasi Cepat via WhatsApp
+
+          <button id="googleSignOutBtn" type="button"
+            class="w-full mt-2.5 py-2.5 rounded-2xl bg-white dark:bg-[#1F1F1F] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-xs font-medium text-[#202124] dark:text-[#E8EAED] border border-[#E1E3E1] dark:border-[#3C4043] transition-colors">
+            Keluar dari Akun
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. CENTERED GOOGLE-STYLE HERO SECTION (STANDALONE SQUIRCLE ICON ONLY) -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pb-16 -mt-6">
+
+    <!-- Standalone Custom Squircle Icon Logo -->
+    <div class="mb-8 select-none flex items-center justify-center">
+      <button id="brandResetBtn" type="button" aria-label="Beranda" class="focus:outline-none">
+        <svg id="heroSquircleLogo" width="92" height="92" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"
+          class="squircle-logo-shadow w-[88px] h-[88px] sm:w-[92px] sm:h-[92px]">
+          <defs>
+            <!-- Royal Blue to Bright Cyan-Teal Squircle Gradient -->
+            <linearGradient id="squircleBgGrad" x1="24" y1="198" x2="196" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1D4ED8" />
+              <stop offset="52%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#1BD898" />
+            </linearGradient>
+
+            <!-- White-to-Teal Soft Gloss Gradient for Geometric 'h' -->
+            <linearGradient id="hGlyphGrad" x1="68" y1="68" x2="132" y2="156" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="68%" stop-color="#F0FDFA" />
+              <stop offset="100%" stop-color="#5EEAD4" />
+            </linearGradient>
+
+            <!-- Upper-Right Diagonal Pill Bar Gradient -->
+            <linearGradient id="diagBarGrad" x1="120" y1="62" x2="164" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#5EEAD4" />
+            </linearGradient>
+          </defs>
+
+          <!-- Rounded Squircle Base -->
+          <rect x="10" y="10" width="200" height="200" rx="56" fill="url(#squircleBgGrad)" />
+
+          <!-- Geometric Lowercase 'h' Stem & Arch -->
+          <path d="M68 68C68 61.3726 73.3726 56 80 56C86.6274 56 92 61.3726 92 68V103.5L114.5 92.2C123.5 87.7 134 94.2 134 104.3V148C134 154.627 128.627 160 122 160C115.373 160 110 154.627 110 148V116.5L92 125.5V148C92 154.627 86.6274 160 80 160C73.3726 160 68 154.627 68 148V68Z"
+            fill="url(#hGlyphGrad)" />
+
+          <!-- Upper-Right Diagonal Pill Bar -->
+          <path d="M123.2 63.4C127.6 58.9 134.9 59.1 139.1 63.8L161.4 89.2C165.6 93.9 164.8 101.2 159.7 104.9C155.4 108.1 149.4 107.6 145.6 103.8L123.1 80.5C118.7 75.9 118.7 68.1 123.2 63.4Z"
+            fill="url(#diagBarGrad)" />
+
+          <!-- Cyan-Teal Rounded Play Triangle -->
+          <path d="M141 114.6C141 109.9 146.1 107.0 150.1 109.4L165.4 118.5C169.3 120.8 169.3 126.5 165.4 128.8L150.1 137.9C146.1 140.3 141 137.4 141 132.7V114.6Z"
+            fill="#2DD4BF" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Iconic Google Pill Search Bar + Live Autocomplete Container -->
+    <div class="w-full max-w-[584px] relative z-30">
+      <form id="searchForm" autocomplete="off">
+        <div id="searchPillBox"
+          class="google-search-pill flex items-center h-12 px-4 rounded-full border border-[#DFE1E5] dark:border-[#5F6368] bg-white dark:bg-[#303134]">
+          <!-- Left Magnifying Glass Icon -->
+          <svg class="w-5 h-5 text-[#9AA0A6] shrink-0 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+
+          <!-- Search Input -->
+          <input id="searchInput" type="text"
+            placeholder="Cari layanan atau tanya kebutuhanmu..."
+            aria-label="Cari layanan atau tanya kebutuhanmu"
+            class="w-full bg-transparent text-sm sm:text-[15px] text-[#202124] dark:text-[#E8EAED] placeholder-[#80868B] focus:outline-none" />
+
+          <!-- Clear Button -->
+          <button id="clearSearchBtn" type="button" aria-label="Hapus pencarian"
+            class="hidden text-[#70757A] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-2 text-lg leading-none">
+            ×
+          </button>
+
+          <!-- Divider & AI Sparkle Route Icon -->
+          <span id="searchDivider" class="hidden h-5 w-[1px] bg-[#DADCE0] dark:bg-[#5F6368] mx-1"></span>
+          <button type="submit" aria-label="Arahkan Layanan" title="Arahkan Layanan"
+            class="pl-2 text-[#124060] dark:text-[#1BD898] hover:opacity-80 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Live Google-Style Autocomplete Dropdown -->
+      <div id="autocompleteDropdown"
+        class="hidden absolute left-0 right-0 top-12 rounded-b-3xl border border-t-0 border-[#DFE1E5] dark:border-[#5F6368] bg-white dark:bg-[#303134] shadow-lg overflow-hidden pb-2">
+        <div class="mx-4 border-t border-[#E8EAED] dark:border-[#5F6368]/60 mb-1"></div>
+        <ul id="autocompleteList" role="listbox" class="text-sm">
+          <!-- Populated dynamically via JS -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Two Classic Google Buttons Directly Below Search Bar -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+      <button id="routeServiceBtn" type="button"
+        class="google-action-btn font-unbounded h-9 px-4 rounded bg-[#F8F9FA] dark:bg-[#303134] border border-[#F8F9FA] dark:border-[#303134] hover:border-[#DADCE0] dark:hover:border-[#5F6368] text-[11px] font-medium text-[#3C4043] dark:text-[#E8EAED]">
+        Arahkan Layanan
+      </button>
+
+      <button id="luckyBtn" type="button"
+        class="google-action-btn font-unbounded h-9 px-4 rounded bg-[#F8F9FA] dark:bg-[#303134] border border-[#F8F9FA] dark:border-[#303134] hover:border-[#DADCE0] dark:hover:border-[#5F6368] text-[11px] font-medium text-[#3C4043] dark:text-[#E8EAED]">
+        Saya Lagi Beruntung
+      </button>
+    </div>
+
+    <!-- Clean Google-Style Search Result Card (Hidden by default; shown on query submit) -->
+    <div id="searchResultCard" class="hidden w-full max-w-[584px] mt-7 rounded-2xl border border-[#DFE1E5] dark:border-[#3C4043] bg-white dark:bg-[#303134]/60 p-5 transition-all">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="resultBreadcrumb" class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+              polisku.prudential.co.id › kalkulator
+            </span>
+            <span id="resultSoonBadge" class="hidden font-unbounded text-[9px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Masih Dibuatkan
+            </span>
+          </div>
+          <h2 id="resultTitle" class="font-unbounded font-semibold text-base sm:text-lg text-[#1A0DAB] dark:text-[#8AB4F8]">
+            Prudential Life Assurance
           </h2>
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
-            Pilih pilar layanan yang Anda minati, tulis ringkasan kebutuhan, dan langsung terhubung dengan tim konsultan <strong>Raihan Cahtra Rizqy Prian Pratama</strong>.
+          <p id="resultDescription" class="text-[13px] sm:text-sm text-[#4D5156] dark:text-[#BDC1C6] mt-1.5 leading-relaxed">
+            Simulasi kebutuhan proteksi jiwa, kesehatan, dan perencanaan dana masa depan.
           </p>
         </div>
 
-        <form id="whatsappConsultForm" class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-                Nama Lengkap Anda *
-              </label>
-              <input id="clientName" type="text" required placeholder="Contoh: Budi Santoso"
-                class="w-full px-4 py-3.5 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-brand-mint" />
-            </div>
+        <button id="closeResultCardBtn" type="button"
+          class="text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-2 py-1 rounded hover:bg-black/5 dark:hover:bg-white/5 shrink-0">
+          Tutup
+        </button>
+      </div>
 
-            <div>
-              <label for="serviceSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-                Pilih Rumah Layanan *
-              </label>
-              <select id="serviceSelect"
-                class="w-full px-4 py-3.5 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-brand-mint">
-                <option value="Prudential Life Assurance (Proteksi & Keuangan)">01. Prudential Life Assurance (Proteksi & Keuangan)</option>
-                <option value="Brighton Real Estate (Jual/Beli/Sewa Properti)">02. Brighton Real Estate (Properti & Investasi)</option>
-                <option value="Generation Academy (Bimbel & Les Privat)">03. Generation Academy (Edukasi & Les Privat)</option>
-                <option value="Tanur Muthmainnah (Paket Ibadah Umrah)">04. Tanur Muthmainnah (Perjalanan Ibadah Umrah)</option>
-                <option value="Nongkrong Academy (#ENTREPRENEURCLASS - Waitlist)">05. Nongkrong Academy (Waitlist Kelas Bisnis)</option>
-                <option value="EXA.ID (Digital Agency & Pengadaan IT - Waitlist)">06. EXA.ID (Waitlist Solusi IT & Website)</option>
-              </select>
-            </div>
+      <div id="resultActionRow" class="mt-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-3">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+
+    <!-- Google Homepage Circular App Shortcuts Row -->
+    <section id="shortcutsSection" aria-label="Pintasan Ekosistem" class="w-full max-w-[584px] mt-8">
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-1">
+
+        <!-- 1. Prudential -->
+        <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-rose-600 dark:text-rose-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
           </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Prudential</span>
+        </a>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div class="sm:col-span-2">
-              <label for="clientNeeds" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-                Ringkasan Kebutuhan / Pertanyaan *
-              </label>
-              <textarea id="clientNeeds" rows="3" required placeholder="Tuliskan detail singkat kebutuhan Anda agar kami dapat menyiapkan solusi terbaik..."
-                class="w-full px-4 py-3 rounded-2xl text-sm bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-brand-mint"></textarea>
-            </div>
-
-            <div>
-              <label for="vipCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-                Kode Prioritas (Opsional)
-              </label>
-              <input id="vipCodeInput" type="text" placeholder="Contoh: HAN-VIP-AI2026"
-                class="w-full px-4 py-3.5 rounded-2xl text-sm font-mono bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-brand-mint focus:outline-none focus:border-brand-mint" />
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
-                Dapatkan kode VIP dengan meraih 150 poin di mini-game AI Quest.
-              </p>
-            </div>
+        <!-- 2. Brighton -->
+        <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-amber-600 dark:text-amber-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
           </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Brighton</span>
+        </a>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
-            <button type="button" id="copyBriefBtn"
-              class="px-5 py-3.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-brand-teal transition-all">
-              📋 Salin Pesan Konsultasi
-            </button>
-
-            <button type="submit"
-              class="px-7 py-3.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep shadow-xl shadow-brand-mint/25 hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-              <span>Kirim ke WhatsApp Sekarang</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
+        <!-- 3. Generation -->
+        <a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-sky-600 dark:text-sky-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
           </div>
-        </form>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Generation</span>
+        </a>
+
+        <!-- 4. Tanur -->
+        <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-emerald-600 dark:text-[#1BD898] mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Tanur</span>
+        </a>
+
+        <!-- 5. Nongkrong (Waitlist) -->
+        <button type="button" data-division="Nongkrong Academy"
+          class="open-waitlist-btn shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors relative">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-purple-600 dark:text-purple-400 mb-2 transition-colors relative">
+            <span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-[#202124]" title="Segera"></span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Nongkrong</span>
+        </button>
+
+        <!-- 6. EXA.ID (Waitlist) -->
+        <button type="button" data-division="EXA.ID"
+          class="open-waitlist-btn shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors relative">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-cyan-600 dark:text-cyan-400 mb-2 transition-colors relative">
+            <span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-[#202124]" title="Segera"></span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">EXA.ID</span>
+        </button>
+
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-slate-200/80 dark:border-slate-800/90 bg-white/60 dark:bg-[#050e17]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-200/70 dark:border-slate-800">
-        <div class="md:col-span-5 space-y-3">
-          <div class="font-extrabold text-lg text-slate-900 dark:text-white">
-            Consulting with <span class="text-brand-teal dark:text-brand-mint">Han's Agent AI</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Portal ekosistem konsultasi multi-sektor & transformasi digital yang dikelola oleh <strong>Raihan Cahtra Rizqy Prian Pratama</strong>. Menghubungkan kebutuhan masyarakat dengan solusi profesional terpercaya.
-          </p>
-          <div class="text-xs font-mono text-slate-500">
-            WhatsApp Resmi: +62 857-2963-7865
-          </div>
-        </div>
-
-        <div class="md:col-span-4 space-y-2.5">
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">Portal Resmi Aktif</div>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            <li><a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">1. Prudential Life Assurance ↗</a></li>
-            <li><a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">2. Brighton Real Estate ↗</a></li>
-            <li><a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">3. Generation Academy ↗</a></li>
-            <li><a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors">4. Tanur Muthmainnah ↗</a></li>
-          </ul>
-        </div>
-
-        <div class="md:col-span-3 space-y-2.5">
-          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">Pengembangan Sistem</div>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            <li>
-              <button type="button" data-division="Nongkrong Academy" class="open-waitlist-btn hover:text-brand-gold transition-colors text-left">
-                5. Nongkrong Academy <span class="text-[11px] font-mono text-amber-500">(Masih Dibuatkan)</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" data-division="EXA.ID" class="open-waitlist-btn hover:text-brand-gold transition-colors text-left">
-                6. EXA.ID <span class="text-[11px] font-mono text-amber-500">(Masih Dibuatkan)</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+  <!-- 3. CLASSIC GOOGLE SINGLE-LINE BOTTOM FOOTER -->
+  <footer class="w-full bg-[#F2F2F2] dark:bg-[#171717] border-t border-[#DADCE0]/60 dark:border-[#3C4043]/60 text-[13px] text-[#70757A] dark:text-[#9AA0A6]">
+    <div class="px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        Semarang, Indonesia
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <div>© 2026 Consulting with Han's Agent AI. All rights reserved.</div>
-        <div class="font-mono">Built for Modern Multi-Sector Advisory Ecosystem</div>
+      <div class="flex items-center gap-5">
+        <button id="footerAboutBtn" type="button" class="hover:underline">
+          Tentang
+        </button>
+        <button id="footerServicesBtn" type="button" class="hover:underline">
+          Layanan
+        </button>
+        <button id="footerGameBtn" type="button" class="hover:underline">
+          Doodle Game
+        </button>
+        <button id="footerConsultBtn" type="button" class="hover:underline">
+          Konsultasi
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- WAITLIST MODAL FOR COMING SOON DIVISIONS (NONGKRONG ACADEMY & EXA.ID) -->
-  <div id="waitlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-[28px] glass-card bg-white dark:bg-[#0b1d2e] p-6 sm:p-7 relative shadow-2xl border border-brand-gold/30">
-      <button id="closeWaitlistModalBtn" type="button" aria-label="Tutup Modal"
-        class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center font-bold">
+  <!-- 4A. ABOUT MODAL -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-6 shadow-2xl relative">
+      <button id="closeAboutBtn" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
         ✕
       </button>
 
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-gold/15 text-amber-700 dark:text-brand-gold text-xs font-mono font-bold mb-3">
-        <span>🚧 STATUS: MASIH DIBUATKAN</span>
+      <div class="mb-4">
+        <svg width="44" height="44" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="200" height="200" rx="56" fill="url(#squircleBgGrad)" />
+          <path d="M68 68C68 61.3726 73.3726 56 80 56C86.6274 56 92 61.3726 92 68V103.5L114.5 92.2C123.5 87.7 134 94.2 134 104.3V148C134 154.627 128.627 160 122 160C115.373 160 110 154.627 110 148V116.5L92 125.5V148C92 154.627 86.6274 160 80 160C73.3726 160 68 154.627 68 148V68Z" fill="url(#hGlyphGrad)" />
+          <path d="M123.2 63.4C127.6 58.9 134.9 59.1 139.1 63.8L161.4 89.2C165.6 93.9 164.8 101.2 159.7 104.9C155.4 108.1 149.4 107.6 145.6 103.8L123.1 80.5C118.7 75.9 118.7 68.1 123.2 63.4Z" fill="url(#diagBarGrad)" />
+          <path d="M141 114.6C141 109.9 146.1 107.0 150.1 109.4L165.4 118.5C169.3 120.8 169.3 126.5 165.4 128.8L150.1 137.9C146.1 140.3 141 137.4 141 132.7V114.6Z" fill="#2DD4BF" />
+        </svg>
       </div>
 
-      <h3 id="waitlistDivisionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
-        Nongkrong Academy
-      </h3>
-      <p id="waitlistDivisionDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-        Platform digital khusus untuk unit ini sedang dalam tahap pengembangan intensif. Daftarkan kontak Anda untuk mendapatkan notifikasi peluncuran & akses prioritas!
+      <h2 class="font-unbounded font-semibold text-base sm:text-lg text-[#202124] dark:text-[#E8EAED]">
+        Portal Ekosistem Layanan
+      </h2>
+      <p class="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 mb-3">
+        Dikelola oleh Raihan Cahtra Rizqy Prian Pratama
+      </p>
+      <p class="text-sm text-[#3C4043] dark:text-[#BDC1C6] leading-relaxed mb-5">
+        Gerbang tunggal yang menghubungkan Anda ke berbagai layanan terpercaya: perencanaan keuangan (Prudential), properti (Brighton Real Estate), pendidikan (Generation Academy), perjalanan ibadah (Tanur Muthmainnah), serta platform yang sedang disiapkan (Nongkrong Academy & EXA.ID).
       </p>
 
-      <form id="waitlistForm" class="space-y-4">
-        <input type="hidden" id="waitlistDivisionInput" value="" />
-        <div>
-          <label for="waitlistName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Anda *</label>
-          <input id="waitlistName" type="text" required placeholder="Nama lengkap"
-            class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-brand-gold" />
-        </div>
-        <div>
-          <label for="waitlistContact" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nomor WhatsApp atau Email *</label>
-          <input id="waitlistContact" type="text" required placeholder="0812xxxx atau email@domain.com"
-            class="w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-brand-gold" />
-        </div>
-        <button type="submit"
-          class="w-full py-3.5 rounded-2xl font-extrabold text-sm bg-gradient-to-r from-brand-gold to-amber-400 text-brand-deep shadow-lg shadow-brand-gold/25 hover:brightness-105 active:scale-[0.98] transition-all">
-          Simpan ke Daftar Prioritas (Waitlist)
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="aboutOpenConsultBtn" type="button"
+          class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-medium hover:opacity-90">
+          Mulai Konsultasi
         </button>
-      </form>
-
-      <div id="waitlistSavedCount" class="mt-4 text-center text-[11px] font-mono text-slate-400"></div>
+      </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION BANNER -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl glass-card bg-slate-900/95 text-white px-4 py-3.5 shadow-2xl border border-brand-mint/40 flex items-center gap-3 text-xs sm:text-sm">
-    <span class="w-2.5 h-2.5 rounded-full bg-brand-mint shrink-0"></span>
-    <span id="toastMessage">Notifikasi berhasil!</span>
+  <!-- 4B. QUICK CONSULTATION MODAL (WHATSAPP / DIRECT SERVICE ROUTER) -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-6 shadow-2xl relative">
+      <button id="closeConsultBtn" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+        ✕
+      </button>
+
+      <span class="inline-block font-unbounded text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#1BD898]/15 text-[#0F766E] dark:text-[#1BD898] mb-3">
+        Konsultasi Cepat
+      </span>
+
+      <h3 class="font-unbounded font-semibold text-base sm:text-lg text-[#202124] dark:text-[#E8EAED]">
+        Hubungi Langsung via WhatsApp
+      </h3>
+      <p class="text-xs sm:text-sm text-[#5F6368] dark:text-[#BDC1C6] mt-1 mb-5 leading-relaxed">
+        Pilih topik layanan yang ingin Anda diskusikan bersama Kak Raihan.
+      </p>
+
+      <form id="consultForm" class="space-y-3.5">
+        <div>
+          <label for="consultNameInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Nama Lengkap
+          </label>
+          <input id="consultNameInput" type="text" required placeholder="Masukkan nama Anda"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <div>
+          <label for="consultTopicSelect" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Pilih Rumah Layanan
+          </label>
+          <select id="consultTopicSelect"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]">
+            <option value="Prudential Life Assurance">Prudential Life Assurance</option>
+            <option value="Brighton Real Estate">Brighton Real Estate</option>
+            <option value="Generation Academy">Generation Academy</option>
+            <option value="Tanur Muthmainnah">Tanur Muthmainnah</option>
+            <option value="Nongkrong Academy">Nongkrong Academy</option>
+            <option value="EXA.ID">EXA.ID</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="consultNoteInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Catatan Singkat (Opsional)
+          </label>
+          <input id="consultNoteInput" type="text" placeholder="Contoh: Simulasi polis keluarga / cari rumah di Semarang"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <button type="submit"
+          class="font-unbounded w-full py-2.5 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-xs font-semibold hover:opacity-90 transition-opacity">
+          Lanjut ke WhatsApp ↗
+        </button>
+      </form>
+    </div>
   </div>
 
-  <!-- APPLICATION JAVASCRIPT -->
+  <!-- 4C. WAITLIST MODAL (FOR NONGKRONG ACADEMY & EXA.ID) -->
+  <div id="waitlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-6 shadow-2xl relative">
+      <button id="closeWaitlistBtn" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+        ✕
+      </button>
+
+      <span class="inline-block font-unbounded text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-3">
+        Masih Dibuatkan
+      </span>
+
+      <h3 id="waitlistModalTitle" class="font-unbounded font-semibold text-lg text-[#202124] dark:text-[#E8EAED]">
+        Nongkrong Academy
+      </h3>
+      <p class="text-xs sm:text-sm text-[#5F6368] dark:text-[#BDC1C6] mt-1 mb-5 leading-relaxed">
+        Platform ini masih dalam tahap pembuatan. Daftarkan kontak Anda untuk mendapat kabar pertama saat resmi diluncurkan.
+      </p>
+
+      <form id="waitlistForm" class="space-y-3.5">
+        <input type="hidden" id="waitlistDivisionInput" value="" />
+        <div>
+          <label for="waitlistNameInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Nama Lengkap
+          </label>
+          <input id="waitlistNameInput" type="text" required placeholder="Masukkan nama Anda"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <div>
+          <label for="waitlistEmailInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Email (Opsional)
+          </label>
+          <input id="waitlistEmailInput" type="email" placeholder="nama@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <div>
+          <label for="waitlistWaInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Nomor WhatsApp
+          </label>
+          <input id="waitlistWaInput" type="tel" required placeholder="0812xxxxxxxx"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <button type="submit"
+          class="font-unbounded w-full py-2.5 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-xs font-semibold hover:opacity-90 transition-opacity">
+          Daftar Notifikasi Rilis
+        </button>
+      </form>
+
+      <div id="waitlistSuccessState" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-[#1BD898]/15 text-xs sm:text-sm text-[#202124] dark:text-[#E8EAED]">
+          Tersimpan! Anda sudah terdaftar dalam daftar tunggu <strong id="waitlistConfirmedLabel"></strong>.
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <a id="waitlistWaDirectBtn" href="https://wa.me/6285729637865" target="_blank" rel="noopener noreferrer"
+            class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-medium">
+            Konfirmasi via WA ↗
+          </a>
+          <button id="waitlistDoneBtn" type="button"
+            class="px-4 py-2 rounded-full border border-[#DFE1E5] dark:border-[#5F6368] text-xs">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4D. GOOGLE DOODLE-STYLE MINI GAME MODAL: "DOODLE RUNNER" -->
+  <div id="doodleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-5 sm:p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span class="font-unbounded text-[10px] font-semibold tracking-wider text-[#124060] dark:text-[#1BD898]">
+            DOODLE RUNNER
+          </span>
+          <h3 class="font-unbounded font-semibold text-sm sm:text-base text-[#202124] dark:text-[#E8EAED]">
+            Lompati Rintangan Ekosistem
+          </h3>
+        </div>
+        <button id="closeDoodleBtn" type="button" aria-label="Tutup Game"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6] mb-2">
+        <span>Tekan <strong>Spasi</strong> atau <strong>Ketuk</strong> layar untuk melompat</span>
+        <div class="font-unbounded text-[11px]">
+          <span>SKOR: <strong id="runnerScoreEl" class="text-[#202124] dark:text-white">0</strong></span>
+          <span class="ml-3">HI: <strong id="runnerBestEl" class="text-[#124060] dark:text-[#1BD898]">0</strong></span>
+        </div>
+      </div>
+
+      <div id="runnerCanvasWrapper" class="w-full h-44 rounded-2xl border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] overflow-hidden relative cursor-pointer select-none">
+        <canvas id="runnerCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <span id="runnerStatusText" class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+          Siap berlari? Klik Mulai atau tekan Spasi.
+        </span>
+        <button id="startRunnerBtn" type="button"
+          class="px-5 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] font-unbounded text-xs font-semibold hover:opacity-90">
+          Mulai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs (Optional Live Google OAuth with Seamless Local Preview Fallback) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <!-- ULTRA-CLEAN VANILLA JS CONTROLLER -->
   <script>
     (function () {
       'use strict';
 
-      /* =====================================================================
-       * 1. THEME MANAGEMENT (DARK / LIGHT MODE) & NAVIGATION
-       * ===================================================================== */
+      /* -------------------------------------------------------------------
+       * 1. DYNAMIC FAVICON GENERATION FROM SQUIRCLE SVG
+       * ------------------------------------------------------------------- */
+      const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><defs><linearGradient id="g" x1="24" y1="198" x2="196" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="52%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#1BD898"/></linearGradient></defs><rect x="10" y="10" width="200" height="200" rx="56" fill="url(#g)"/><path d="M68 68C68 61.4 73.4 56 80 56C86.6 56 92 61.4 92 68V103.5L114.5 92.2C123.5 87.7 134 94.2 134 104.3V148C134 154.6 128.6 160 122 160C115.4 160 110 154.6 110 148V116.5L92 125.5V148C92 154.6 86.6 160 80 160C73.4 160 68 154.6 68 148V68Z" fill="#FFFFFF"/><path d="M123.2 63.4C127.6 58.9 134.9 59.1 139.1 63.8L161.4 89.2C165.6 93.9 164.8 101.2 159.7 104.9C155.4 108.1 149.4 107.6 145.6 103.8L123.1 80.5C118.7 75.9 118.7 68.1 123.2 63.4Z" fill="#E0F2FE"/><path d="M141 114.6C141 109.9 146.1 107.0 150.1 109.4L165.4 118.5C169.3 120.8 169.3 126.5 165.4 128.8L150.1 137.9C146.1 140.3 141 137.4 141 132.7V114.6Z" fill="#2DD4BF"/></svg>`;
+      const faviconEl = document.getElementById('dynamicFavicon');
+      if (faviconEl) {
+        faviconEl.href = 'data:image/svg+xml,' + encodeURIComponent(faviconSvg);
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. LIGHT / DARK THEME TOGGLE (GOOGLE #FFFFFF / #202124)
+       * ------------------------------------------------------------------- */
       const htmlEl = document.documentElement;
       const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const savedTheme = localStorage.getItem('hans_ai_theme');
+      const savedTheme = localStorage.getItem('hans_google_theme');
 
-      if (savedTheme === 'light') {
-        htmlEl.classList.remove('dark');
-        htmlEl.classList.add('light');
-      } else {
+      if (savedTheme === 'dark') {
         htmlEl.classList.add('dark');
         htmlEl.classList.remove('light');
+      } else {
+        htmlEl.classList.add('light');
+        htmlEl.classList.remove('dark');
       }
 
       themeToggleBtn.addEventListener('click', () => {
@@ -983,273 +755,537 @@
         if (isDark) {
           htmlEl.classList.remove('dark');
           htmlEl.classList.add('light');
-          localStorage.setItem('hans_ai_theme', 'light');
+          localStorage.setItem('hans_google_theme', 'light');
         } else {
           htmlEl.classList.add('dark');
           htmlEl.classList.remove('light');
-          localStorage.setItem('hans_ai_theme', 'dark');
+          localStorage.setItem('hans_google_theme', 'dark');
         }
       });
 
-      // Mobile Navigation Toggle
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-      });
+      /* -------------------------------------------------------------------
+       * 3. GOOGLE SIGN-IN ("MASUK") & PROFILE SYNC CONTROLLER
+       * ------------------------------------------------------------------- */
+      const googleSignInBtn = document.getElementById('googleSignInBtn');
+      const accountAvatarBtn = document.getElementById('accountAvatarBtn');
+      const accountAvatarImg = document.getElementById('accountAvatarImg');
+      const accountAvatarFallback = document.getElementById('accountAvatarFallback');
+      const accountPopover = document.getElementById('accountPopover');
+      const popoverAvatarImg = document.getElementById('popoverAvatarImg');
+      const popoverAvatarFallback = document.getElementById('popoverAvatarFallback');
+      const popoverUserName = document.getElementById('popoverUserName');
+      const popoverUserEmail = document.getElementById('popoverUserEmail');
+      const popoverAuthModeBadge = document.getElementById('popoverAuthModeBadge');
+      const popoverBestScore = document.getElementById('popoverBestScore');
+      const popoverWaitlistCount = document.getElementById('popoverWaitlistCount');
+      const googleSignOutBtn = document.getElementById('googleSignOutBtn');
 
-      // Toggle Founder Academic & Professional Credentials
-      const toggleCredentialBtn = document.getElementById('toggleCredentialBtn');
-      const founderNameDisplay = document.getElementById('founderNameDisplay');
-      let showFullTitle = false;
-      toggleCredentialBtn.addEventListener('click', () => {
-        showFullTitle = !showFullTitle;
-        founderNameDisplay.textContent = showFullTitle
-          ? 'Prof. Dr. Raihan Cahtra Rizqy Prian Pratama, S.Kom., MM., CSM., CRA®'
-          : 'Raihan Cahtra Rizqy Prian Pratama';
-      });
+      let currentUser = null;
+      let firebaseAuthInstance = null;
 
-      // Toast Notification Utility
-      const toastBanner = document.getElementById('toastBanner');
-      const toastMessage = document.getElementById('toastMessage');
-      let toastTimeout = null;
-      function showToast(msg) {
-        toastMessage.textContent = msg;
-        toastBanner.classList.remove('hidden');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toastBanner.classList.add('hidden');
-        }, 3600);
+      try {
+        if (window.firebase && window.__FIREBASE_CONFIG__ && window.__FIREBASE_CONFIG__.apiKey) {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(window.__FIREBASE_CONFIG__);
+          }
+          firebaseAuthInstance = firebase.auth();
+          firebaseAuthInstance.onAuthStateChanged((fbUser) => {
+            if (fbUser) {
+              setSignedInUser({
+                name: fbUser.displayName || 'Pengguna Google',
+                email: fbUser.email || '',
+                photoURL: fbUser.photoURL || '',
+                mode: 'Akun Google'
+              });
+            }
+          });
+        }
+      } catch (err) {
+        firebaseAuthInstance = null;
       }
 
-      /* =====================================================================
-       * 2. HAN'S AGENT AI SMART ROUTER WIDGET
-       * ===================================================================== */
-      const aiChatMessages = document.getElementById('aiChatMessages');
-      const aiChatForm = document.getElementById('aiChatForm');
-      const aiChatInput = document.getElementById('aiChatInput');
-      const resetChatBtn = document.getElementById('resetChatBtn');
+      function refreshAccountStats() {
+        const best = parseInt(localStorage.getItem('hans_runner_best') || '0', 10);
+        const wl = JSON.parse(localStorage.getItem('hans_google_waitlist') || '[]');
+        popoverBestScore.textContent = String(best);
+        popoverWaitlistCount.textContent = String(wl.length);
+      }
 
-      const ROUTING_KNOWLEDGE = {
-        proteksi: {
-          title: 'Prudential Life Assurance',
-          reply: 'Untuk perencanaan perlindungan kesehatan, jiwa, dan simulasi premi keluarga, rumah layanan yang tepat adalah <strong>Prudential Life Assurance</strong>. Anda dapat langsung menggunakan kalkulator proteksi resminya.',
-          ctaLabel: 'Buka Kalkulator Polisku Prudential ↗',
-          url: 'https://polisku.prudential.co.id/kalkulator/',
-          isComingSoon: false
-        },
-        properti: {
-          title: 'Brighton Real Estate',
-          reply: 'Untuk kebutuhan jual, beli, sewa rumah, ruko, tanah, maupun pendampingan KPR, silakan menuju portal resmi <strong>Brighton Real Estate</strong> bersama Raihan Cahtra Rizqy Prian Pratama.',
-          ctaLabel: 'Kunjungi Portal Brighton Real Estate ↗',
-          url: 'https://www.brighton.co.id/raihancahtrarizqyprianpratama',
-          isComingSoon: false
-        },
-        edukasi: {
-          title: 'Generation Academy',
-          reply: 'Untuk layanan bimbingan belajar, les privat, dan pendampingan akademik siswa berprestasi, rumah layanan resminya adalah <strong>Generation Academy (EduGenerasi)</strong>.',
-          ctaLabel: 'Masuk ke Generation Academy ↗',
-          url: 'https://edugenerasi.com/',
-          isComingSoon: false
-        },
-        umrah: {
-          title: 'Tanur Muthmainnah',
-          reply: 'Untuk perjalanan ibadah Umrah dan wisata halal berizin resmi dengan pembimbing amanah, silakan akses rumah layanan mitra kami di <strong>Tanur Muthmainnah</strong>.',
-          ctaLabel: 'Buka Portal Tanur Muthmainnah ↗',
-          url: 'https://www.tanurmuthmainnah.com/',
-          isComingSoon: false
-        },
-        bisnis: {
-          title: 'Nongkrong Academy',
-          reply: '<strong>Nongkrong Academy (#ENTREPRENEURCLASS)</strong> berfokus pada kelas wirausaha, konten kreator, properti, dan cyber security. Saat ini portalnya <strong>masih dibuatkan</strong> — Anda bisa mendaftar Waitlist Prioritas sekarang.',
-          ctaLabel: 'Daftar Waitlist Nongkrong Academy',
-          division: 'Nongkrong Academy',
-          isComingSoon: true
-        },
-        it: {
-          title: 'EXA.ID',
-          reply: '<strong>EXA.ID</strong> melayani pembuatan website, aplikasi, pengadaan hardware/software, jaringan, hingga lab komputer sekolah. Saat ini portalnya <strong>masih dibuatkan</strong> — Anda bisa masuk daftar prioritas pre-launch.',
-          ctaLabel: 'Daftar Waitlist EXA.ID',
-          division: 'EXA.ID',
-          isComingSoon: true
+      function applyUserAutoFill() {
+        if (!currentUser) return;
+        const wlName = document.getElementById('waitlistNameInput');
+        const wlEmail = document.getElementById('waitlistEmailInput');
+        const csName = document.getElementById('consultNameInput');
+        if (wlName && !wlName.value) wlName.value = currentUser.name;
+        if (wlEmail && !wlEmail.value && currentUser.email) wlEmail.value = currentUser.email;
+        if (csName && !csName.value) csName.value = currentUser.name;
+      }
+
+      function setSignedInUser(user) {
+        currentUser = user;
+        localStorage.setItem('hans_google_user', JSON.stringify(user));
+
+        googleSignInBtn.classList.add('hidden');
+        accountAvatarBtn.classList.remove('hidden');
+        accountAvatarBtn.classList.add('flex');
+
+        const initial = (user.name || 'G').trim().charAt(0).toUpperCase();
+        popoverUserName.textContent = user.name || 'Pengguna Google';
+        popoverUserEmail.textContent = user.email || 'pengguna@gmail.com';
+        popoverAuthModeBadge.textContent = user.mode || 'Tersinkronisasi';
+
+        if (user.photoURL) {
+          accountAvatarImg.src = user.photoURL;
+          accountAvatarImg.classList.remove('hidden');
+          accountAvatarFallback.classList.add('hidden');
+          popoverAvatarImg.src = user.photoURL;
+          popoverAvatarImg.classList.remove('hidden');
+          popoverAvatarFallback.classList.add('hidden');
+        } else {
+          accountAvatarImg.classList.add('hidden');
+          accountAvatarFallback.textContent = initial;
+          accountAvatarFallback.classList.remove('hidden');
+          popoverAvatarImg.classList.add('hidden');
+          popoverAvatarFallback.textContent = initial;
+          popoverAvatarFallback.classList.remove('hidden');
         }
-      };
 
-      function appendChatBubble(sender, htmlContent, routeData = null) {
-        const wrapper = document.createElement('div');
-        wrapper.className = sender === 'user'
-          ? 'flex items-end justify-end gap-2'
-          : 'flex items-start gap-2.5';
+        refreshAccountStats();
+        applyUserAutoFill();
+      }
 
-        if (sender === 'user') {
-          wrapper.innerHTML = `
-            <div class="rounded-2xl rounded-tr-sm bg-gradient-to-r from-brand-mint to-brand-teal text-brand-deep font-medium p-3 text-xs sm:text-sm max-w-[82%] shadow-sm">
-              ${htmlContent}
-            </div>
+      function clearSignedInUser() {
+        currentUser = null;
+        localStorage.removeItem('hans_google_user');
+        accountPopover.classList.add('hidden');
+        accountAvatarBtn.classList.add('hidden');
+        accountAvatarBtn.classList.remove('flex');
+        googleSignInBtn.classList.remove('hidden');
+      }
+
+      const savedUserRaw = localStorage.getItem('hans_google_user');
+      if (savedUserRaw) {
+        try {
+          setSignedInUser(JSON.parse(savedUserRaw));
+        } catch (e) {
+          localStorage.removeItem('hans_google_user');
+        }
+      }
+
+      googleSignInBtn.addEventListener('click', async () => {
+        if (firebaseAuthInstance) {
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            const result = await firebaseAuthInstance.signInWithPopup(provider);
+            if (result && result.user) {
+              setSignedInUser({
+                name: result.user.displayName || 'Pengguna Google',
+                email: result.user.email || '',
+                photoURL: result.user.photoURL || '',
+                mode: 'Akun Google'
+              });
+              return;
+            }
+          } catch (err) {
+            // Fallback seamlessly to local Google profile session if popup blocked/unconfigured
+          }
+        }
+
+        setSignedInUser({
+          name: 'Raihan Guest',
+          email: 'tamu.ekosistem@gmail.com',
+          photoURL: '',
+          mode: 'Tersinkronisasi'
+        });
+      });
+
+      accountAvatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        refreshAccountStats();
+        accountPopover.classList.toggle('hidden');
+      });
+
+      googleSignOutBtn.addEventListener('click', async () => {
+        if (firebaseAuthInstance) {
+          try {
+            await firebaseAuthInstance.signOut();
+          } catch (e) {}
+        }
+        clearSignedInUser();
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. ECOSYSTEM DIRECTORY DATA (EXACT URLS & STATUSES)
+       * ------------------------------------------------------------------- */
+      const ECOSYSTEMS = [
+        {
+          id: 'prudential',
+          suggestion: 'Kalkulator Asuransi & Proteksi — Prudential',
+          title: 'Prudential Life Assurance',
+          breadcrumb: 'polisku.prudential.co.id › kalkulator',
+          description: 'Hitung simulasi kebutuhan proteksi jiwa, kesehatan, dan perencanaan keuangan masa depan secara resmi.',
+          actionLabel: 'Buka Kalkulator Polis ↗',
+          url: 'https://polisku.prudential.co.id/kalkulator/',
+          comingSoon: false,
+          keywords: ['asuransi', 'proteksi', 'prudential', 'polis', 'kesehatan', 'jiwa', 'keuangan', 'kalkulator']
+        },
+        {
+          id: 'brighton',
+          suggestion: 'Cari Properti & Rumah — Brighton Real Estate',
+          title: 'Brighton Real Estate',
+          breadcrumb: 'brighton.co.id › raihancahtrarizqyprianpratama',
+          description: 'Layanan jual, beli, sewa, dan investasi properti terpercaya bersama agen properti Raihan Cahtra Rizqy Prian Pratama.',
+          actionLabel: 'Lihat Daftar Properti ↗',
+          url: 'https://www.brighton.co.id/raihancahtrarizqyprianpratama',
+          comingSoon: false,
+          keywords: ['properti', 'rumah', 'tanah', 'ruko', 'apartemen', 'brighton', 'investasi', 'beli', 'sewa']
+        },
+        {
+          id: 'generation',
+          suggestion: 'Bimbel & Persiapan Ujian — Generation Academy',
+          title: 'Generation Academy',
+          breadcrumb: 'edugenerasi.com',
+          description: 'Program bimbingan belajar privat, persiapan ujian sekolah maupun seleksi perguruan tinggi dengan pendampingan intensif.',
+          actionLabel: 'Kunjungi Edugenerasi ↗',
+          url: 'https://edugenerasi.com/',
+          comingSoon: false,
+          keywords: ['bimbel', 'kursus', 'les', 'belajar', 'utbk', 'ujian', 'edukasi', 'generation', 'sekolah']
+        },
+        {
+          id: 'tanur',
+          suggestion: 'Paket Umroh & Haji — Tanur Muthmainnah',
+          title: 'Tanur Muthmainnah',
+          breadcrumb: 'tanurmuthmainnah.com',
+          description: 'Pendampingan perjalanan ibadah umrah dan haji yang resmi, amanah, dan nyaman bersama Tanur Muthmainnah.',
+          actionLabel: 'Jelajahi Paket Ibadah ↗',
+          url: 'https://www.tanurmuthmainnah.com/',
+          comingSoon: false,
+          keywords: ['umrah', 'umroh', 'haji', 'tanur', 'ibadah', 'travel', 'makkah', 'madinah']
+        },
+        {
+          id: 'nongkrong',
+          suggestion: 'Kelas Bisnis & Digital — Nongkrong Academy',
+          title: 'Nongkrong Academy',
+          breadcrumb: 'nongkrong-academy › waitlist',
+          description: 'Ruang belajar kewirausahaan, pemasaran digital, dan keahlian praktis. Saat ini platform masih dalam tahap pembuatan.',
+          actionLabel: 'Daftar Waitlist',
+          divisionName: 'Nongkrong Academy',
+          comingSoon: true,
+          keywords: ['nongkrong', 'bisnis', 'digital', 'marketing', 'wirausaha', 'komunitas', 'kelas']
+        },
+        {
+          id: 'exa',
+          suggestion: 'Website, IT & Hardware — EXA.ID',
+          title: 'EXA.ID',
+          breadcrumb: 'exa-id › waitlist',
+          description: 'Solusi pembuatan website, pengembangan sistem informasi, jaringan, dan kebutuhan perangkat IT. Saat ini masih dalam tahap pembuatan.',
+          actionLabel: 'Daftar Waitlist',
+          divisionName: 'EXA.ID',
+          comingSoon: true,
+          keywords: ['exa', 'website', 'web', 'it', 'software', 'sistem', 'jaringan', 'hardware', 'aplikasi']
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+       * 5. GOOGLE PILL SEARCH, LIVE AUTOCOMPLETE & RESULT CARD
+       * ------------------------------------------------------------------- */
+      const searchForm = document.getElementById('searchForm');
+      const searchPillBox = document.getElementById('searchPillBox');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchDivider = document.getElementById('searchDivider');
+      const autocompleteDropdown = document.getElementById('autocompleteDropdown');
+      const autocompleteList = document.getElementById('autocompleteList');
+
+      const routeServiceBtn = document.getElementById('routeServiceBtn');
+      const luckyBtn = document.getElementById('luckyBtn');
+      const brandResetBtn = document.getElementById('brandResetBtn');
+
+      const shortcutsSection = document.getElementById('shortcutsSection');
+      const searchResultCard = document.getElementById('searchResultCard');
+      const resultBreadcrumb = document.getElementById('resultBreadcrumb');
+      const resultSoonBadge = document.getElementById('resultSoonBadge');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultDescription = document.getElementById('resultDescription');
+      const resultActionRow = document.getElementById('resultActionRow');
+      const closeResultCardBtn = document.getElementById('closeResultCardBtn');
+
+      function openAutocomplete(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const matches = q
+          ? ECOSYSTEMS.filter(item =>
+              item.suggestion.toLowerCase().includes(q) ||
+              item.keywords.some(k => k.includes(q))
+            )
+          : ECOSYSTEMS;
+
+        const listToRender = matches.length ? matches : ECOSYSTEMS;
+        autocompleteList.innerHTML = '';
+
+        listToRender.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <button type="button"
+              class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 text-[#9AA0A6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <span class="text-[#202124] dark:text-[#E8EAED] truncate">${item.suggestion}</span>
+              </div>
+              ${item.comingSoon
+                ? '<span class="font-unbounded text-[9px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 shrink-0">Segera</span>'
+                : '<span class="text-[11px] text-[#70757A] dark:text-[#9AA0A6] shrink-0">↗</span>'}
+            </button>
+          `;
+          li.querySelector('button').addEventListener('click', () => {
+            searchInput.value = item.suggestion;
+            updateClearControls();
+            closeAutocomplete();
+            showResultForItem(item);
+          });
+          autocompleteList.appendChild(li);
+        });
+
+        searchPillBox.classList.add('is-open');
+        autocompleteDropdown.classList.remove('hidden');
+      }
+
+      function closeAutocomplete() {
+        searchPillBox.classList.remove('is-open');
+        autocompleteDropdown.classList.add('hidden');
+      }
+
+      function updateClearControls() {
+        if (searchInput.value.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+          searchDivider.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+          searchDivider.classList.add('hidden');
+        }
+      }
+
+      function showResultForItem(item) {
+        resultBreadcrumb.textContent = item.breadcrumb;
+        resultTitle.textContent = item.title;
+        resultDescription.textContent = item.description;
+
+        if (item.comingSoon) {
+          resultSoonBadge.classList.remove('hidden');
+          resultActionRow.innerHTML = `
+            <span class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Status: Masih Dibuatkan</span>
+            <button type="button" data-division="${item.divisionName}"
+              class="open-waitlist-btn font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-semibold hover:opacity-90">
+              ${item.actionLabel}
+            </button>
           `;
         } else {
-          let actionHtml = '';
-          if (routeData) {
-            if (routeData.isComingSoon) {
-              actionHtml = `
-                <button type="button" data-division="${routeData.division}"
-                  class="open-waitlist-btn mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-gold text-brand-deep hover:brightness-105 transition-all">
-                  <span>🚧 ${routeData.ctaLabel}</span>
-                </button>
-              `;
-            } else {
-              actionHtml = `
-                <a href="${routeData.url}" target="_blank" rel="noopener noreferrer"
-                  class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-mint text-brand-deep hover:brightness-105 transition-all">
-                  <span>${routeData.ctaLabel}</span>
-                </a>
-              `;
-            }
-          }
-
-          wrapper.innerHTML = `
-            <div class="w-7 h-7 rounded-xl bg-brand-mint/20 text-emerald-700 dark:text-brand-mint flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">
-              AI
-            </div>
-            <div class="rounded-2xl rounded-tl-sm bg-slate-100/95 dark:bg-slate-800/95 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed max-w-[88%]">
-              <div>${htmlContent}</div>
-              ${actionHtml}
-            </div>
+          resultSoonBadge.classList.add('hidden');
+          resultActionRow.innerHTML = `
+            <span class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Tautan Resmi Ekosistem</span>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+              class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-semibold hover:opacity-90">
+              ${item.actionLabel}
+            </a>
           `;
         }
 
-        aiChatMessages.appendChild(wrapper);
-        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+        shortcutsSection.classList.add('hidden');
+        searchResultCard.classList.remove('hidden');
       }
 
-      function detectIntentFromText(text) {
-        const q = text.toLowerCase();
-        if (q.includes('asuransi') || q.includes('proteksi') || q.includes('prudential') || q.includes('premi') || q.includes('kesehatan') || q.includes('jiwa') || q.includes('keuangan')) {
-          return 'proteksi';
-        }
-        if (q.includes('properti') || q.includes('rumah') || q.includes('tanah') || q.includes('ruko') || q.includes('apartemen') || q.includes('brighton') || q.includes('kpr')) {
-          return 'properti';
-        }
-        if (q.includes('bimbel') || q.includes('belajar') || q.includes('les') || q.includes('privat') || q.includes('edukasi') || q.includes('generation') || q.includes('sekolah')) {
-          return 'edukasi';
-        }
-        if (q.includes('umrah') || q.includes('umroh') || q.includes('haji') || q.includes('tanur') || q.includes('travel') || q.includes('ibadah')) {
-          return 'umrah';
-        }
-        if (q.includes('bisnis') || q.includes('wirausaha') || q.includes('entrepreneur') || q.includes('nongkrong') || q.includes('konten') || q.includes('cyber')) {
-          return 'bisnis';
-        }
-        if (q.includes('website') || q.includes('web') || q.includes('aplikasi') || q.includes('it') || q.includes('exa') || q.includes('komputer') || q.includes('jaringan') || q.includes('software')) {
-          return 'it';
-        }
-        return null;
-      }
-
-      function handleIntentSelection(intentKey, userDisplayLabel = null) {
-        const route = ROUTING_KNOWLEDGE[intentKey];
-        if (!route) return;
-        if (userDisplayLabel) {
-          appendChatBubble('user', userDisplayLabel);
-        }
-        setTimeout(() => {
-          appendChatBubble('ai', route.reply, route);
-        }, 220);
-      }
-
-      document.querySelectorAll('.intent-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const intent = btn.getAttribute('data-intent');
-          handleIntentSelection(intent, btn.textContent.trim());
-        });
-      });
-
-      aiChatForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const rawText = aiChatInput.value.trim();
-        if (!rawText) return;
-
-        // Sanitize basic HTML characters
-        const safeText = rawText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        appendChatBubble('user', safeText);
-        aiChatInput.value = '';
-
-        const detected = detectIntentFromText(rawText);
-        setTimeout(() => {
-          if (detected) {
-            const route = ROUTING_KNOWLEDGE[detected];
-            appendChatBubble('ai', route.reply, route);
-          } else {
-            appendChatBubble(
-              'ai',
-              'Terima kasih! Untuk pertanyaan spesifik tersebut, Anda dapat memilih salah satu dari 6 pilar ekosistem kami di bawah atau langsung berdiskusi melalui form <strong>Konsultasi Cepat WhatsApp</strong>.'
-            );
-          }
-        }, 280);
-      });
-
-      resetChatBtn.addEventListener('click', () => {
-        aiChatMessages.innerHTML = `
-          <div class="flex items-start gap-2.5">
-            <div class="w-7 h-7 rounded-xl bg-brand-mint/20 text-emerald-700 dark:text-brand-mint flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">AI</div>
-            <div class="rounded-2xl rounded-tl-sm bg-slate-100/90 dark:bg-slate-800/90 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed max-w-[88%]">
-              Percakapan direset. Silakan pilih topik layanan atau ketik kebutuhan Anda!
-            </div>
-          </div>
+      function showCustomConsultationResult(rawQuery) {
+        resultBreadcrumb.textContent = 'wa.me › 6285729637865';
+        resultSoonBadge.classList.add('hidden');
+        resultTitle.textContent = 'Konsultasi Langsung dengan Kak Raihan';
+        resultDescription.textContent = `Kebutuhan "${rawQuery}" dapat langsung didiskusikan secara personal via WhatsApp.`;
+        resultActionRow.innerHTML = `
+          <span class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Respon Cepat</span>
+          <a href="https://wa.me/6285729637865?text=${encodeURIComponent('Halo Kak Raihan, saya ingin berkonsultasi mengenai: ' + rawQuery)}"
+            target="_blank" rel="noopener noreferrer"
+            class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-semibold hover:opacity-90">
+            Lanjut ke WhatsApp ↗
+          </a>
         `;
+        shortcutsSection.classList.add('hidden');
+        searchResultCard.classList.remove('hidden');
+      }
+
+      function handleRouteSubmit() {
+        closeAutocomplete();
+        const raw = searchInput.value.trim();
+        if (!raw) {
+          openAutocomplete('');
+          searchInput.focus();
+          return;
+        }
+        const q = raw.toLowerCase();
+        const matched = ECOSYSTEMS.find(item =>
+          item.suggestion.toLowerCase() === q ||
+          item.title.toLowerCase().includes(q) ||
+          item.keywords.some(k => q.includes(k))
+        );
+
+        if (matched) {
+          showResultForItem(matched);
+        } else {
+          showCustomConsultationResult(raw);
+        }
+      }
+
+      function resetHomepage() {
+        searchInput.value = '';
+        updateClearControls();
+        closeAutocomplete();
+        searchResultCard.classList.add('hidden');
+        shortcutsSection.classList.remove('hidden');
+      }
+
+      searchInput.addEventListener('focus', () => openAutocomplete(searchInput.value));
+      searchInput.addEventListener('input', () => {
+        updateClearControls();
+        openAutocomplete(searchInput.value);
       });
 
-      /* =====================================================================
-       * 3. ECOSYSTEM FILTER TABS & WAITLIST MODAL (COMING SOON DIVISIONS)
-       * ===================================================================== */
-      const filterTabs = document.querySelectorAll('.filter-tab');
-      const ecosystemCards = document.querySelectorAll('.ecosystem-card');
-
-      filterTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const filter = tab.getAttribute('data-filter');
-
-          filterTabs.forEach(t => {
-            t.classList.remove('active', 'bg-brand-mint', 'text-brand-deep');
-            t.classList.add('text-slate-600', 'dark:text-slate-300');
-          });
-          tab.classList.add('active', 'bg-brand-mint', 'text-brand-deep');
-          tab.classList.remove('text-slate-600', 'dark:text-slate-300');
-
-          ecosystemCards.forEach(card => {
-            const status = card.getAttribute('data-status');
-            if (filter === 'all' || status === filter) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-        });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        updateClearControls();
+        searchInput.focus();
+        openAutocomplete('');
       });
 
-      // Waitlist Modal Logic
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleRouteSubmit();
+      });
+
+      routeServiceBtn.addEventListener('click', handleRouteSubmit);
+
+      luckyBtn.addEventListener('click', () => {
+        closeAutocomplete();
+        const activeServices = ECOSYSTEMS.filter(item => !item.comingSoon);
+        const randomPick = activeServices[Math.floor(Math.random() * activeServices.length)];
+        searchInput.value = randomPick.suggestion;
+        updateClearControls();
+        showResultForItem(randomPick);
+      });
+
+      closeResultCardBtn.addEventListener('click', resetHomepage);
+      brandResetBtn.addEventListener('click', resetHomepage);
+
+      /* -------------------------------------------------------------------
+       * 6. 9-DOTS APP LAUNCHER POPOVER ("WAFFLE")
+       * ------------------------------------------------------------------- */
+      const waffleToggleBtn = document.getElementById('waffleToggleBtn');
+      const wafflePopover = document.getElementById('wafflePopover');
+      const footerServicesBtn = document.getElementById('footerServicesBtn');
+
+      waffleToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        accountPopover.classList.add('hidden');
+        const isHidden = wafflePopover.classList.contains('hidden');
+        wafflePopover.classList.toggle('hidden', !isHidden);
+        waffleToggleBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      footerServicesBtn.addEventListener('click', () => {
+        resetHomepage();
+        openAutocomplete('');
+        searchInput.focus();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wafflePopover.contains(e.target) && !waffleToggleBtn.contains(e.target)) {
+          wafflePopover.classList.add('hidden');
+          waffleToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (!accountPopover.contains(e.target) && !accountAvatarBtn.contains(e.target)) {
+          accountPopover.classList.add('hidden');
+        }
+        if (!searchForm.contains(e.target) && !autocompleteDropdown.contains(e.target)) {
+          closeAutocomplete();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. ABOUT, CONSULTATION & WAITLIST MODALS
+       * ------------------------------------------------------------------- */
+      const aboutModal = document.getElementById('aboutModal');
+      const footerAboutBtn = document.getElementById('footerAboutBtn');
+      const closeAboutBtn = document.getElementById('closeAboutBtn');
+      const aboutOpenConsultBtn = document.getElementById('aboutOpenConsultBtn');
+
+      function openAboutModal() {
+        aboutModal.classList.remove('hidden');
+        aboutModal.classList.add('flex');
+      }
+      function closeAboutModal() {
+        aboutModal.classList.add('hidden');
+        aboutModal.classList.remove('flex');
+      }
+
+      footerAboutBtn.addEventListener('click', openAboutModal);
+      closeAboutBtn.addEventListener('click', closeAboutModal);
+      aboutModal.addEventListener('click', (e) => {
+        if (e.target === aboutModal) closeAboutModal();
+      });
+
+      // Quick Consultation Modal
+      const consultModal = document.getElementById('consultModal');
+      const topConsultBtn = document.getElementById('topConsultBtn');
+      const footerConsultBtn = document.getElementById('footerConsultBtn');
+      const closeConsultBtn = document.getElementById('closeConsultBtn');
+      const consultForm = document.getElementById('consultForm');
+
+      function openConsultModal() {
+        closeAboutModal();
+        applyUserAutoFill();
+        consultModal.classList.remove('hidden');
+        consultModal.classList.add('flex');
+      }
+
+      function closeConsultModal() {
+        consultModal.classList.add('hidden');
+        consultModal.classList.remove('flex');
+      }
+
+      topConsultBtn.addEventListener('click', openConsultModal);
+      footerConsultBtn.addEventListener('click', openConsultModal);
+      aboutOpenConsultBtn.addEventListener('click', openConsultModal);
+      closeConsultBtn.addEventListener('click', closeConsultModal);
+      consultModal.addEventListener('click', (e) => {
+        if (e.target === consultModal) closeConsultModal();
+      });
+
+      consultForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('consultNameInput').value.trim();
+        const topic = document.getElementById('consultTopicSelect').value;
+        const note = document.getElementById('consultNoteInput').value.trim();
+        const text = `Halo Kak Raihan, saya ${name} ingin berkonsultasi mengenai ${topic}${note ? ` (${note})` : ''}.`;
+        window.open(`https://wa.me/6285729637865?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        closeConsultModal();
+      });
+
+      // Waitlist Modal
       const waitlistModal = document.getElementById('waitlistModal');
-      const closeWaitlistModalBtn = document.getElementById('closeWaitlistModalBtn');
-      const waitlistDivisionTitle = document.getElementById('waitlistDivisionTitle');
-      const waitlistDivisionDesc = document.getElementById('waitlistDivisionDesc');
+      const closeWaitlistBtn = document.getElementById('closeWaitlistBtn');
+      const waitlistModalTitle = document.getElementById('waitlistModalTitle');
       const waitlistDivisionInput = document.getElementById('waitlistDivisionInput');
       const waitlistForm = document.getElementById('waitlistForm');
-      const waitlistSavedCount = document.getElementById('waitlistSavedCount');
+      const waitlistSuccessState = document.getElementById('waitlistSuccessState');
+      const waitlistConfirmedLabel = document.getElementById('waitlistConfirmedLabel');
+      const waitlistWaDirectBtn = document.getElementById('waitlistWaDirectBtn');
+      const waitlistDoneBtn = document.getElementById('waitlistDoneBtn');
 
-      function openWaitlistModal(divisionName) {
-        waitlistDivisionTitle.textContent = divisionName;
-        waitlistDivisionInput.value = divisionName;
-        waitlistDivisionDesc.textContent = divisionName === 'EXA.ID'
-          ? 'Portal resmi EXA.ID (Digital Agency & Pengadaan IT) masih dibuatkan. Daftarkan kontak Anda untuk prioritas konsultasi proyek & peluncuran.'
-          : 'Portal resmi Nongkrong Academy (#ENTREPRENEURCLASS) masih dibuatkan. Daftarkan kontak Anda untuk akses gelombang pertama kelas bisnis.';
-
-        const existing = JSON.parse(localStorage.getItem('hans_ai_waitlist') || '[]');
-        waitlistSavedCount.textContent = existing.length > 0
-          ? `Anda telah terdaftar pada ${existing.length} antrean prioritas.`
-          : 'Jadilah yang pertama mendapat akses saat portal rilis.';
-
+      function openWaitlistModal(division) {
+        wafflePopover.classList.add('hidden');
+        waitlistModalTitle.textContent = division;
+        waitlistDivisionInput.value = division;
+        waitlistForm.classList.remove('hidden');
+        waitlistSuccessState.classList.add('hidden');
+        applyUserAutoFill();
         waitlistModal.classList.remove('hidden');
         waitlistModal.classList.add('flex');
       }
@@ -1259,16 +1295,15 @@
         waitlistModal.classList.remove('flex');
       }
 
-      // Event delegation for dynamically created waitlist buttons inside AI Chat too
       document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.open-waitlist-btn');
-        if (btn) {
-          const division = btn.getAttribute('data-division') || 'Nongkrong Academy';
-          openWaitlistModal(division);
+        const trigger = e.target.closest('.open-waitlist-btn');
+        if (trigger) {
+          openWaitlistModal(trigger.getAttribute('data-division'));
         }
       });
 
-      closeWaitlistModalBtn.addEventListener('click', closeWaitlistModal);
+      closeWaitlistBtn.addEventListener('click', closeWaitlistModal);
+      waitlistDoneBtn.addEventListener('click', closeWaitlistModal);
       waitlistModal.addEventListener('click', (e) => {
         if (e.target === waitlistModal) closeWaitlistModal();
       });
@@ -1276,430 +1311,269 @@
       waitlistForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const division = waitlistDivisionInput.value;
-        const name = document.getElementById('waitlistName').value.trim();
-        const contact = document.getElementById('waitlistContact').value.trim();
-        if (!name || !contact) return;
+        const name = document.getElementById('waitlistNameInput').value.trim();
+        const email = document.getElementById('waitlistEmailInput').value.trim();
+        const wa = document.getElementById('waitlistWaInput').value.trim();
+        if (!name || !wa) return;
 
-        const existing = JSON.parse(localStorage.getItem('hans_ai_waitlist') || '[]');
-        existing.push({ division, name, contact, timestamp: new Date().toISOString() });
-        localStorage.setItem('hans_ai_waitlist', JSON.stringify(existing));
+        const existing = JSON.parse(localStorage.getItem('hans_google_waitlist') || '[]');
+        existing.push({ division, name, email, wa, createdAt: new Date().toISOString() });
+        localStorage.setItem('hans_google_waitlist', JSON.stringify(existing));
+        refreshAccountStats();
+
+        waitlistConfirmedLabel.textContent = division;
+        const msg = `Halo Kak Raihan, saya ${name} (${wa}${email ? ', ' + email : ''}) mendaftar waitlist untuk ${division}.`;
+        waitlistWaDirectBtn.href = `https://wa.me/6285729637865?text=${encodeURIComponent(msg)}`;
 
         waitlistForm.reset();
-        closeWaitlistModal();
-        showToast(`Berhasil! ${name} terdaftar di Waitlist Prioritas ${division}.`);
+        waitlistForm.classList.add('hidden');
+        waitlistSuccessState.classList.remove('hidden');
       });
 
-      /* =====================================================================
-       * 4. INTERACTIVE MINI-GAME: "HAN'S ECOSYSTEM DASH (AI AGENT QUEST)"
-       * ===================================================================== */
-      const canvas = document.getElementById('ecosystemGameCanvas');
-      const ctx = canvas.getContext('2d');
-      const gameContainer = document.getElementById('gameContainer');
-      const gameOverlay = document.getElementById('gameOverlay');
-      const gameOverlayTitle = document.getElementById('gameOverlayTitle');
-      const gameOverlaySubtitle = document.getElementById('gameOverlaySubtitle');
-      const overlayStartBtn = document.getElementById('overlayStartBtn');
-      const startGameBtn = document.getElementById('startGameBtn');
-      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+      /* -------------------------------------------------------------------
+       * 8. GOOGLE DOODLE-STYLE MINI GAME: "DOODLE RUNNER" + WEB AUDIO SFX
+       * ------------------------------------------------------------------- */
+      const doodleModal = document.getElementById('doodleModal');
+      const topDoodleBtn = document.getElementById('topDoodleBtn');
+      const footerGameBtn = document.getElementById('footerGameBtn');
+      const closeDoodleBtn = document.getElementById('closeDoodleBtn');
+      const startRunnerBtn = document.getElementById('startRunnerBtn');
+      const runnerCanvasWrapper = document.getElementById('runnerCanvasWrapper');
+      const runnerCanvas = document.getElementById('runnerCanvas');
+      const ctx = runnerCanvas.getContext('2d');
+      const runnerScoreEl = document.getElementById('runnerScoreEl');
+      const runnerBestEl = document.getElementById('runnerBestEl');
+      const runnerStatusText = document.getElementById('runnerStatusText');
 
-      const gameScoreDisplay = document.getElementById('gameScoreDisplay');
-      const gameComboDisplay = document.getElementById('gameComboDisplay');
-      const gameHighScoreDisplay = document.getElementById('gameHighScoreDisplay');
-      const rewardStatusBadge = document.getElementById('rewardStatusBadge');
-      const unlockedCodeBox = document.getElementById('unlockedCodeBox');
-      const applyRewardBtn = document.getElementById('applyRewardBtn');
+      let runnerBest = parseInt(localStorage.getItem('hans_runner_best') || '0', 10);
+      runnerBestEl.textContent = runnerBest;
 
-      let highScore = parseInt(localStorage.getItem('hans_ai_highscore') || '0', 10);
-      gameHighScoreDisplay.textContent = highScore;
-      if (highScore >= 150) {
-        unlockVipReward();
-      }
-
-      function unlockVipReward() {
-        rewardStatusBadge.textContent = 'Terbuka!';
-        rewardStatusBadge.className = 'text-[11px] font-mono px-2 py-0.5 rounded-md bg-brand-mint text-brand-deep font-bold';
-        unlockedCodeBox.classList.remove('hidden');
-      }
-
-      applyRewardBtn.addEventListener('click', () => {
-        const vipInput = document.getElementById('vipCodeInput');
-        vipInput.value = 'HAN-VIP-AI2026';
-        document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
-        showToast('Kode Prioritas HAN-VIP-AI2026 diterapkan ke form konsultasi!');
-      });
-
-      // Synthesized Web Audio Sound Effects (No external URLs needed)
-      let soundEnabled = true;
       let audioCtx = null;
-
-      function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08) {
-        if (!soundEnabled) return;
+      function playTone(freq, duration = 0.08, type = 'sine') {
         try {
-          if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start();
           osc.stop(audioCtx.currentTime + duration);
-        } catch (err) {
-          // Audio blocked by browser policy until interaction
-        }
+        } catch (e) {}
       }
 
-      toggleSoundBtn.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        toggleSoundBtn.textContent = soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
-      });
+      let runnerState = {
+        running: false,
+        gameOver: false,
+        score: 0,
+        speed: 5,
+        frameId: null,
+        spawnTimer: 0,
+        player: { x: 44, y: 0, w: 24, h: 24, vy: 0, grounded: true },
+        obstacles: []
+      };
 
-      // Game State
-      const NODES = [
-        { icon: '🛡️', label: 'Proteksi', color: '#fb7185', points: 15 },
-        { icon: '🏠', label: 'Properti', color: '#FDD315', points: 15 },
-        { icon: '🎓', label: 'Edukasi', color: '#27B6C1', points: 15 },
-        { icon: '🕋', label: 'Umrah', color: '#1BD898', points: 20 },
-        { icon: '🚀', label: 'Bisnis', color: '#c084fc', points: 20 },
-        { icon: '💻', label: 'EXA.ID', color: '#38bdf8', points: 20 }
-      ];
-
-      let gameRunning = false;
-      let score = 0;
-      let combo = 1;
-      let playerX = 0.5; // Normalized 0..1
-      let targetX = 0.5;
-      let entities = [];
-      let particles = [];
-      let lastTimestamp = 0;
-      let spawnTimer = 0;
-      let keysPressed = {};
-
-      function resizeCanvas() {
-        const rect = gameContainer.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
+      function resizeRunnerCanvas() {
+        const rect = runnerCanvasWrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        runnerCanvas.width = Math.max(280, Math.floor(rect.width * dpr));
+        runnerCanvas.height = Math.max(140, Math.floor(rect.height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const groundY = rect.height - 26;
+        if (runnerState.player.grounded) {
+          runnerState.player.y = groundY - runnerState.player.h;
+        }
+        drawRunnerFrame();
       }
 
-      window.addEventListener('resize', resizeCanvas);
+      function jumpRunner() {
+        if (!runnerState.running) {
+          startRunnerGame();
+          return;
+        }
+        if (runnerState.player.grounded) {
+          runnerState.player.vy = -10.5;
+          runnerState.player.grounded = false;
+          playTone(520, 0.09, 'triangle');
+        }
+      }
 
-      function spawnEntity() {
-        const isBug = Math.random() < Math.min(0.26 + score * 0.0005, 0.48);
-        const x = 0.1 + Math.random() * 0.8;
-        const baseSpeed = 165 + Math.min(score * 0.65, 240);
+      function startRunnerGame() {
+        const rect = runnerCanvasWrapper.getBoundingClientRect();
+        const groundY = rect.height - 26;
+        runnerState = {
+          running: true,
+          gameOver: false,
+          score: 0,
+          speed: 5.2,
+          frameId: null,
+          spawnTimer: 45,
+          player: { x: 44, y: groundY - 24, w: 24, h: 24, vy: 0, grounded: true },
+          obstacles: []
+        };
+        runnerScoreEl.textContent = '0';
+        runnerStatusText.textContent = 'Sedang berlari... Lompati rintangan!';
+        startRunnerBtn.textContent = 'Ulangi';
+        cancelAnimationFrame(runnerState.frameId);
+        runnerLoop();
+      }
 
-        if (isBug) {
-          entities.push({
-            type: 'bug',
-            x,
-            y: -30,
-            radius: 20,
-            speed: baseSpeed * 1.12,
-            icon: '👾',
-            color: '#ef4444'
-          });
+      function drawRunnerFrame() {
+        const width = runnerCanvasWrapper.clientWidth || 420;
+        const height = runnerCanvasWrapper.clientHeight || 176;
+        const groundY = height - 26;
+        const isDark = htmlEl.classList.contains('dark');
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Ground Line
+        ctx.strokeStyle = isDark ? '#5F6368' : '#DADCE0';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(width, groundY);
+        ctx.stroke();
+
+        // Player Squircle Bot
+        const p = runnerState.player;
+        ctx.fillStyle = '#1BD898';
+        ctx.beginPath();
+        ctx.roundRect(p.x, p.y, p.w, p.h, 6);
+        ctx.fill();
+
+        ctx.fillStyle = '#124060';
+        ctx.fillRect(p.x + p.w - 8, p.y + 6, 4, 4);
+
+        // Obstacles
+        runnerState.obstacles.forEach(obs => {
+          ctx.fillStyle = isDark ? '#FDD315' : '#1D4ED8';
+          ctx.beginPath();
+          ctx.roundRect(obs.x, obs.y, obs.w, obs.h, 4);
+          ctx.fill();
+        });
+      }
+
+      function runnerLoop() {
+        if (!runnerState.running) return;
+
+        const width = runnerCanvasWrapper.clientWidth || 420;
+        const height = runnerCanvasWrapper.clientHeight || 176;
+        const groundY = height - 26;
+        const p = runnerState.player;
+
+        p.y += p.vy;
+        if (p.y + p.h < groundY) {
+          p.vy += 0.58;
+          p.grounded = false;
         } else {
-          const item = NODES[Math.floor(Math.random() * NODES.length)];
-          entities.push({
-            type: 'node',
-            x,
-            y: -30,
-            radius: 21,
-            speed: baseSpeed,
-            icon: item.icon,
-            label: item.label,
-            color: item.color,
-            points: item.points
+          p.y = groundY - p.h;
+          p.vy = 0;
+          p.grounded = true;
+        }
+
+        runnerState.spawnTimer -= 1;
+        if (runnerState.spawnTimer <= 0) {
+          const obsH = Math.random() > 0.45 ? 24 : 32;
+          runnerState.obstacles.push({
+            x: width + 10,
+            y: groundY - obsH,
+            w: 16,
+            h: obsH
           });
-        }
-      }
-
-      function createBurst(px, py, color) {
-        for (let i = 0; i < 12; i++) {
-          const angle = (Math.PI * 2 * i) / 12;
-          const speed = 60 + Math.random() * 110;
-          particles.push({
-            x: px,
-            y: py,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 0.45,
-            color
-          });
-        }
-      }
-
-      function startGame() {
-        resizeCanvas();
-        gameRunning = true;
-        score = 0;
-        combo = 1;
-        playerX = 0.5;
-        targetX = 0.5;
-        entities = [];
-        particles = [];
-        spawnTimer = 0;
-        lastTimestamp = performance.now();
-
-        gameScoreDisplay.textContent = '0';
-        gameComboDisplay.textContent = 'x1';
-        gameOverlay.classList.add('hidden');
-        playTone(520, 'triangle', 0.15, 0.08);
-      }
-
-      function endGame() {
-        gameRunning = false;
-        playTone(160, 'sawtooth', 0.35, 0.1);
-
-        if (score > highScore) {
-          highScore = score;
-          localStorage.setItem('hans_ai_highscore', String(highScore));
-          gameHighScoreDisplay.textContent = highScore;
-        }
-        if (score >= 150) {
-          unlockVipReward();
+          runnerState.spawnTimer = Math.floor(55 + Math.random() * 45);
         }
 
-        gameOverlayTitle.textContent = `Misi Selesai • Skor: ${score}`;
-        gameOverlaySubtitle.innerHTML = score >= 150
-          ? 'Luar biasa! Anda membuka <strong>Kode Prioritas VIP (HAN-VIP-AI2026)</strong>. Main lagi untuk pecahkan rekor!'
-          : `Kumpulkan <strong>${Math.max(0, 150 - score)} poin lagi</strong> untuk membuka Kode Prioritas VIP Konsultasi!`;
-        overlayStartBtn.textContent = 'Main Lagi';
-        gameOverlay.classList.remove('hidden');
-      }
+        for (let i = runnerState.obstacles.length - 1; i >= 0; i--) {
+          const obs = runnerState.obstacles[i];
+          obs.x -= runnerState.speed;
 
-      function updateAndDrawGame(timestamp) {
-        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
-        lastTimestamp = timestamp;
-
-        const w = gameContainer.clientWidth;
-        const h = gameContainer.clientHeight;
-
-        // Clear background
-        ctx.fillStyle = '#071521';
-        ctx.fillRect(0, 0, w, h);
-
-        // Draw subtle vertical data lanes
-        ctx.strokeStyle = 'rgba(39, 182, 193, 0.12)';
-        ctx.lineWidth = 1;
-        for (let i = 1; i <= 4; i++) {
-          const lx = (w / 5) * i;
-          ctx.beginPath();
-          ctx.moveTo(lx, 0);
-          ctx.lineTo(lx, h);
-          ctx.stroke();
-        }
-
-        if (gameRunning) {
-          // Keyboard movement
-          const moveSpeed = 1.15;
-          if (keysPressed['ArrowLeft'] || keysPressed['a'] || keysPressed['A']) {
-            targetX = Math.max(0.08, targetX - moveSpeed * dt);
-          }
-          if (keysPressed['ArrowRight'] || keysPressed['d'] || keysPressed['D']) {
-            targetX = Math.min(0.92, targetX + moveSpeed * dt);
-          }
-
-          // Smooth lerp player position
-          playerX += (targetX - playerX) * Math.min(1, dt * 16);
-
-          // Spawn entities
-          spawnTimer -= dt;
-          if (spawnTimer <= 0) {
-            spawnEntity();
-            spawnTimer = Math.max(0.32, 0.85 - score * 0.0012);
-          }
-
-          const px = playerX * w;
-          const py = h - 52;
-          const playerRadius = 24;
-
-          // Update & Draw Entities
-          for (let i = entities.length - 1; i >= 0; i--) {
-            const ent = entities[i];
-            ent.y += ent.speed * dt;
-            const ex = ent.x * w;
-
-            // Collision Detection
-            const dist = Math.hypot(px - ex, py - ent.y);
-            if (dist < playerRadius + ent.radius - 4) {
-              if (ent.type === 'bug') {
-                createBurst(px, py, '#ef4444');
-                endGame();
-                break;
-              } else {
-                const earned = ent.points * combo;
-                score += earned;
-                combo = Math.min(5, combo + 1);
-                gameScoreDisplay.textContent = score;
-                gameComboDisplay.textContent = `x${combo}`;
-                createBurst(ex, ent.y, ent.color);
-                playTone(440 + combo * 75, 'sine', 0.12, 0.07);
-                if (score >= 150) unlockVipReward();
-                entities.splice(i, 1);
-                continue;
-              }
+          if (
+            p.x + 3 < obs.x + obs.w - 2 &&
+            p.x + p.w - 3 > obs.x + 2 &&
+            p.y + 3 < obs.y + obs.h - 2 &&
+            p.y + p.h - 2 > obs.y + 2
+          ) {
+            runnerState.running = false;
+            runnerState.gameOver = true;
+            playTone(190, 0.18, 'sawtooth');
+            if (runnerState.score > runnerBest) {
+              runnerBest = runnerState.score;
+              localStorage.setItem('hans_runner_best', String(runnerBest));
+              runnerBestEl.textContent = runnerBest;
+              refreshAccountStats();
             }
-
-            // Missed node resets combo
-            if (ent.y > h + 30) {
-              if (ent.type === 'node') {
-                combo = 1;
-                gameComboDisplay.textContent = 'x1';
-              }
-              entities.splice(i, 1);
-              continue;
-            }
-
-            // Draw Entity Glow Circle
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(ex, ent.y, ent.radius, 0, Math.PI * 2);
-            ctx.fillStyle = ent.type === 'bug' ? 'rgba(239, 68, 68, 0.22)' : 'rgba(27, 216, 152, 0.16)';
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = ent.color;
-            ctx.stroke();
-
-            // Draw Emoji Icon
-            ctx.font = '20px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(ent.icon, ex, ent.y);
-            ctx.restore();
+            runnerStatusText.textContent = `Selesai! Skor akhir: ${runnerState.score}.`;
+            startRunnerBtn.textContent = 'Main Lagi';
+            drawRunnerFrame();
+            return;
           }
 
-          // Draw Player AI Core Drone
-          ctx.save();
-          const grad = ctx.createRadialGradient(px, py, 4, px, py, playerRadius + 10);
-          grad.addColorStop(0, '#1BD898');
-          grad.addColorStop(0.6, '#27B6C1');
-          grad.addColorStop(1, 'rgba(27, 216, 152, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(px, py, playerRadius + 10, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(px, py, playerRadius, 0, Math.PI * 2);
-          ctx.fillStyle = '#0b2236';
-          ctx.fill();
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = '#1BD898';
-          ctx.stroke();
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 12px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('AI', px, py);
-          ctx.restore();
-        }
-
-        // Update & Draw Particles
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.life -= dt;
-          if (p.life <= 0) {
-            particles.splice(i, 1);
-            continue;
+          if (obs.x + obs.w < 0) {
+            runnerState.obstacles.splice(i, 1);
+            runnerState.score += 10;
+            runnerScoreEl.textContent = String(runnerState.score);
+            if (runnerState.score % 50 === 0) playTone(780, 0.07, 'sine');
+            runnerState.speed = Math.min(10.5, 5.2 + runnerState.score * 0.008);
           }
-          ctx.globalAlpha = Math.max(0, p.life * 2);
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.globalAlpha = 1;
         }
 
-        requestAnimationFrame(updateAndDrawGame);
+        drawRunnerFrame();
+        runnerState.frameId = requestAnimationFrame(runnerLoop);
       }
 
-      // Pointer & Touch Controls on Canvas
-      function updatePointerPosition(clientX) {
-        const rect = canvas.getBoundingClientRect();
-        const relX = (clientX - rect.left) / rect.width;
-        targetX = Math.max(0.08, Math.min(0.92, relX));
+      function openDoodleModal() {
+        doodleModal.classList.remove('hidden');
+        doodleModal.classList.add('flex');
+        setTimeout(resizeRunnerCanvas, 20);
       }
 
-      canvas.addEventListener('mousemove', (e) => {
-        if (gameRunning) updatePointerPosition(e.clientX);
+      function closeDoodleModal() {
+        runnerState.running = false;
+        cancelAnimationFrame(runnerState.frameId);
+        doodleModal.classList.add('hidden');
+        doodleModal.classList.remove('flex');
+      }
+
+      topDoodleBtn.addEventListener('click', openDoodleModal);
+      footerGameBtn.addEventListener('click', openDoodleModal);
+      closeDoodleBtn.addEventListener('click', closeDoodleModal);
+      doodleModal.addEventListener('click', (e) => {
+        if (e.target === doodleModal) closeDoodleModal();
       });
-      canvas.addEventListener('touchstart', (e) => {
-        if (gameRunning && e.touches[0]) updatePointerPosition(e.touches[0].clientX);
-      }, { passive: true });
-      canvas.addEventListener('touchmove', (e) => {
-        if (gameRunning && e.touches[0]) updatePointerPosition(e.touches[0].clientX);
-      }, { passive: true });
+
+      startRunnerBtn.addEventListener('click', startRunnerGame);
+      runnerCanvasWrapper.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        jumpRunner();
+      });
 
       window.addEventListener('keydown', (e) => {
-        keysPressed[e.key] = true;
-      });
-      window.addEventListener('keyup', (e) => {
-        keysPressed[e.key] = false;
-      });
-
-      startGameBtn.addEventListener('click', startGame);
-      overlayStartBtn.addEventListener('click', startGame);
-
-      /* =====================================================================
-       * 5. QUICK WHATSAPP CONSULTATION GENERATOR
-       * ===================================================================== */
-      const whatsappConsultForm = document.getElementById('whatsappConsultForm');
-      const copyBriefBtn = document.getElementById('copyBriefBtn');
-
-      function buildConsultationMessage() {
-        const name = document.getElementById('clientName').value.trim() || 'Calon Klien';
-        const service = document.getElementById('serviceSelect').value;
-        const needs = document.getElementById('clientNeeds').value.trim() || '-';
-        const vip = document.getElementById('vipCodeInput').value.trim();
-
-        let msg = `Halo Tim *Consulting with Han's Agent AI*,\n\n`;
-        msg += `Perkenalkan, saya *${name}*.\n`;
-        msg += `• *Layanan:* ${service}\n`;
-        msg += `• *Kebutuhan:* ${needs}\n`;
-        if (vip) {
-          msg += `• *Kode Prioritas VIP:* ${vip}\n`;
+        if (e.code === 'Space' && !doodleModal.classList.contains('hidden')) {
+          e.preventDefault();
+          jumpRunner();
         }
-        msg += `\nMohon arahan dan jadwal konsultasinya. Terima kasih!`;
-        return msg;
-      }
-
-      copyBriefBtn.addEventListener('click', () => {
-        const text = buildConsultationMessage();
-        const tempTextarea = document.createElement('textarea');
-        tempTextarea.value = text;
-        document.body.appendChild(tempTextarea);
-        tempTextarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempTextarea);
-        showToast('Ringkasan pesan konsultasi berhasil disalin!');
+        if (e.key === 'Escape') {
+          closeAutocomplete();
+          wafflePopover.classList.add('hidden');
+          accountPopover.classList.add('hidden');
+          closeAboutModal();
+          closeConsultModal();
+          closeWaitlistModal();
+          closeDoodleModal();
+        }
       });
 
-      whatsappConsultForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const message = buildConsultationMessage();
-        const waUrl = `https://wa.me/6285729637865?text=${encodeURIComponent(message)}`;
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      window.addEventListener('resize', () => {
+        if (!doodleModal.classList.contains('hidden')) {
+          resizeRunnerCanvas();
+        }
       });
-
-      // Initialize Canvas & Start Render Loop on Window Load
-      window.onload = function () {
-        resizeCanvas();
-        lastTimestamp = performance.now();
-        requestAnimationFrame(updateAndDrawGame);
-      };
     })();
   </script>
 </body>
