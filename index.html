@@ -1,1451 +1,1579 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="EXA.ID — Konsultasi Jasa Pembuatan Website & Pengadaan Laptop/HP Langsung dari Distributor dan Gudang Resmi." />
-  <title>EXA.ID — Konsultasi Website & Pengadaan Laptop / HP Gudang</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <title>Consulting with Han's Agent AI</title>
+  <meta name="description" content="Portal ekosistem layanan terpadu oleh Raihan Cahtra Rizqy Prian Pratama: Prudential, Brighton Real Estate, Generation Academy, Tanur Muthmainnah, Nongkrong Academy, dan EXA.ID." />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
+
+  <!-- Google Fonts: Unbounded & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            unbounded: ['"Unbounded"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            google: {
+              lightBg: '#FFFFFF',
+              lightBtn: '#F8F9FA',
+              lightFooter: '#F2F2F2',
+              darkBg: '#202124',
+              darkSurface: '#303134',
+              darkFooter: '#171717',
+            },
+            brand: {
+              navy: '#124060',
+              mint: '#1BD898',
+              cyan: '#27B6C1',
+              gold: '#FDD315',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --accent: #0d9488;
-      --accent-soft: #f0fdfa;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-subtle: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.14);
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.12);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.12);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      font-size: 14px;
-      line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
-
-    button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; }
-
-    /* Top Header & Navigation */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      transition: opacity 0.2s ease;
-    }
-
-    .brand:hover { opacity: 0.88; }
-    .brand:hover .brand-title { color: var(--primary); }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #0f172a, #1d4ed8);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: 'Unbounded', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-logo img {
-      width: 100%;
+    html, body {
       height: 100%;
-      object-fit: cover;
-      background: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .brand-title {
+    .font-unbounded {
       font-family: 'Unbounded', sans-serif;
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: 0.02em;
-      display: block;
-      line-height: 1.1;
-      transition: color 0.2s ease;
     }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
+    /* Classic Google Search Pill Elevation */
+    .google-search-pill {
+      transition: box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .google-search-pill:hover,
+    .google-search-pill:focus-within {
+      box-shadow: 0 1px 6px rgba(32, 33, 36, 0.22);
+    }
+    html.dark .google-search-pill:hover,
+    html.dark .google-search-pill:focus-within {
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
     }
 
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-subtle);
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+    /* Connected Autocomplete State */
+    .google-search-pill.is-open {
+      border-bottom-left-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+      border-bottom-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(32, 33, 36, 0.2);
+    }
+    html.dark .google-search-pill.is-open {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
-    .nav-tab {
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
+    /* Classic Google Action Button */
+    .google-action-btn {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .google-action-btn:hover {
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
     }
 
-    .nav-tab:hover { color: var(--text); }
-    .nav-tab.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
+    /* App Shortcut Hover Circle */
+    .shortcut-item:hover .shortcut-tile {
+      background-color: rgba(32, 33, 36, 0.05);
+    }
+    html.dark .shortcut-item:hover .shortcut-tile {
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
-    .badge {
-      background: var(--primary);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 999px;
+    /* Standalone Squircle Logo Elevation */
+    .squircle-logo-shadow {
+      filter: drop-shadow(0 12px 24px rgba(14, 116, 214, 0.18));
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
     }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      transition: all 0.2s ease;
-    }
-
-    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    /* Container & Views */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 32px 24px 64px;
-    }
-
-    .view { display: none; animation: fadeIn 0.25s ease; }
-    .view.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Section */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 40px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 28px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(29, 78, 216, 0.12), transparent 70%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .hero h1 {
-      font-size: clamp(24px, 3.2vw, 36px);
-      line-height: 1.2;
-      max-width: 760px;
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 15px;
-      max-width: 680px;
-      margin: 0 0 26px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* Buttons */
-    .btn {
-      border: 1px solid transparent;
-      background: var(--primary);
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .btn.outline {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn.outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
-    .btn.emerald { background: var(--accent); color: #fff; }
-    .btn.emerald:hover { filter: brightness(0.94); }
-    .btn.danger { background: var(--danger-soft); color: var(--danger); }
-    .btn.danger:hover { background: var(--danger); color: #fff; }
-    .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
-
-    /* Grids & Cards */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .split-layout { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 24px; align-items: start; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sticky-card {
-      position: sticky;
-      top: 94px;
-    }
-
-    .service-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.22s ease;
-      cursor: pointer;
-    }
-
-    .service-card:hover {
-      border-color: var(--primary);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-
-    .service-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      margin-bottom: 16px;
-    }
-
-    .service-icon.teal { background: var(--accent-soft); color: var(--accent); }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .section-header h2 { font-size: 22px; }
-    .section-header p { color: var(--text-muted); margin: 4px 0 0; font-size: 14px; }
-
-    /* Pills & Tags */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .pill.teal { background: var(--accent-soft); color: var(--accent); }
-    .pill.amber { background: var(--amber-soft); color: var(--amber); }
-
-    /* Selectable Package Cards */
-    .pkg-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .pkg-option {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: left;
-      transition: all 0.18s ease;
-      position: relative;
-    }
-
-    .pkg-option:hover { border-color: var(--primary); }
-    .pkg-option.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .pkg-title { font-weight: 700; font-size: 14px; margin: 8px 0 4px; color: var(--text); }
-    .pkg-price { font-weight: 800; font-size: 16px; color: var(--primary); margin-top: 8px; }
-    .pkg-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
-
-    /* Add-on Checklist */
-    .addon-list { display: grid; gap: 10px; }
-    .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 15px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .addon-item:hover { border-color: var(--primary); }
-    .addon-item.checked {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .addon-left { display: flex; align-items: flex-start; gap: 11px; }
-    .addon-left input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; }
-    .addon-name { font-weight: 600; font-size: 13px; display: block; }
-    .addon-sub { font-size: 12px; color: var(--text-muted); }
-    .addon-cost { font-weight: 700; font-size: 13px; white-space: nowrap; color: var(--text); }
-
-    /* Forms */
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
-    }
-
-    .field textarea { min-height: 82px; resize: vertical; }
-
-    /* Cart & Summary Rows */
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      gap: 12px;
-    }
-
-    .summary-row:last-child { border-bottom: 0; }
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      margin-top: 8px;
-      border-top: 2px solid var(--border);
-    }
-
-    .summary-total span { font-weight: 700; font-size: 14px; }
-    .summary-total strong { font-size: 20px; font-weight: 800; color: var(--primary); }
-
-    .cart-item {
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      background: var(--surface-subtle);
-    }
-
-    .cart-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .cart-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      overflow: hidden;
-    }
-
-    .qty-box button {
-      border: 0;
-      background: transparent;
-      padding: 4px 10px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .qty-box span { padding: 0 8px; font-weight: 600; font-size: 12px; }
-
-    .inline-price-input {
-      width: 125px;
-      padding: 4px 8px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .info-banner {
-      background: var(--amber-soft);
-      border: 1px solid color-mix(in srgb, var(--amber) 30%, transparent);
-      color: var(--text);
-      padding: 12px 15px;
-      border-radius: 12px;
-      font-size: 12px;
-      margin-bottom: 18px;
-    }
-
-    .table-clean { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .table-clean th {
-      text-align: left;
-      padding: 10px 12px;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .table-clean td {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12px;
-      padding: 28px 16px;
-      border-top: 1px solid var(--border);
-      margin-top: 40px;
-    }
-
-    .footer a {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .footer a:hover { text-decoration: underline; }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 99;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .split-layout, .grid-2 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sticky-card { position: static; }
-      .nav-inner { height: auto; padding: 12px 16px; flex-wrap: wrap; }
-      .nav-tabs { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
-    }
-
-    @media (max-width: 600px) {
-      .grid-4, .form-grid { grid-template-columns: 1fr; }
-      .hero { padding: 26px 20px; }
-      .container { padding: 20px 16px 48px; }
-    }
-
-    /* Print / PDF Proposal Formatting */
-    @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .navbar, .no-print, .footer, .toast { display: none !important; }
-      .container { max-width: 100%; padding: 0; }
-      .view { display: none !important; }
-      #view-quote { display: block !important; }
-      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
-      .print-header { display: flex !important; }
-    }
-
-    .print-header {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
+    .squircle-logo-shadow:hover {
+      transform: translateY(-2px) scale(1.025);
+      filter: drop-shadow(0 16px 28px rgba(20, 184, 166, 0.24));
     }
   </style>
 </head>
-<body>
 
-  <!-- Top Navigation -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer" class="brand" title="Kunjungi Portal Utama EXA.ID">
-        <div class="brand-logo">
-          <img src="assets/exa-id-logo.webp" alt="EXA.ID" onerror="this.remove();">
-          <span>EXA</span>
-        </div>
-        <div>
-          <span class="brand-title">EXA.ID ↗</span>
-          <span class="brand-sub">Digital Agency & IT Procurement</span>
-        </div>
-      </a>
+<body class="min-h-screen flex flex-col justify-between bg-[#FFFFFF] text-[#202124] dark:bg-[#202124] dark:text-[#E8EAED] transition-colors duration-150 selection:bg-[#1BD898]/30">
 
-      <nav class="nav-tabs" aria-label="Navigasi Konsultasi">
-        <button class="nav-tab active" data-tab="home">Beranda</button>
-        <button class="nav-tab" data-tab="web">Konsultasi Website</button>
-        <button class="nav-tab" data-tab="hardware">Konsultasi Laptop & HP</button>
-        <button class="nav-tab" data-tab="quote">
-          Ringkasan & Penawaran <span class="badge" id="quoteBadge">0</span>
+  <!-- 1. TOP MINIMAL UTILITY BAR (GOOGLE-STYLE RIGHT-ALIGNED) -->
+  <header class="w-full px-4 sm:px-6 h-16 flex items-center justify-end relative z-40">
+    <nav aria-label="Utilitas Atas" class="flex items-center gap-2.5 sm:gap-4 text-[13px]">
+      <button id="topConsultBtn" type="button"
+        class="text-[#202124] dark:text-[#E8EAED] hover:underline px-1.5 py-1">
+        Konsultasi
+      </button>
+
+      <button id="topDoodleBtn" type="button"
+        class="text-[#202124] dark:text-[#E8EAED] hover:underline px-1.5 py-1">
+        Doodle Game
+      </button>
+
+      <!-- Light / Dark Theme Toggle -->
+      <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema"
+        class="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+
+      <!-- Classic Google 9-Dots App Launcher ("Waffle") -->
+      <div class="relative">
+        <button id="waffleToggleBtn" type="button" aria-label="Menu Layanan" aria-expanded="false" title="Layanan"
+          class="w-10 h-10 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z" />
+          </svg>
         </button>
-      </nav>
 
-      <div class="nav-actions">
-        <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer" class="btn outline sm no-print" title="Buka Portal Utama EXA.ID">
-          Website EXA.ID ↗
-        </a>
-        <button class="icon-btn" id="themeToggle" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">◐</button>
+        <!-- Floating 9-Dots App Grid Popover (No redundant header text) -->
+        <div id="wafflePopover" role="menu"
+          class="hidden absolute right-0 mt-2 w-[310px] sm:w-[330px] rounded-3xl bg-[#F8FAFD] dark:bg-[#28292A] border border-[#E1E3E1] dark:border-[#3C4043] shadow-xl p-3 z-50">
+          <div class="bg-white dark:bg-[#1F1F1F] rounded-2xl p-3 grid grid-cols-3 gap-2">
+            <!-- 1. Prudential -->
+            <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Prudential</span>
+            </a>
+
+            <!-- 2. Brighton -->
+            <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Brighton</span>
+            </a>
+
+            <!-- 3. Generation -->
+            <a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Generation</span>
+            </a>
+
+            <!-- 4. Tanur -->
+            <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-[#1BD898] flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Tanur</span>
+            </a>
+
+            <!-- 5. Nongkrong Academy -->
+            <button type="button" data-division="Nongkrong Academy"
+              class="open-waitlist-btn flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center relative">
+              <span class="absolute top-2 right-3 w-2 h-2 rounded-full bg-amber-400" title="Segera"></span>
+              <div class="w-10 h-10 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">Nongkrong</span>
+            </button>
+
+            <!-- 6. EXA.ID -->
+            <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer"
+              class="flex flex-col items-center p-2.5 rounded-xl hover:bg-[#F1F3F4] dark:hover:bg-[#303134] transition-colors text-center">
+              <div class="w-10 h-10 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate w-full">EXA.ID</span>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <!-- Google Sign-In ("Masuk") / Signed-In Profile Avatar -->
+      <div class="relative">
+        <!-- Signed-Out Button -->
+        <button id="googleSignInBtn" type="button"
+          class="font-unbounded text-[11px] font-medium px-4 py-2 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] dark:bg-[#8AB4F8] dark:hover:bg-[#AECBFA] text-white dark:text-[#202124] shadow-sm transition-colors flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+          </svg>
+          <span>Masuk</span>
+        </button>
+
+        <!-- Signed-In Avatar Trigger -->
+        <button id="accountAvatarBtn" type="button" aria-label="Akun Google"
+          class="hidden w-9 h-9 rounded-full p-0.5 ring-2 ring-[#1BD898] hover:ring-4 transition-all overflow-hidden bg-[#124060] text-white font-unbounded text-xs font-semibold items-center justify-center">
+          <img id="accountAvatarImg" src="" alt="Foto Profil" class="w-full h-full object-cover rounded-full hidden" />
+          <span id="accountAvatarFallback">G</span>
+        </button>
+
+        <!-- Google-Style Account Popover -->
+        <div id="accountPopover"
+          class="hidden absolute right-0 mt-2 w-[310px] rounded-3xl bg-[#F8FAFD] dark:bg-[#28292A] border border-[#E1E3E1] dark:border-[#3C4043] shadow-xl p-4 z-50">
+          <div class="bg-white dark:bg-[#1F1F1F] rounded-2xl p-4 text-center">
+            <div class="w-14 h-14 rounded-full mx-auto mb-2.5 overflow-hidden bg-[#124060] text-white font-unbounded text-lg font-semibold flex items-center justify-center ring-2 ring-[#1BD898]/60">
+              <img id="popoverAvatarImg" src="" alt="Profil" class="w-full h-full object-cover hidden" />
+              <span id="popoverAvatarFallback">G</span>
+            </div>
+            <p id="popoverUserName" class="font-unbounded text-xs font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
+              Pengguna Google
+            </p>
+            <p id="popoverUserEmail" class="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
+              pengguna@gmail.com
+            </p>
+            <span id="popoverAuthModeBadge" class="inline-block mt-2 text-[10px] font-unbounded px-2.5 py-0.5 rounded-full bg-[#1BD898]/15 text-[#0F766E] dark:text-[#1BD898]">
+              Tersinkronisasi
+            </span>
+
+            <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] text-left">
+              <div class="p-2 rounded-xl bg-[#F8F9FA] dark:bg-[#28292A]">
+                <span class="block text-[10px] text-[#5F6368] dark:text-[#9AA0A6]">Skor Doodle</span>
+                <strong id="popoverBestScore" class="font-unbounded text-xs text-[#202124] dark:text-[#E8EAED]">0</strong>
+              </div>
+              <div class="p-2 rounded-xl bg-[#F8F9FA] dark:bg-[#28292A]">
+                <span class="block text-[10px] text-[#5F6368] dark:text-[#9AA0A6]">Waitlist</span>
+                <strong id="popoverWaitlistCount" class="font-unbounded text-xs text-[#202124] dark:text-[#E8EAED]">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <button id="googleSignOutBtn" type="button"
+            class="w-full mt-2.5 py-2.5 rounded-2xl bg-white dark:bg-[#1F1F1F] hover:bg-[#F1F3F4] dark:hover:bg-[#303134] text-xs font-medium text-[#202124] dark:text-[#E8EAED] border border-[#E1E3E1] dark:border-[#3C4043] transition-colors">
+            Keluar dari Akun
+          </button>
+        </div>
+      </div>
+    </nav>
   </header>
 
-  <main class="container">
+  <!-- 2. CENTERED GOOGLE-STYLE HERO SECTION (STANDALONE SQUIRCLE ICON ONLY) -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 pb-16 -mt-6">
 
-    <!-- VIEW 1: BERANDA KONSULTASI -->
-    <section class="view active" id="view-home">
-      <div class="hero">
-        <span class="eyebrow">
-          <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer">EXA.ID</a> · Konsultan Solusi Digital & Hardware
-        </span>
-        <h1>Konsultasi Pembuatan Website & Pengadaan Laptop / HP Langsung dari Gudang Distributor.</h1>
-        <p>Rencanakan kebutuhan digital bisnis Anda secara terukur. Mulai dari perancangan website profesional hingga pengadaan unit laptop dan smartphone bergaransi resmi langsung dari jalur distributor—transparan, efisien, dan siap dikonsultasikan.</p>
-        <div class="hero-cta-group">
-          <button class="btn" onclick="switchTab('web')">Mulai Konsultasi Website →</button>
-          <button class="btn outline" onclick="switchTab('hardware')">Request Laptop / HP Gudang</button>
-          <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer" class="btn outline">Kunjungi EXA.ID ↗</a>
+    <!-- Standalone Custom Squircle Icon Logo -->
+    <div class="mb-8 select-none flex items-center justify-center">
+      <button id="brandResetBtn" type="button" aria-label="Beranda" class="focus:outline-none">
+        <svg id="heroSquircleLogo" width="92" height="92" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"
+          class="squircle-logo-shadow w-[88px] h-[88px] sm:w-[92px] sm:h-[92px]">
+          <defs>
+            <!-- Royal Blue to Bright Cyan-Teal Squircle Gradient -->
+            <linearGradient id="squircleBgGrad" x1="24" y1="198" x2="196" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1D4ED8" />
+              <stop offset="52%" stop-color="#0EA5E9" />
+              <stop offset="100%" stop-color="#1BD898" />
+            </linearGradient>
+
+            <!-- White-to-Teal Soft Gloss Gradient for Geometric 'h' -->
+            <linearGradient id="hGlyphGrad" x1="68" y1="68" x2="132" y2="156" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="68%" stop-color="#F0FDFA" />
+              <stop offset="100%" stop-color="#5EEAD4" />
+            </linearGradient>
+
+            <!-- Upper-Right Diagonal Pill Bar Gradient -->
+            <linearGradient id="diagBarGrad" x1="120" y1="62" x2="164" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#5EEAD4" />
+            </linearGradient>
+          </defs>
+
+          <!-- Rounded Squircle Base -->
+          <rect x="10" y="10" width="200" height="200" rx="56" fill="url(#squircleBgGrad)" />
+
+          <!-- Geometric Lowercase 'h' Stem & Arch -->
+          <path d="M68 68C68 61.3726 73.3726 56 80 56C86.6274 56 92 61.3726 92 68V103.5L114.5 92.2C123.5 87.7 134 94.2 134 104.3V148C134 154.627 128.627 160 122 160C115.373 160 110 154.627 110 148V116.5L92 125.5V148C92 154.627 86.6274 160 80 160C73.3726 160 68 154.627 68 148V68Z"
+            fill="url(#hGlyphGrad)" />
+
+          <!-- Upper-Right Diagonal Pill Bar -->
+          <path d="M123.2 63.4C127.6 58.9 134.9 59.1 139.1 63.8L161.4 89.2C165.6 93.9 164.8 101.2 159.7 104.9C155.4 108.1 149.4 107.6 145.6 103.8L123.1 80.5C118.7 75.9 118.7 68.1 123.2 63.4Z"
+            fill="url(#diagBarGrad)" />
+
+          <!-- Cyan-Teal Rounded Play Triangle -->
+          <path d="M141 114.6C141 109.9 146.1 107.0 150.1 109.4L165.4 118.5C169.3 120.8 169.3 126.5 165.4 128.8L150.1 137.9C146.1 140.3 141 137.4 141 132.7V114.6Z"
+            fill="#2DD4BF" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Iconic Google Pill Search Bar + Live Autocomplete Container -->
+    <div class="w-full max-w-[584px] relative z-30">
+      <form id="searchForm" autocomplete="off">
+        <div id="searchPillBox"
+          class="google-search-pill flex items-center h-12 px-4 rounded-full border border-[#DFE1E5] dark:border-[#5F6368] bg-white dark:bg-[#303134]">
+          <!-- Left Magnifying Glass Icon -->
+          <svg class="w-5 h-5 text-[#9AA0A6] shrink-0 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+
+          <!-- Search Input -->
+          <input id="searchInput" type="text"
+            placeholder="Cari layanan atau tanya kebutuhanmu..."
+            aria-label="Cari layanan atau tanya kebutuhanmu"
+            class="w-full bg-transparent text-sm sm:text-[15px] text-[#202124] dark:text-[#E8EAED] placeholder-[#80868B] focus:outline-none" />
+
+          <!-- Clear Button -->
+          <button id="clearSearchBtn" type="button" aria-label="Hapus pencarian"
+            class="hidden text-[#70757A] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-2 text-lg leading-none">
+            ×
+          </button>
+
+          <!-- Divider & AI Sparkle Route Icon -->
+          <span id="searchDivider" class="hidden h-5 w-[1px] bg-[#DADCE0] dark:bg-[#5F6368] mx-1"></span>
+          <button type="submit" aria-label="Arahkan Layanan" title="Arahkan Layanan"
+            class="pl-2 text-[#124060] dark:text-[#1BD898] hover:opacity-80 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+          </button>
         </div>
+      </form>
+
+      <!-- Live Google-Style Autocomplete Dropdown -->
+      <div id="autocompleteDropdown"
+        class="hidden absolute left-0 right-0 top-12 rounded-b-3xl border border-t-0 border-[#DFE1E5] dark:border-[#5F6368] bg-white dark:bg-[#303134] shadow-lg overflow-hidden pb-2">
+        <div class="mx-4 border-t border-[#E8EAED] dark:border-[#5F6368]/60 mb-1"></div>
+        <ul id="autocompleteList" role="listbox" class="text-sm">
+          <!-- Populated dynamically via JS -->
+        </ul>
       </div>
+    </div>
 
-      <div class="grid-2" style="margin-bottom: 28px;">
-        <div class="card service-card" onclick="switchTab('web')">
-          <div>
-            <div class="service-icon">⌘</div>
-            <span class="pill">Layanan 01 · Digital Agency</span>
-            <h3 style="font-size: 19px; margin: 12px 0 8px;">Konsultasi Pemesanan Jasa Website</h3>
-            <p style="color: var(--text-muted); margin: 0 0 16px;">Simulasikan kebutuhan halaman, fitur bisnis, integrasi WhatsApp/pembayaran, serta estimasi waktu dan biaya pengembangan sebelum mulai produksi.</p>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
-            <span style="font-size:12px; font-weight:600; color:var(--primary);">Pilih Paket & Fitur Website</span>
-            <span>→</span>
-          </div>
-        </div>
+    <!-- Two Classic Google Buttons Directly Below Search Bar -->
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+      <button id="routeServiceBtn" type="button"
+        class="google-action-btn font-unbounded h-9 px-4 rounded bg-[#F8F9FA] dark:bg-[#303134] border border-[#F8F9FA] dark:border-[#303134] hover:border-[#DADCE0] dark:hover:border-[#5F6368] text-[11px] font-medium text-[#3C4043] dark:text-[#E8EAED]">
+        Arahkan Layanan
+      </button>
 
-        <div class="card service-card" onclick="switchTab('hardware')">
-          <div>
-            <div class="service-icon teal">▣</div>
-            <span class="pill teal">Layanan 02 · Direct Warehouse</span>
-            <h3 style="font-size: 19px; margin: 12px 0 8px;">Konsultasi Pembelian Laptop & HP (Distributor)</h3>
-            <p style="color: var(--text-muted); margin: 0 0 16px;">Pengadaan unit baru (BNIB Segel & Garansi Resmi) langsung dari distributor/gudang untuk kebutuhan personal, kantor, sales lapangan, maupun instansi.</p>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border);">
-            <span style="font-size:12px; font-weight:600; color:var(--accent);">Ajukan Request Unit Gudang</span>
-            <span>→</span>
-          </div>
-        </div>
-      </div>
+      <button id="luckyBtn" type="button"
+        class="google-action-btn font-unbounded h-9 px-4 rounded bg-[#F8F9FA] dark:bg-[#303134] border border-[#F8F9FA] dark:border-[#303134] hover:border-[#DADCE0] dark:hover:border-[#5F6368] text-[11px] font-medium text-[#3C4043] dark:text-[#E8EAED]">
+        Saya Lagi Beruntung
+      </button>
+    </div>
 
-      <div class="card">
-        <div class="section-header" style="margin-bottom: 16px;">
-          <div>
-            <h3 style="font-size: 17px;">Alur Layanan Konsultasi EXA.ID</h3>
-            <p>Proses ringkas dari diskusi kebutuhan hingga serah terima proyek atau unit perangkat.</p>
-          </div>
-        </div>
-        <div class="grid-4">
-          <div style="padding: 14px; background: var(--surface-subtle); border-radius: 12px;">
-            <span class="pill">01</span>
-            <h4 style="margin: 10px 0 4px; font-size: 14px;">Pemetaan Kebutuhan</h4>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Pilih spesifikasi website atau ajukan tipe laptop/HP sesuai anggaran dan beban kerja.</p>
-          </div>
-          <div style="padding: 14px; background: var(--surface-subtle); border-radius: 12px;">
-            <span class="pill">02</span>
-            <h4 style="margin: 10px 0 4px; font-size: 14px;">Validasi & Cek Gudang</h4>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Konsultan memverifikasi ruang lingkup teknis web serta ketersediaan nomor seri di gudang.</p>
-          </div>
-          <div style="padding: 14px; background: var(--surface-subtle); border-radius: 12px;">
-            <span class="pill">03</span>
-            <h4 style="margin: 10px 0 4px; font-size: 14px;">Produksi / Ambil Unit</h4>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Pengerjaan website bertahap dengan preview rutin, atau pengambilan unit BNIB tersegel.</p>
-          </div>
-          <div style="padding: 14px; background: var(--surface-subtle); border-radius: 12px;">
-            <span class="pill teal">04</span>
-            <h4 style="margin: 10px 0 4px; font-size: 14px;">Serah Terima & Garansi</h4>
-            <p style="font-size: 12px; color: var(--text-muted); margin: 0;">Pelatihan penggunaan admin website, faktur resmi, serta dukungan garansi purna jual.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: KONSULTASI PEMESANAN WEBSITE -->
-    <section class="view" id="view-web">
-      <div class="section-header">
+    <!-- Clean Google-Style Search Result Card (Hidden by default; shown on query submit) -->
+    <div id="searchResultCard" class="hidden w-full max-w-[584px] mt-7 rounded-2xl border border-[#DFE1E5] dark:border-[#3C4043] bg-white dark:bg-[#303134]/60 p-5 transition-all">
+      <div class="flex items-start justify-between gap-3">
         <div>
-          <h2>Konsultasi Pemesanan Jasa Website</h2>
-          <p>Sesuaikan jenis website dan modul fitur untuk mendapatkan estimasi biaya serta rincian hasil kerja.</p>
-        </div>
-        <label style="display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:13px; background:var(--surface); padding:9px 14px; border-radius:10px; border:1px solid var(--border); cursor:pointer;">
-          <input type="checkbox" id="webEnabled" checked style="accent-color:var(--primary); width:16px; height:16px;">
-          Sertakan Jasa Website dalam Penawaran
-        </label>
-      </div>
-
-      <div class="split-layout">
-        <div>
-          <div class="card" style="margin-bottom: 20px;">
-            <h3 style="margin-bottom: 4px; font-size: 16px;">1. Pilih Kategori & Skala Website</h3>
-            <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 16px;">Klik salah satu paket dasar yang paling mendekati kebutuhan Anda.</p>
-            <div class="pkg-grid" id="webPackages"></div>
-
-            <div class="form-grid">
-              <div class="field" style="margin-bottom: 0;">
-                <label for="webPages">Perkiraan Jumlah Halaman / Menu</label>
-                <input type="number" id="webPages" min="1" max="50" value="6" />
-              </div>
-              <div class="field" style="margin-bottom: 0;">
-                <label for="webTimeline">Target Waktu Pengerjaan</label>
-                <select id="webTimeline">
-                  <option value="normal">Standar (14 – 21 Hari Kerja)</option>
-                  <option value="fast">Prioritas / Express (7 – 10 Hari Kerja, +20%)</option>
-                  <option value="flexible">Fleksibel / Bertahap (Sesuai Kesepakatan)</option>
-                </select>
-              </div>
-            </div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="resultBreadcrumb" class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+              polisku.prudential.co.id › kalkulator
+            </span>
+            <span id="resultSoonBadge" class="hidden font-unbounded text-[9px] font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
+              Masih Dibuatkan
+            </span>
           </div>
-
-          <div class="card" style="margin-bottom: 20px;">
-            <h3 style="margin-bottom: 4px; font-size: 16px;">2. Fitur & Infrastruktur Pendukung</h3>
-            <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 16px;">Centang komponen tambahan yang dibutuhkan pada website Anda.</p>
-            <div class="addon-list" id="webAddons"></div>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom: 12px; font-size: 16px;">3. Catatan Referensi & Kebutuhan Khusus</h3>
-            <div class="field" style="margin-bottom: 0;">
-              <label for="webNotes">Contoh website referensi, nama domain yang diinginkan, atau alur fitur khusus</label>
-              <textarea id="webNotes" placeholder="Contoh: Ingin website seperti contoh perusahaan konstruksi dengan fitur kalkulator estimasi proyek dan tombol konsultasi langsung ke WhatsApp tim marketing..."></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sticky Live Web Estimator -->
-        <aside class="card sticky-card">
-          <span class="pill" style="margin-bottom: 10px;">Estimasi Real-Time</span>
-          <h3 style="font-size: 18px; margin-bottom: 6px;">Ringkasan Paket Website</h3>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 16px;">Rincian otomatis berdasarkan pilihan Anda.</p>
-
-          <div id="webSummaryDetails"></div>
-
-          <div class="summary-total">
-            <span>Estimasi Investasi Web</span>
-            <strong id="webLiveTotal">Rp0</strong>
-          </div>
-
-          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
-            <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">Termasuk dalam layanan:</div>
-            <ul id="webDeliverables" style="margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-muted); display: grid; gap: 5px;"></ul>
-          </div>
-
-          <div style="display: grid; gap: 8px; margin-top: 20px;">
-            <button class="btn" onclick="switchTab('hardware')">Lanjut Request Laptop & HP →</button>
-            <button class="btn outline" onclick="switchTab('quote')">Lihat Ringkasan Penawaran</button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- VIEW 3: KONSULTASI PEMBELIAN LAPTOP & HP (CUSTOM REQUEST GUDANG) -->
-    <section class="view" id="view-hardware">
-      <div class="section-header">
-        <div>
-          <h2>Konsultasi Pembelian Laptop & HP (Stok Distributor / Gudang)</h2>
-          <p>Ajukan tipe laptop, smartphone, atau perangkat IT yang Anda cari untuk pengecekan stok harian dan harga terbaik langsung dari gudang resmi.</p>
-        </div>
-      </div>
-
-      <div class="info-banner">
-        <strong>Info Pengadaan Gudang EXA.ID:</strong> Seluruh unit merupakan barang baru (BNIB tersegel) dengan garansi resmi Indonesia (TAM / iBox / Distributor Resmi). Masukkan tipe yang dibutuhkan pada form di bawah—kosongkan harga jika ingin dicekkan langsung oleh konsultan.
-      </div>
-
-      <div class="split-layout">
-        <!-- Custom Request Gudang Form -->
-        <div class="card">
-          <span class="pill teal" style="margin-bottom: 8px;">Custom Request Gudang</span>
-          <h3 style="font-size: 17px; margin-bottom: 4px;">Ajukan Tipe Laptop / HP yang Dicari</h3>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 18px;">Masukkan merek, seri spesifik, kapasitas RAM/memori, atau varian warna (misal: iPhone 15 Pro 256GB, Lenovo ThinkPad E14, Samsung A55 5G, atau paket PC Lab). Anda bisa menambahkan beberapa tipe sekaligus ke daftar sebelah kanan.</p>
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="customHwName">Nama / Tipe Perangkat *</label>
-              <input type="text" id="customHwName" placeholder="Contoh: Lenovo ThinkPad E14 Gen 5 / Samsung A55 5G" />
-            </div>
-            <div class="field">
-              <label for="customHwCat">Kategori</label>
-              <select id="customHwCat">
-                <option value="Laptop">Laptop</option>
-                <option value="Smartphone">HP / Smartphone</option>
-                <option value="PC & AIO">PC / All-in-One</option>
-                <option value="Aksesoris & Jaringan">Aksesoris / Printer / Router</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="customHwSpecs">Spesifikasi / Varian Warna & Memori</label>
-              <input type="text" id="customHwSpecs" placeholder="Contoh: Core i7, RAM 16GB, SSD 512GB / 8/256GB Hitam" />
-            </div>
-            <div class="field">
-              <label for="customHwWarranty">Keterangan Garansi / Status</label>
-              <input type="text" id="customHwWarranty" value="Garansi Resmi Indonesia (Cek Stok Gudang)" />
-            </div>
-            <div class="field">
-              <label for="customHwQty">Jumlah Unit (Qty)</label>
-              <input type="number" id="customHwQty" min="1" value="1" />
-            </div>
-            <div class="field">
-              <label for="customHwPrice">Estimasi Harga Satuan Gudang (Rp) — Opsional</label>
-              <input type="number" id="customHwPrice" min="0" step="50000" placeholder="0 jika minta cek harga konsultan" />
-            </div>
-          </div>
-
-          <button class="btn emerald" id="addCustomHwBtn" style="margin-top: 4px;">+ Tambahkan ke Daftar Konsultasi Unit</button>
-        </div>
-
-        <!-- Sticky Selected Hardware List -->
-        <aside class="card sticky-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <h3 style="font-size: 17px;">Daftar Pengadaan Unit</h3>
-            <span class="pill teal" id="hwTotalUnits">0 Unit</span>
-          </div>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 14px;">Atur jumlah unit atau sesuaikan harga gudang langsung di bawah ini.</p>
-
-          <div id="hwCartList" style="max-height: 380px; overflow-y: auto; padding-right: 2px;"></div>
-
-          <div class="summary-total">
-            <span>Subtotal Perangkat</span>
-            <strong id="hwLiveTotal">Rp0</strong>
-          </div>
-
-          <div style="display: grid; gap: 8px; margin-top: 18px;">
-            <button class="btn" onclick="switchTab('quote')">Lanjut ke Ringkasan & Kirim WA →</button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- VIEW 4: RINGKASAN KONSULTASI & PENAWARAN RESMI -->
-    <section class="view" id="view-quote">
-      <!-- Print-only Header -->
-      <div class="print-header">
-        <div>
-          <strong style="font-family:'Unbounded',sans-serif; font-size:20px;">EXA.ID</strong>
-          <div style="font-size:12px; color:#475467;">Digital Agency & IT Procurement Solution (https://raihancahtra26.github.io/simexaid/)</div>
-        </div>
-        <div style="text-align:right; font-size:12px;">
-          <strong>LEMBAR ESTIMASI & RINGKASAN KONSULTASI</strong><br/>
-          <span id="printDate"></span>
-        </div>
-      </div>
-
-      <div class="section-header no-print">
-        <div>
-          <h2>Ringkasan Konsultasi & Estimasi Penawaran</h2>
-          <p>Periksa kembali rincian jasa website dan pengadaan perangkat sebelum dikirim ke konsultan EXA.ID atau dicetak ke PDF.</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn outline sm" onclick="copyQuoteSummary()">Salin Ringkasan</button>
-          <button class="btn outline sm" onclick="printQuote()">Cetak / Simpan PDF</button>
-        </div>
-      </div>
-
-      <div class="split-layout">
-        <!-- Rincian Tabel Item -->
-        <div class="card">
-          <h3 style="font-size: 16px; margin-bottom: 14px;">Rincian Item Konsultasi</h3>
-          <div style="overflow-x: auto;">
-            <table class="table-clean">
-              <thead>
-                <tr>
-                  <th>Layanan / Perangkat</th>
-                  <th>Spesifikasi & Keterangan</th>
-                  <th style="text-align:center;">Qty</th>
-                  <th style="text-align:right;">Estimasi Biaya</th>
-                </tr>
-              </thead>
-              <tbody id="quoteTableBody"></tbody>
-            </table>
-          </div>
-
-          <div class="summary-total" style="margin-top: 16px;">
-            <span>Total Estimasi Keseluruhan</span>
-            <strong id="grandTotal">Rp0</strong>
-          </div>
-          <p style="font-size: 11px; color: var(--text-muted); margin: 8px 0 0;">
-            * Harga unit perangkat dengan status "Cek Stok Gudang" akan dikonfirmasi langsung oleh tim <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">EXA.ID</a> sesuai ketersediaan distributor harian.
+          <h2 id="resultTitle" class="font-unbounded font-semibold text-base sm:text-lg text-[#1A0DAB] dark:text-[#8AB4F8]">
+            Prudential Life Assurance
+          </h2>
+          <p id="resultDescription" class="text-[13px] sm:text-sm text-[#4D5156] dark:text-[#BDC1C6] mt-1.5 leading-relaxed">
+            Simulasi kebutuhan proteksi jiwa, kesehatan, dan perencanaan dana masa depan.
           </p>
         </div>
 
-        <!-- Data Pemohon & Kirim WhatsApp -->
-        <aside class="card sticky-card no-print">
-          <span class="pill" style="margin-bottom: 8px;">Konfirmasi Konsultasi</span>
-          <h3 style="font-size: 17px; margin-bottom: 4px;">Data Pemohon / Instansi</h3>
-          <p style="font-size: 12px; color: var(--text-muted); margin: 0 0 14px;">Lengkapi identitas singkat untuk diteruskan ke konsultan EXA.ID.</p>
+        <button id="closeResultCardBtn" type="button"
+          class="text-xs text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white px-2 py-1 rounded hover:bg-black/5 dark:hover:bg-white/5 shrink-0">
+          Tutup
+        </button>
+      </div>
 
-          <div class="field">
-            <label for="clientName">Nama Lengkap / PIC *</label>
-            <input type="text" id="clientName" placeholder="Contoh: Budi Santoso" />
-          </div>
-          <div class="field">
-            <label for="clientOrg">Nama Perusahaan / Sekolah / Usaha</label>
-            <input type="text" id="clientOrg" placeholder="Contoh: PT Maju Bersama / Personal" />
-          </div>
-          <div class="field">
-            <label for="clientCity">Domisili Kota / Pengiriman</label>
-            <input type="text" id="clientCity" placeholder="Contoh: Semarang / Jakarta" />
-          </div>
-          <div class="field">
-            <label for="clientExtraNote">Catatan Tambahan untuk Konsultan</label>
-            <textarea id="clientExtraNote" placeholder="Jadwal diskusi yang diinginkan atau catatan pengadaan..."></textarea>
-          </div>
+      <div id="resultActionRow" class="mt-4 pt-3 border-t border-[#E8EAED] dark:border-[#3C4043] flex items-center justify-between gap-3">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
 
-          <div style="display:grid; gap:10px;">
-            <button class="btn emerald" onclick="sendWhatsAppQuote()">Kirim ke WhatsApp EXA.ID →</button>
-            <button class="btn outline" onclick="printQuote()">Unduh / Cetak PDF Penawaran</button>
+    <!-- Google Homepage Circular App Shortcuts Row -->
+    <section id="shortcutsSection" aria-label="Pintasan Ekosistem" class="w-full max-w-[584px] mt-8">
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-1">
+
+        <!-- 1. Prudential -->
+        <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-rose-600 dark:text-rose-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
           </div>
-        </aside>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Prudential</span>
+        </a>
+
+        <!-- 2. Brighton -->
+        <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-amber-600 dark:text-amber-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Brighton</span>
+        </a>
+
+        <!-- 3. Generation -->
+        <a href="https://edugenerasi.com/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-sky-600 dark:text-sky-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Generation</span>
+        </a>
+
+        <!-- 4. Tanur -->
+        <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-emerald-600 dark:text-[#1BD898] mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Tanur</span>
+        </a>
+
+        <!-- 5. Nongkrong (Waitlist) -->
+        <button type="button" data-division="Nongkrong Academy"
+          class="open-waitlist-btn shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors relative">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-purple-600 dark:text-purple-400 mb-2 transition-colors relative">
+            <span class="absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-[#202124]" title="Segera"></span>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">Nongkrong</span>
+        </button>
+
+        <!-- 6. EXA.ID (Waitlist) -->
+        <!-- 6. EXA.ID (Active Link) -->
+        <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer"
+          class="shortcut-item flex flex-col items-center p-2.5 rounded-xl transition-colors">
+          <div class="shortcut-tile w-12 h-12 rounded-full bg-[#F1F3F4] dark:bg-[#303134] flex items-center justify-center text-cyan-600 dark:text-cyan-400 mb-2 transition-colors">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <span class="font-unbounded text-[10px] font-medium text-[#202124] dark:text-[#E8EAED] truncate max-w-[84px]">EXA.ID</span>
+        </a>
+
       </div>
     </section>
 
   </main>
 
-  <footer class="footer">
-    © <span id="footerYear"></span> <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer">EXA.ID</a> — Digital Agency & IT Procurement Solution (Hardware, Software & Network).
+  <!-- 3. CLASSIC GOOGLE SINGLE-LINE BOTTOM FOOTER -->
+  <footer class="w-full bg-[#F2F2F2] dark:bg-[#171717] border-t border-[#DADCE0]/60 dark:border-[#3C4043]/60 text-[13px] text-[#70757A] dark:text-[#9AA0A6]">
+    <div class="px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        Semarang, Indonesia
+      </div>
+
+      <div class="flex items-center gap-5">
+        <button id="footerAboutBtn" type="button" class="hover:underline">
+          Tentang
+        </button>
+        <button id="footerServicesBtn" type="button" class="hover:underline">
+          Layanan
+        </button>
+        <button id="footerGameBtn" type="button" class="hover:underline">
+          Doodle Game
+        </button>
+        <button id="footerConsultBtn" type="button" class="hover:underline">
+          Konsultasi
+        </button>
+      </div>
+    </div>
   </footer>
 
-  <div class="toast" id="toast"></div>
+  <!-- 4A. ABOUT MODAL -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-6 shadow-2xl relative">
+      <button id="closeAboutBtn" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+        ✕
+      </button>
 
-  <script>
-    const EXA_PORTAL_URL = "https://raihancahtra26.github.io/simexaid/";
-    const EXA_WA_NUMBER = "6285729637865";
+      <div class="mb-4">
+        <svg width="44" height="44" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="200" height="200" rx="56" fill="url(#squircleBgGrad)" />
+          <path d="M68 68C68 61.3726 73.3726 56 80 56C86.6274 56 92 61.3726 92 68V103.5L114.5 92.2C123.5 87.7 134 94.2 134 104.3V148C134 154.627 128.627 160 122 160C115.373 160 110 154.627 110 148V116.5L92 125.5V148C92 154.627 86.6274 160 80 160C73.3726 160 68 154.627 68 148V68Z" fill="url(#hGlyphGrad)" />
+          <path d="M123.2 63.4C127.6 58.9 134.9 59.1 139.1 63.8L161.4 89.2C165.6 93.9 164.8 101.2 159.7 104.9C155.4 108.1 149.4 107.6 145.6 103.8L123.1 80.5C118.7 75.9 118.7 68.1 123.2 63.4Z" fill="url(#diagBarGrad)" />
+          <path d="M141 114.6C141 109.9 146.1 107.0 150.1 109.4L165.4 118.5C169.3 120.8 169.3 126.5 165.4 128.8L150.1 137.9C146.1 140.3 141 137.4 141 132.7V114.6Z" fill="#2DD4BF" />
+        </svg>
+      </div>
 
-    const WEB_PACKAGES = [
-      {
-        id: "landing",
-        tag: "Starter",
-        name: "Landing Page Bisnis",
-        basePages: 3,
-        price: 1500000,
-        desc: "Cocok untuk promosi jasa, produk tunggal, profil personal, dan konversi iklan ke WhatsApp.",
-        deliverables: [
-          "Desain responsif Mobile, Tablet & Desktop",
-          "Tombol CTA langsung ke WhatsApp & Sosial Media",
-          "Optimasi kecepatan loading & SEO dasar",
-          "Gratis revisi desain hingga 2x"
-        ]
-      },
-      {
-        id: "compro",
-        tag: "Populer",
-        name: "Company Profile & Katalog",
-        basePages: 6,
-        price: 3000000,
-        desc: "Ideal untuk perusahaan, sekolah, klinik, properti, dan UMKM dengan halaman layanan & galeri.",
-        deliverables: [
-          "Struktur multi-halaman profesional & modern",
-          "Panel kelola artikel / katalog produk mandiri",
-          "Integrasi Google Maps, formulir & WhatsApp",
-          "Setup SEO on-page & panduan penggunaan admin"
-        ]
-      },
-      {
-        id: "webapp",
-        tag: "Custom System",
-        name: "Sistem Informasi & Custom Web",
-        basePages: 12,
-        price: 5500000,
-        desc: "Aplikasi web custom seperti sistem pendaftaran, kalkulator penawaran, portal manajemen & database.",
-        deliverables: [
-          "Arsitektur fitur sesuai alur bisnis / instansi",
-          "Dashboard manajemen data & ekspor laporan",
-          "Hak akses pengguna & keamanan sistem",
-          "Training tim admin & dukungan teknis prioritas"
-        ]
-      }
-    ];
+      <h2 class="font-unbounded font-semibold text-base sm:text-lg text-[#202124] dark:text-[#E8EAED]">
+        Portal Ekosistem Layanan
+      </h2>
+      <p class="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 mb-3">
+        Dikelola oleh Raihan Cahtra Rizqy Prian Pratama
+      </p>
+      <p class="text-sm text-[#3C4043] dark:text-[#BDC1C6] leading-relaxed mb-5">
+        Gerbang tunggal yang menghubungkan Anda ke berbagai layanan terpercaya: perencanaan keuangan (Prudential), properti (Brighton Real Estate), pendidikan (Generation Academy), perjalanan ibadah (Tanur Muthmainnah), solusi digital &amp; IT (EXA.ID), serta platform yang sedang disiapkan (Nongkrong Academy).
+      </p>
 
-    const WEB_ADDONS = [
-      { id: "domain", name: "Domain (.com / .id) + Cloud Hosting 1 Tahun", sub: "Termasuk SSL HTTPS aktif & email bisnis", price: 650000, checked: true },
-      { id: "wa_calc", name: "Form Konsultasi & Kalkulator Estimasi Otomatis", sub: "Simulasi harga interaktif terhubung ke WhatsApp", price: 450000, checked: false },
-      { id: "payment", name: "Integrasi Payment Gateway (QRIS / Virtual Account)", sub: "Pembayaran otomatis untuk transaksi online", price: 1200000, checked: false },
-      { id: "content", name: "Copywriting & Desain Banner Grafis", sub: "Penyusunan teks persuasif & aset visual utama", price: 500000, checked: false },
-      { id: "maint", name: "Maintenance & Backup Rutin (3 Bulan)", sub: "Pembaruan sistem, keamanan, dan backup berkala", price: 600000, checked: false }
-    ];
-
-    let state = {
-      selectedPkg: "compro",
-      hwCart: []
-    };
-
-    function formatRupiah(amount) {
-      return "Rp" + Number(amount || 0).toLocaleString("id-ID");
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".nav-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll(".view").forEach(view => {
-        view.classList.toggle("active", view.id === "view-" + tabId);
-      });
-      if (tabId === "quote") renderQuoteView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.querySelectorAll(".nav-tab").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    // Theme Toggle
-    const themeToggle = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("exaid_theme");
-    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-
-    themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("exaid_theme", next);
-    });
-
-    // Render Web Packages & Addons
-    function renderWebOptions() {
-      const pkgContainer = document.getElementById("webPackages");
-      pkgContainer.innerHTML = WEB_PACKAGES.map(pkg => `
-        <button type="button" class="pkg-option ${state.selectedPkg === pkg.id ? "selected" : ""}" onclick="selectWebPkg('${pkg.id}')">
-          <span class="pill">${pkg.tag}</span>
-          <div class="pkg-title">${pkg.name}</div>
-          <div class="pkg-desc">${pkg.desc}</div>
-          <div class="pkg-price">${formatRupiah(pkg.price)}</div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="aboutOpenConsultBtn" type="button"
+          class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-medium hover:opacity-90">
+          Mulai Konsultasi
         </button>
-      `).join("");
+      </div>
+    </div>
+  </div>
 
-      const addonContainer = document.getElementById("webAddons");
-      addonContainer.innerHTML = WEB_ADDONS.map(addon => `
-        <label class="addon-item ${addon.checked ? "checked" : ""}">
-          <div class="addon-left">
-            <input type="checkbox" ${addon.checked ? "checked" : ""} onchange="toggleWebAddon('${addon.id}', this.checked)">
-            <div>
-              <span class="addon-name">${addon.name}</span>
-              <span class="addon-sub">${addon.sub}</span>
-            </div>
-          </div>
-          <span class="addon-cost">+${formatRupiah(addon.price)}</span>
-        </label>
-      `).join("");
-    }
+  <!-- 4B. QUICK CONSULTATION MODAL (WHATSAPP / DIRECT SERVICE ROUTER) -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-6 shadow-2xl relative">
+      <button id="closeConsultBtn" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+        ✕
+      </button>
 
-    function selectWebPkg(pkgId) {
-      state.selectedPkg = pkgId;
-      const pkg = WEB_PACKAGES.find(p => p.id === pkgId);
-      if (pkg) document.getElementById("webPages").value = pkg.basePages;
-      renderWebOptions();
-      updateAllCalculations();
-    }
+      <span class="inline-block font-unbounded text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#1BD898]/15 text-[#0F766E] dark:text-[#1BD898] mb-3">
+        Konsultasi Cepat
+      </span>
 
-    function toggleWebAddon(addonId, isChecked) {
-      const addon = WEB_ADDONS.find(a => a.id === addonId);
-      if (addon) addon.checked = isChecked;
-      renderWebOptions();
-      updateAllCalculations();
-    }
+      <h3 class="font-unbounded font-semibold text-base sm:text-lg text-[#202124] dark:text-[#E8EAED]">
+        Hubungi Langsung via WhatsApp
+      </h3>
+      <p class="text-xs sm:text-sm text-[#5F6368] dark:text-[#BDC1C6] mt-1 mb-5 leading-relaxed">
+        Pilih topik layanan yang ingin Anda diskusikan bersama Kak Raihan.
+      </p>
 
-    function calculateWebQuote() {
-      const enabled = document.getElementById("webEnabled").checked;
-      const pkg = WEB_PACKAGES.find(p => p.id === state.selectedPkg) || WEB_PACKAGES[1];
-      const pages = Math.max(1, parseInt(document.getElementById("webPages").value || pkg.basePages, 10));
-      const timeline = document.getElementById("webTimeline").value;
-      const extraPages = Math.max(0, pages - pkg.basePages);
-      const extraPagesCost = extraPages * 150000;
-      const activeAddons = WEB_ADDONS.filter(a => a.checked);
-      const addonsCost = activeAddons.reduce((sum, a) => sum + a.price, 0);
-
-      const baseSubtotal = pkg.price + extraPagesCost + addonsCost;
-      const expressFee = timeline === "fast" ? Math.round(baseSubtotal * 0.2) : 0;
-      const total = enabled ? baseSubtotal + expressFee : 0;
-
-      return {
-        enabled,
-        pkg,
-        pages,
-        extraPages,
-        extraPagesCost,
-        activeAddons,
-        timeline,
-        expressFee,
-        total
-      };
-    }
-
-    function renderWebSummary() {
-      const w = calculateWebQuote();
-      const detailsEl = document.getElementById("webSummaryDetails");
-      const totalEl = document.getElementById("webLiveTotal");
-      const delivEl = document.getElementById("webDeliverables");
-
-      if (!w.enabled) {
-        detailsEl.innerHTML = `<div class="summary-row"><span style="color:var(--text-muted);">Jasa Website tidak disertakan dalam penawaran ini.</span></div>`;
-        totalEl.textContent = "Rp0";
-        delivEl.innerHTML = `<li>Centang "Sertakan Jasa Website" di atas jika ingin menambahkan paket web.</li>`;
-        return;
-      }
-
-      let rows = `
-        <div class="summary-row">
-          <span>Paket ${w.pkg.name} (${w.pkg.basePages} hal)</span>
-          <strong>${formatRupiah(w.pkg.price)}</strong>
+      <form id="consultForm" class="space-y-3.5">
+        <div>
+          <label for="consultNameInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Nama Lengkap
+          </label>
+          <input id="consultNameInput" type="text" required placeholder="Masukkan nama Anda"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
         </div>
-      `;
 
-      if (w.extraPages > 0) {
-        rows += `
-          <div class="summary-row">
-            <span>Tambahan ${w.extraPages} Halaman (@Rp150.000)</span>
-            <strong>${formatRupiah(w.extraPagesCost)}</strong>
-          </div>
-        `;
-      }
-
-      w.activeAddons.forEach(a => {
-        rows += `
-          <div class="summary-row">
-            <span>${a.name}</span>
-            <strong>${formatRupiah(a.price)}</strong>
-          </div>
-        `;
-      });
-
-      if (w.expressFee > 0) {
-        rows += `
-          <div class="summary-row">
-            <span>Layanan Prioritas / Express (+20%)</span>
-            <strong>${formatRupiah(w.expressFee)}</strong>
-          </div>
-        `;
-      }
-
-      detailsEl.innerHTML = rows;
-      totalEl.textContent = formatRupiah(w.total);
-      delivEl.innerHTML = w.pkg.deliverables.map(item => `<li>${item}</li>`).join("");
-    }
-
-    // Hardware Cart Logic
-    document.getElementById("addCustomHwBtn").addEventListener("click", () => {
-      const name = document.getElementById("customHwName").value.trim();
-      const category = document.getElementById("customHwCat").value;
-      const specs = document.getElementById("customHwSpecs").value.trim();
-      const warranty = document.getElementById("customHwWarranty").value.trim() || "Garansi Resmi Indonesia";
-      const qty = Math.max(1, parseInt(document.getElementById("customHwQty").value || "1", 10));
-      const price = Math.max(0, parseInt(document.getElementById("customHwPrice").value || "0", 10));
-
-      if (!name) {
-        showToast("Masukkan nama atau tipe perangkat terlebih dahulu.");
-        document.getElementById("customHwName").focus();
-        return;
-      }
-
-      state.hwCart.push({
-        id: Date.now() + Math.random(),
-        name,
-        category,
-        specs,
-        warranty,
-        qty,
-        price
-      });
-
-      document.getElementById("customHwName").value = "";
-      document.getElementById("customHwSpecs").value = "";
-      document.getElementById("customHwQty").value = "1";
-      document.getElementById("customHwPrice").value = "";
-
-      showToast("Unit ditambahkan ke daftar konsultasi.");
-      updateAllCalculations();
-    });
-
-    function updateHwQty(idx, delta) {
-      if (!state.hwCart[idx]) return;
-      state.hwCart[idx].qty = Math.max(1, state.hwCart[idx].qty + delta);
-      updateAllCalculations();
-    }
-
-    function updateHwPrice(idx, val) {
-      if (!state.hwCart[idx]) return;
-      state.hwCart[idx].price = Math.max(0, parseInt(val || "0", 10));
-      updateAllCalculations();
-    }
-
-    function removeHwItem(idx) {
-      state.hwCart.splice(idx, 1);
-      updateAllCalculations();
-    }
-
-    function renderHwCart() {
-      const listEl = document.getElementById("hwCartList");
-      const unitsEl = document.getElementById("hwTotalUnits");
-      const totalEl = document.getElementById("hwLiveTotal");
-
-      const totalUnits = state.hwCart.reduce((s, item) => s + item.qty, 0);
-      const totalCost = state.hwCart.reduce((s, item) => s + item.qty * item.price, 0);
-
-      unitsEl.textContent = `${totalUnits} Unit`;
-      totalEl.textContent = formatRupiah(totalCost);
-
-      if (state.hwCart.length === 0) {
-        listEl.innerHTML = `<div style="padding:18px; text-align:center; color:var(--text-muted); font-size:12px; border:1px dashed var(--border); border-radius:12px;">Belum ada unit laptop/HP yang ditambahkan.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = state.hwCart.map((item, idx) => `
-        <div class="cart-item">
-          <div class="cart-item-head">
-            <div>
-              <span class="pill teal" style="margin-bottom:4px;">${item.category}</span>
-              <div style="font-weight:700; font-size:13px;">${item.name}</div>
-              ${item.specs ? `<div style="font-size:11px; color:var(--text-muted);">${item.specs}</div>` : ""}
-              <div style="font-size:11px; color:var(--text-muted);">${item.warranty}</div>
-            </div>
-            <button type="button" class="btn danger sm" onclick="removeHwItem(${idx})" title="Hapus item">✕</button>
-          </div>
-          <div class="cart-controls">
-            <div class="qty-box">
-              <button type="button" onclick="updateHwQty(${idx}, -1)">−</button>
-              <span>${item.qty}</span>
-              <button type="button" onclick="updateHwQty(${idx}, 1)">+</button>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span style="font-size:11px; color:var(--text-muted);">Rp</span>
-              <input type="number" class="inline-price-input" value="${item.price}" min="0" step="50000" onchange="updateHwPrice(${idx}, this.value)" title="Harga satuan (0 = cek gudang)">
-            </div>
-          </div>
+        <div>
+          <label for="consultTopicSelect" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Pilih Rumah Layanan
+          </label>
+          <select id="consultTopicSelect"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]">
+            <option value="Prudential Life Assurance">Prudential Life Assurance</option>
+            <option value="Brighton Real Estate">Brighton Real Estate</option>
+            <option value="Generation Academy">Generation Academy</option>
+            <option value="Tanur Muthmainnah">Tanur Muthmainnah</option>
+            <option value="Nongkrong Academy">Nongkrong Academy</option>
+            <option value="EXA.ID">EXA.ID</option>
+          </select>
         </div>
-      `).join("");
-    }
 
-    // Render Quote Table & Grand Total
-    function renderQuoteView() {
-      const w = calculateWebQuote();
-      const tbody = document.getElementById("quoteTableBody");
-      const rows = [];
+        <div>
+          <label for="consultNoteInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Catatan Singkat (Opsional)
+          </label>
+          <input id="consultNoteInput" type="text" placeholder="Contoh: Simulasi polis keluarga / cari rumah di Semarang"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
 
-      if (w.enabled) {
-        const addonText = w.activeAddons.length
-          ? "Fitur tambahan: " + w.activeAddons.map(a => a.name).join(", ")
-          : "Tanpa modul tambahan";
-        const timelineLabel = w.timeline === "fast" ? "Prioritas (7–10 Hari)" : (w.timeline === "flexible" ? "Fleksibel" : "Standar (14–21 Hari)");
+        <button type="submit"
+          class="font-unbounded w-full py-2.5 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-xs font-semibold hover:opacity-90 transition-opacity">
+          Lanjut ke WhatsApp ↗
+        </button>
+      </form>
+    </div>
+  </div>
 
-        rows.push(`
-          <tr>
-            <td><strong>Jasa Pembuatan Website</strong><br><span class="pill">${w.pkg.name}</span></td>
-            <td>Estimasi ${w.pages} halaman · Target: ${timelineLabel}<br><span style="font-size:12px; color:var(--text-muted);">${addonText}</span></td>
-            <td style="text-align:center;">1 Paket</td>
-            <td style="text-align:right; font-weight:700;">${formatRupiah(w.total)}</td>
-          </tr>
-        `);
+  <!-- 4C. WAITLIST MODAL (FOR NONGKRONG ACADEMY & EXA.ID) -->
+  <div id="waitlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-6 shadow-2xl relative">
+      <button id="closeWaitlistBtn" type="button" aria-label="Tutup"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+        ✕
+      </button>
+
+      <span class="inline-block font-unbounded text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 mb-3">
+        Masih Dibuatkan
+      </span>
+
+      <h3 id="waitlistModalTitle" class="font-unbounded font-semibold text-lg text-[#202124] dark:text-[#E8EAED]">
+        Nongkrong Academy
+      </h3>
+      <p class="text-xs sm:text-sm text-[#5F6368] dark:text-[#BDC1C6] mt-1 mb-5 leading-relaxed">
+        Platform ini masih dalam tahap pembuatan. Daftarkan kontak Anda untuk mendapat kabar pertama saat resmi diluncurkan.
+      </p>
+
+      <form id="waitlistForm" class="space-y-3.5">
+        <input type="hidden" id="waitlistDivisionInput" value="" />
+        <div>
+          <label for="waitlistNameInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Nama Lengkap
+          </label>
+          <input id="waitlistNameInput" type="text" required placeholder="Masukkan nama Anda"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <div>
+          <label for="waitlistEmailInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Email (Opsional)
+          </label>
+          <input id="waitlistEmailInput" type="email" placeholder="nama@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <div>
+          <label for="waitlistWaInput" class="block text-xs font-medium text-[#3C4043] dark:text-[#E8EAED] mb-1">
+            Nomor WhatsApp
+          </label>
+          <input id="waitlistWaInput" type="tel" required placeholder="0812xxxxxxxx"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1BD898]" />
+        </div>
+
+        <button type="submit"
+          class="font-unbounded w-full py-2.5 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-xs font-semibold hover:opacity-90 transition-opacity">
+          Daftar Notifikasi Rilis
+        </button>
+      </form>
+
+      <div id="waitlistSuccessState" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-[#1BD898]/15 text-xs sm:text-sm text-[#202124] dark:text-[#E8EAED]">
+          Tersimpan! Anda sudah terdaftar dalam daftar tunggu <strong id="waitlistConfirmedLabel"></strong>.
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <a id="waitlistWaDirectBtn" href="https://wa.me/6285729637865" target="_blank" rel="noopener noreferrer"
+            class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-medium">
+            Konfirmasi via WA ↗
+          </a>
+          <button id="waitlistDoneBtn" type="button"
+            class="px-4 py-2 rounded-full border border-[#DFE1E5] dark:border-[#5F6368] text-xs">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4D. GOOGLE DOODLE-STYLE MINI GAME MODAL: "DOODLE RUNNER" -->
+  <div id="doodleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#303134] border border-[#DFE1E5] dark:border-[#3C4043] p-5 sm:p-6 shadow-2xl relative">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span class="font-unbounded text-[10px] font-semibold tracking-wider text-[#124060] dark:text-[#1BD898]">
+            DOODLE RUNNER
+          </span>
+          <h3 class="font-unbounded font-semibold text-sm sm:text-base text-[#202124] dark:text-[#E8EAED]">
+            Lompati Rintangan Ekosistem
+          </h3>
+        </div>
+        <button id="closeDoodleBtn" type="button" aria-label="Tutup Game"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-[#5F6368] dark:text-[#9AA0A6] hover:bg-black/5 dark:hover:bg-white/10">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-[#5F6368] dark:text-[#9AA0A6] mb-2">
+        <span>Tekan <strong>Spasi</strong> atau <strong>Ketuk</strong> layar untuk melompat</span>
+        <div class="font-unbounded text-[11px]">
+          <span>SKOR: <strong id="runnerScoreEl" class="text-[#202124] dark:text-white">0</strong></span>
+          <span class="ml-3">HI: <strong id="runnerBestEl" class="text-[#124060] dark:text-[#1BD898]">0</strong></span>
+        </div>
+      </div>
+
+      <div id="runnerCanvasWrapper" class="w-full h-44 rounded-2xl border border-[#DFE1E5] dark:border-[#5F6368] bg-[#F8F9FA] dark:bg-[#202124] overflow-hidden relative cursor-pointer select-none">
+        <canvas id="runnerCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <span id="runnerStatusText" class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+          Siap berlari? Klik Mulai atau tekan Spasi.
+        </span>
+        <button id="startRunnerBtn" type="button"
+          class="px-5 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] font-unbounded text-xs font-semibold hover:opacity-90">
+          Mulai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs (Optional Live Google OAuth with Seamless Local Preview Fallback) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <!-- ULTRA-CLEAN VANILLA JS CONTROLLER -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. DYNAMIC FAVICON GENERATION FROM SQUIRCLE SVG
+       * ------------------------------------------------------------------- */
+      const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><defs><linearGradient id="g" x1="24" y1="198" x2="196" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="52%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#1BD898"/></linearGradient></defs><rect x="10" y="10" width="200" height="200" rx="56" fill="url(#g)"/><path d="M68 68C68 61.4 73.4 56 80 56C86.6 56 92 61.4 92 68V103.5L114.5 92.2C123.5 87.7 134 94.2 134 104.3V148C134 154.6 128.6 160 122 160C115.4 160 110 154.6 110 148V116.5L92 125.5V148C92 154.6 86.6 160 80 160C73.4 160 68 154.6 68 148V68Z" fill="#FFFFFF"/><path d="M123.2 63.4C127.6 58.9 134.9 59.1 139.1 63.8L161.4 89.2C165.6 93.9 164.8 101.2 159.7 104.9C155.4 108.1 149.4 107.6 145.6 103.8L123.1 80.5C118.7 75.9 118.7 68.1 123.2 63.4Z" fill="#E0F2FE"/><path d="M141 114.6C141 109.9 146.1 107.0 150.1 109.4L165.4 118.5C169.3 120.8 169.3 126.5 165.4 128.8L150.1 137.9C146.1 140.3 141 137.4 141 132.7V114.6Z" fill="#2DD4BF"/></svg>`;
+      const faviconEl = document.getElementById('dynamicFavicon');
+      if (faviconEl) {
+        faviconEl.href = 'data:image/svg+xml,' + encodeURIComponent(faviconSvg);
       }
 
-      state.hwCart.forEach(item => {
-        const lineTotal = item.qty * item.price;
-        rows.push(`
-          <tr>
-            <td><strong>${item.name}</strong><br><span class="pill teal">${item.category}</span></td>
-            <td>${item.specs || "Spesifikasi standar"}<br><span style="font-size:12px; color:var(--text-muted);">${item.warranty}</span></td>
-            <td style="text-align:center;">${item.qty} Unit</td>
-            <td style="text-align:right; font-weight:700;">${item.price > 0 ? formatRupiah(lineTotal) : "Cek Harga Gudang"}</td>
-          </tr>
-        `);
-      });
+      /* -------------------------------------------------------------------
+       * 2. LIGHT / DARK THEME TOGGLE (GOOGLE #FFFFFF / #202124)
+       * ------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const savedTheme = localStorage.getItem('hans_google_theme');
 
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:24px;">Belum ada item layanan website maupun unit perangkat yang dipilih.</td></tr>`;
+      if (savedTheme === 'dark') {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
       } else {
-        tbody.innerHTML = rows.join("");
+        htmlEl.classList.add('light');
+        htmlEl.classList.remove('dark');
       }
 
-      const hwTotal = state.hwCart.reduce((s, item) => s + item.qty * item.price, 0);
-      const grandTotal = w.total + hwTotal;
-      document.getElementById("grandTotal").textContent = formatRupiah(grandTotal);
-    }
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.contains('dark');
+        if (isDark) {
+          htmlEl.classList.remove('dark');
+          htmlEl.classList.add('light');
+          localStorage.setItem('hans_google_theme', 'light');
+        } else {
+          htmlEl.classList.add('dark');
+          htmlEl.classList.remove('light');
+          localStorage.setItem('hans_google_theme', 'dark');
+        }
+      });
 
-    function updateAllCalculations() {
-      renderWebSummary();
-      renderHwCart();
-      renderQuoteView();
+      /* -------------------------------------------------------------------
+       * 3. GOOGLE SIGN-IN ("MASUK") & PROFILE SYNC CONTROLLER
+       * ------------------------------------------------------------------- */
+      const googleSignInBtn = document.getElementById('googleSignInBtn');
+      const accountAvatarBtn = document.getElementById('accountAvatarBtn');
+      const accountAvatarImg = document.getElementById('accountAvatarImg');
+      const accountAvatarFallback = document.getElementById('accountAvatarFallback');
+      const accountPopover = document.getElementById('accountPopover');
+      const popoverAvatarImg = document.getElementById('popoverAvatarImg');
+      const popoverAvatarFallback = document.getElementById('popoverAvatarFallback');
+      const popoverUserName = document.getElementById('popoverUserName');
+      const popoverUserEmail = document.getElementById('popoverUserEmail');
+      const popoverAuthModeBadge = document.getElementById('popoverAuthModeBadge');
+      const popoverBestScore = document.getElementById('popoverBestScore');
+      const popoverWaitlistCount = document.getElementById('popoverWaitlistCount');
+      const googleSignOutBtn = document.getElementById('googleSignOutBtn');
 
-      const w = calculateWebQuote();
-      const hwUnits = state.hwCart.reduce((s, item) => s + item.qty, 0);
-      const badgeCount = (w.enabled ? 1 : 0) + hwUnits;
-      document.getElementById("quoteBadge").textContent = badgeCount;
-    }
+      let currentUser = null;
+      let firebaseAuthInstance = null;
 
-    function buildSummaryText() {
-      const w = calculateWebQuote();
-      const clientName = document.getElementById("clientName").value.trim() || "-";
-      const clientOrg = document.getElementById("clientOrg").value.trim() || "-";
-      const clientCity = document.getElementById("clientCity").value.trim() || "-";
-      const clientExtraNote = document.getElementById("clientExtraNote").value.trim();
-      const webNotes = document.getElementById("webNotes").value.trim();
+      try {
+        if (window.firebase && window.__FIREBASE_CONFIG__ && window.__FIREBASE_CONFIG__.apiKey) {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(window.__FIREBASE_CONFIG__);
+          }
+          firebaseAuthInstance = firebase.auth();
+          firebaseAuthInstance.onAuthStateChanged((fbUser) => {
+            if (fbUser) {
+              setSignedInUser({
+                name: fbUser.displayName || 'Pengguna Google',
+                email: fbUser.email || '',
+                photoURL: fbUser.photoURL || '',
+                mode: 'Akun Google'
+              });
+            }
+          });
+        }
+      } catch (err) {
+        firebaseAuthInstance = null;
+      }
 
-      let lines = [
-        "*RINGKASAN KONSULTASI — EXA.ID*",
-        `Portal: ${EXA_PORTAL_URL}`,
-        "",
-        `*Nama PIC:* ${clientName}`,
-        `*Instansi/Usaha:* ${clientOrg}`,
-        `*Kota:* ${clientCity}`,
-        ""
+      function refreshAccountStats() {
+        const best = parseInt(localStorage.getItem('hans_runner_best') || '0', 10);
+        const wl = JSON.parse(localStorage.getItem('hans_google_waitlist') || '[]');
+        popoverBestScore.textContent = String(best);
+        popoverWaitlistCount.textContent = String(wl.length);
+      }
+
+      function applyUserAutoFill() {
+        if (!currentUser) return;
+        const wlName = document.getElementById('waitlistNameInput');
+        const wlEmail = document.getElementById('waitlistEmailInput');
+        const csName = document.getElementById('consultNameInput');
+        if (wlName && !wlName.value) wlName.value = currentUser.name;
+        if (wlEmail && !wlEmail.value && currentUser.email) wlEmail.value = currentUser.email;
+        if (csName && !csName.value) csName.value = currentUser.name;
+      }
+
+      function setSignedInUser(user) {
+        currentUser = user;
+        localStorage.setItem('hans_google_user', JSON.stringify(user));
+
+        googleSignInBtn.classList.add('hidden');
+        accountAvatarBtn.classList.remove('hidden');
+        accountAvatarBtn.classList.add('flex');
+
+        const initial = (user.name || 'G').trim().charAt(0).toUpperCase();
+        popoverUserName.textContent = user.name || 'Pengguna Google';
+        popoverUserEmail.textContent = user.email || 'pengguna@gmail.com';
+        popoverAuthModeBadge.textContent = user.mode || 'Tersinkronisasi';
+
+        if (user.photoURL) {
+          accountAvatarImg.src = user.photoURL;
+          accountAvatarImg.classList.remove('hidden');
+          accountAvatarFallback.classList.add('hidden');
+          popoverAvatarImg.src = user.photoURL;
+          popoverAvatarImg.classList.remove('hidden');
+          popoverAvatarFallback.classList.add('hidden');
+        } else {
+          accountAvatarImg.classList.add('hidden');
+          accountAvatarFallback.textContent = initial;
+          accountAvatarFallback.classList.remove('hidden');
+          popoverAvatarImg.classList.add('hidden');
+          popoverAvatarFallback.textContent = initial;
+          popoverAvatarFallback.classList.remove('hidden');
+        }
+
+        refreshAccountStats();
+        applyUserAutoFill();
+      }
+
+      function clearSignedInUser() {
+        currentUser = null;
+        localStorage.removeItem('hans_google_user');
+        accountPopover.classList.add('hidden');
+        accountAvatarBtn.classList.add('hidden');
+        accountAvatarBtn.classList.remove('flex');
+        googleSignInBtn.classList.remove('hidden');
+      }
+
+      const savedUserRaw = localStorage.getItem('hans_google_user');
+      if (savedUserRaw) {
+        try {
+          setSignedInUser(JSON.parse(savedUserRaw));
+        } catch (e) {
+          localStorage.removeItem('hans_google_user');
+        }
+      }
+
+      googleSignInBtn.addEventListener('click', async () => {
+        if (firebaseAuthInstance) {
+          try {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            const result = await firebaseAuthInstance.signInWithPopup(provider);
+            if (result && result.user) {
+              setSignedInUser({
+                name: result.user.displayName || 'Pengguna Google',
+                email: result.user.email || '',
+                photoURL: result.user.photoURL || '',
+                mode: 'Akun Google'
+              });
+              return;
+            }
+          } catch (err) {
+            // Fallback seamlessly to local Google profile session if popup blocked/unconfigured
+          }
+        }
+
+        setSignedInUser({
+          name: 'Raihan Guest',
+          email: 'tamu.ekosistem@gmail.com',
+          photoURL: '',
+          mode: 'Tersinkronisasi'
+        });
+      });
+
+      accountAvatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        refreshAccountStats();
+        accountPopover.classList.toggle('hidden');
+      });
+
+      googleSignOutBtn.addEventListener('click', async () => {
+        if (firebaseAuthInstance) {
+          try {
+            await firebaseAuthInstance.signOut();
+          } catch (e) {}
+        }
+        clearSignedInUser();
+      });
+
+      /* -------------------------------------------------------------------
+       * 4. ECOSYSTEM DIRECTORY DATA (EXACT URLS & STATUSES)
+       * ------------------------------------------------------------------- */
+      const ECOSYSTEMS = [
+        {
+          id: 'prudential',
+          suggestion: 'Kalkulator Asuransi & Proteksi — Prudential',
+          title: 'Prudential Life Assurance',
+          breadcrumb: 'polisku.prudential.co.id › kalkulator',
+          description: 'Hitung simulasi kebutuhan proteksi jiwa, kesehatan, dan perencanaan keuangan masa depan secara resmi.',
+          actionLabel: 'Buka Kalkulator Polis ↗',
+          url: 'https://polisku.prudential.co.id/kalkulator/',
+          comingSoon: false,
+          keywords: ['asuransi', 'proteksi', 'prudential', 'polis', 'kesehatan', 'jiwa', 'keuangan', 'kalkulator']
+        },
+        {
+          id: 'brighton',
+          suggestion: 'Cari Properti & Rumah — Brighton Real Estate',
+          title: 'Brighton Real Estate',
+          breadcrumb: 'brighton.co.id › raihancahtrarizqyprianpratama',
+          description: 'Layanan jual, beli, sewa, dan investasi properti terpercaya bersama agen properti Raihan Cahtra Rizqy Prian Pratama.',
+          actionLabel: 'Lihat Daftar Properti ↗',
+          url: 'https://www.brighton.co.id/raihancahtrarizqyprianpratama',
+          comingSoon: false,
+          keywords: ['properti', 'rumah', 'tanah', 'ruko', 'apartemen', 'brighton', 'investasi', 'beli', 'sewa']
+        },
+        {
+          id: 'generation',
+          suggestion: 'Bimbel & Persiapan Ujian — Generation Academy',
+          title: 'Generation Academy',
+          breadcrumb: 'edugenerasi.com',
+          description: 'Program bimbingan belajar privat, persiapan ujian sekolah maupun seleksi perguruan tinggi dengan pendampingan intensif.',
+          actionLabel: 'Kunjungi Edugenerasi ↗',
+          url: 'https://edugenerasi.com/',
+          comingSoon: false,
+          keywords: ['bimbel', 'kursus', 'les', 'belajar', 'utbk', 'ujian', 'edukasi', 'generation', 'sekolah']
+        },
+        {
+          id: 'tanur',
+          suggestion: 'Paket Umroh & Haji — Tanur Muthmainnah',
+          title: 'Tanur Muthmainnah',
+          breadcrumb: 'tanurmuthmainnah.com',
+          description: 'Pendampingan perjalanan ibadah umrah dan haji yang resmi, amanah, dan nyaman bersama Tanur Muthmainnah.',
+          actionLabel: 'Jelajahi Paket Ibadah ↗',
+          url: 'https://www.tanurmuthmainnah.com/',
+          comingSoon: false,
+          keywords: ['umrah', 'umroh', 'haji', 'tanur', 'ibadah', 'travel', 'makkah', 'madinah']
+        },
+        {
+          id: 'nongkrong',
+          suggestion: 'Kelas Bisnis & Digital — Nongkrong Academy',
+          title: 'Nongkrong Academy',
+          breadcrumb: 'nongkrong-academy › waitlist',
+          description: 'Ruang belajar kewirausahaan, pemasaran digital, dan keahlian praktis. Saat ini platform masih dalam tahap pembuatan.',
+          actionLabel: 'Daftar Waitlist',
+          divisionName: 'Nongkrong Academy',
+          comingSoon: true,
+          keywords: ['nongkrong', 'bisnis', 'digital', 'marketing', 'wirausaha', 'komunitas', 'kelas']
+        },
+        {
+          id: 'exa',
+          suggestion: 'Sistem Informasi, Website & IT — EXA.ID',
+          title: 'EXA.ID',
+          breadcrumb: 'raihancahtra26.github.io › simexaid',
+          description: 'Solusi pembuatan website, pengembangan sistem informasi manajemen (SIM), jaringan, dan kebutuhan perangkat IT terpadu.',
+          actionLabel: 'Buka Portal EXA.ID ↗',
+          url: 'https://raihancahtra26.github.io/simexaid/',
+          comingSoon: false,
+          keywords: ['exa', 'sim', 'sekolah', 'laptop', 'website', 'web', 'it', 'software', 'sistem', 'jaringan', 'hardware', 'aplikasi']
+        }
       ];
 
-      if (w.enabled) {
-        lines.push("*1. KONSULTASI JASA WEBSITE*");
-        lines.push(`• Paket: ${w.pkg.name} (±${w.pages} halaman)`);
-        if (w.activeAddons.length) {
-          lines.push(`• Add-on: ${w.activeAddons.map(a => a.name).join(", ")}`);
-        }
-        lines.push(`• Estimasi Website: ${formatRupiah(w.total)}`);
-        if (webNotes) lines.push(`• Catatan Web: ${webNotes}`);
-        lines.push("");
-      }
+      /* -------------------------------------------------------------------
+       * 5. GOOGLE PILL SEARCH, LIVE AUTOCOMPLETE & RESULT CARD
+       * ------------------------------------------------------------------- */
+      const searchForm = document.getElementById('searchForm');
+      const searchPillBox = document.getElementById('searchPillBox');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchDivider = document.getElementById('searchDivider');
+      const autocompleteDropdown = document.getElementById('autocompleteDropdown');
+      const autocompleteList = document.getElementById('autocompleteList');
 
-      if (state.hwCart.length > 0) {
-        lines.push("*2. REQUEST PENGADAAN LAPTOP / HP (GUDANG)*");
-        state.hwCart.forEach((item, i) => {
-          const priceStr = item.price > 0 ? formatRupiah(item.qty * item.price) : "Cek Harga Gudang";
-          lines.push(`${i + 1}. ${item.name} (${item.qty} unit) — ${priceStr}`);
-          if (item.specs) lines.push(`   Spek: ${item.specs}`);
+      const routeServiceBtn = document.getElementById('routeServiceBtn');
+      const luckyBtn = document.getElementById('luckyBtn');
+      const brandResetBtn = document.getElementById('brandResetBtn');
+
+      const shortcutsSection = document.getElementById('shortcutsSection');
+      const searchResultCard = document.getElementById('searchResultCard');
+      const resultBreadcrumb = document.getElementById('resultBreadcrumb');
+      const resultSoonBadge = document.getElementById('resultSoonBadge');
+      const resultTitle = document.getElementById('resultTitle');
+      const resultDescription = document.getElementById('resultDescription');
+      const resultActionRow = document.getElementById('resultActionRow');
+      const closeResultCardBtn = document.getElementById('closeResultCardBtn');
+
+      function openAutocomplete(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const matches = q
+          ? ECOSYSTEMS.filter(item =>
+              item.suggestion.toLowerCase().includes(q) ||
+              item.keywords.some(k => k.includes(q))
+            )
+          : ECOSYSTEMS;
+
+        const listToRender = matches.length ? matches : ECOSYSTEMS;
+        autocompleteList.innerHTML = '';
+
+        listToRender.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <button type="button"
+              class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#F1F3F4] dark:hover:bg-[#3C4043] transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <svg class="w-4 h-4 text-[#9AA0A6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <span class="text-[#202124] dark:text-[#E8EAED] truncate">${item.suggestion}</span>
+              </div>
+              ${item.comingSoon
+                ? '<span class="font-unbounded text-[9px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 shrink-0">Segera</span>'
+                : '<span class="text-[11px] text-[#70757A] dark:text-[#9AA0A6] shrink-0">↗</span>'}
+            </button>
+          `;
+          li.querySelector('button').addEventListener('click', () => {
+            searchInput.value = item.suggestion;
+            updateClearControls();
+            closeAutocomplete();
+            showResultForItem(item);
+          });
+          autocompleteList.appendChild(li);
         });
-        lines.push("");
+
+        searchPillBox.classList.add('is-open');
+        autocompleteDropdown.classList.remove('hidden');
       }
 
-      const hwTotal = state.hwCart.reduce((s, item) => s + item.qty * item.price, 0);
-      lines.push(`*TOTAL ESTIMASI:* ${formatRupiah(w.total + hwTotal)}`);
-      if (clientExtraNote) lines.push(`*Catatan Tambahan:* ${clientExtraNote}`);
+      function closeAutocomplete() {
+        searchPillBox.classList.remove('is-open');
+        autocompleteDropdown.classList.add('hidden');
+      }
 
-      return lines.join("\n");
-    }
+      function updateClearControls() {
+        if (searchInput.value.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+          searchDivider.classList.remove('hidden');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+          searchDivider.classList.add('hidden');
+        }
+      }
 
-    function sendWhatsAppQuote() {
-      const text = buildSummaryText();
-      const url = `https://wa.me/${EXA_WA_NUMBER}?text=${encodeURIComponent(text)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+      function showResultForItem(item) {
+        resultBreadcrumb.textContent = item.breadcrumb;
+        resultTitle.textContent = item.title;
+        resultDescription.textContent = item.description;
 
-    function copyQuoteSummary() {
-      const text = buildSummaryText();
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("Ringkasan konsultasi berhasil disalin.");
-      }).catch(() => {
-        showToast("Gagal menyalin teks.");
+        if (item.comingSoon) {
+          resultSoonBadge.classList.remove('hidden');
+          resultActionRow.innerHTML = `
+            <span class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Status: Masih Dibuatkan</span>
+            <button type="button" data-division="${item.divisionName}"
+              class="open-waitlist-btn font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-semibold hover:opacity-90">
+              ${item.actionLabel}
+            </button>
+          `;
+        } else {
+          resultSoonBadge.classList.add('hidden');
+          resultActionRow.innerHTML = `
+            <span class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Tautan Resmi Ekosistem</span>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+              class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-semibold hover:opacity-90">
+              ${item.actionLabel}
+            </a>
+          `;
+        }
+
+        shortcutsSection.classList.add('hidden');
+        searchResultCard.classList.remove('hidden');
+      }
+
+      function showCustomConsultationResult(rawQuery) {
+        resultBreadcrumb.textContent = 'wa.me › 6285729637865';
+        resultSoonBadge.classList.add('hidden');
+        resultTitle.textContent = 'Konsultasi Langsung dengan Kak Raihan';
+        resultDescription.textContent = `Kebutuhan "${rawQuery}" dapat langsung didiskusikan secara personal via WhatsApp.`;
+        resultActionRow.innerHTML = `
+          <span class="text-xs text-[#5F6368] dark:text-[#9AA0A6]">Respon Cepat</span>
+          <a href="https://wa.me/6285729637865?text=${encodeURIComponent('Halo Kak Raihan, saya ingin berkonsultasi mengenai: ' + rawQuery)}"
+            target="_blank" rel="noopener noreferrer"
+            class="font-unbounded px-4 py-2 rounded-full bg-[#124060] dark:bg-[#1BD898] text-white dark:text-[#202124] text-[11px] font-semibold hover:opacity-90">
+            Lanjut ke WhatsApp ↗
+          </a>
+        `;
+        shortcutsSection.classList.add('hidden');
+        searchResultCard.classList.remove('hidden');
+      }
+
+      function handleRouteSubmit() {
+        closeAutocomplete();
+        const raw = searchInput.value.trim();
+        if (!raw) {
+          openAutocomplete('');
+          searchInput.focus();
+          return;
+        }
+        const q = raw.toLowerCase();
+        const matched = ECOSYSTEMS.find(item =>
+          item.suggestion.toLowerCase() === q ||
+          item.title.toLowerCase().includes(q) ||
+          item.keywords.some(k => q.includes(k))
+        );
+
+        if (matched) {
+          showResultForItem(matched);
+        } else {
+          showCustomConsultationResult(raw);
+        }
+      }
+
+      function resetHomepage() {
+        searchInput.value = '';
+        updateClearControls();
+        closeAutocomplete();
+        searchResultCard.classList.add('hidden');
+        shortcutsSection.classList.remove('hidden');
+      }
+
+      searchInput.addEventListener('focus', () => openAutocomplete(searchInput.value));
+      searchInput.addEventListener('input', () => {
+        updateClearControls();
+        openAutocomplete(searchInput.value);
       });
-    }
 
-    function printQuote() {
-      const now = new Date().toLocaleDateString("id-ID", {
-        day: "2-digit", month: "long", year: "numeric"
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        updateClearControls();
+        searchInput.focus();
+        openAutocomplete('');
       });
-      document.getElementById("printDate").textContent = "Tanggal: " + now;
-      window.print();
-    }
 
-    // Event Listeners for Live Web Inputs
-    ["webEnabled", "webPages", "webTimeline"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateAllCalculations);
-      document.getElementById(id).addEventListener("change", updateAllCalculations);
-    });
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleRouteSubmit();
+      });
 
-    // Init
-    document.getElementById("footerYear").textContent = new Date().getFullYear();
-    renderWebOptions();
-    updateAllCalculations();
+      routeServiceBtn.addEventListener('click', handleRouteSubmit);
+
+      luckyBtn.addEventListener('click', () => {
+        closeAutocomplete();
+        const activeServices = ECOSYSTEMS.filter(item => !item.comingSoon);
+        const randomPick = activeServices[Math.floor(Math.random() * activeServices.length)];
+        searchInput.value = randomPick.suggestion;
+        updateClearControls();
+        showResultForItem(randomPick);
+      });
+
+      closeResultCardBtn.addEventListener('click', resetHomepage);
+      brandResetBtn.addEventListener('click', resetHomepage);
+
+      /* -------------------------------------------------------------------
+       * 6. 9-DOTS APP LAUNCHER POPOVER ("WAFFLE")
+       * ------------------------------------------------------------------- */
+      const waffleToggleBtn = document.getElementById('waffleToggleBtn');
+      const wafflePopover = document.getElementById('wafflePopover');
+      const footerServicesBtn = document.getElementById('footerServicesBtn');
+
+      waffleToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        accountPopover.classList.add('hidden');
+        const isHidden = wafflePopover.classList.contains('hidden');
+        wafflePopover.classList.toggle('hidden', !isHidden);
+        waffleToggleBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      footerServicesBtn.addEventListener('click', () => {
+        resetHomepage();
+        openAutocomplete('');
+        searchInput.focus();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wafflePopover.contains(e.target) && !waffleToggleBtn.contains(e.target)) {
+          wafflePopover.classList.add('hidden');
+          waffleToggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (!accountPopover.contains(e.target) && !accountAvatarBtn.contains(e.target)) {
+          accountPopover.classList.add('hidden');
+        }
+        if (!searchForm.contains(e.target) && !autocompleteDropdown.contains(e.target)) {
+          closeAutocomplete();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. ABOUT, CONSULTATION & WAITLIST MODALS
+       * ------------------------------------------------------------------- */
+      const aboutModal = document.getElementById('aboutModal');
+      const footerAboutBtn = document.getElementById('footerAboutBtn');
+      const closeAboutBtn = document.getElementById('closeAboutBtn');
+      const aboutOpenConsultBtn = document.getElementById('aboutOpenConsultBtn');
+
+      function openAboutModal() {
+        aboutModal.classList.remove('hidden');
+        aboutModal.classList.add('flex');
+      }
+      function closeAboutModal() {
+        aboutModal.classList.add('hidden');
+        aboutModal.classList.remove('flex');
+      }
+
+      footerAboutBtn.addEventListener('click', openAboutModal);
+      closeAboutBtn.addEventListener('click', closeAboutModal);
+      aboutModal.addEventListener('click', (e) => {
+        if (e.target === aboutModal) closeAboutModal();
+      });
+
+      // Quick Consultation Modal
+      const consultModal = document.getElementById('consultModal');
+      const topConsultBtn = document.getElementById('topConsultBtn');
+      const footerConsultBtn = document.getElementById('footerConsultBtn');
+      const closeConsultBtn = document.getElementById('closeConsultBtn');
+      const consultForm = document.getElementById('consultForm');
+
+      function openConsultModal() {
+        closeAboutModal();
+        applyUserAutoFill();
+        consultModal.classList.remove('hidden');
+        consultModal.classList.add('flex');
+      }
+
+      function closeConsultModal() {
+        consultModal.classList.add('hidden');
+        consultModal.classList.remove('flex');
+      }
+
+      topConsultBtn.addEventListener('click', openConsultModal);
+      footerConsultBtn.addEventListener('click', openConsultModal);
+      aboutOpenConsultBtn.addEventListener('click', openConsultModal);
+      closeConsultBtn.addEventListener('click', closeConsultModal);
+      consultModal.addEventListener('click', (e) => {
+        if (e.target === consultModal) closeConsultModal();
+      });
+
+      consultForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('consultNameInput').value.trim();
+        const topic = document.getElementById('consultTopicSelect').value;
+        const note = document.getElementById('consultNoteInput').value.trim();
+        const text = `Halo Kak Raihan, saya ${name} ingin berkonsultasi mengenai ${topic}${note ? ` (${note})` : ''}.`;
+        window.open(`https://wa.me/6285729637865?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        closeConsultModal();
+      });
+
+      // Waitlist Modal
+      const waitlistModal = document.getElementById('waitlistModal');
+      const closeWaitlistBtn = document.getElementById('closeWaitlistBtn');
+      const waitlistModalTitle = document.getElementById('waitlistModalTitle');
+      const waitlistDivisionInput = document.getElementById('waitlistDivisionInput');
+      const waitlistForm = document.getElementById('waitlistForm');
+      const waitlistSuccessState = document.getElementById('waitlistSuccessState');
+      const waitlistConfirmedLabel = document.getElementById('waitlistConfirmedLabel');
+      const waitlistWaDirectBtn = document.getElementById('waitlistWaDirectBtn');
+      const waitlistDoneBtn = document.getElementById('waitlistDoneBtn');
+
+      function openWaitlistModal(division) {
+        wafflePopover.classList.add('hidden');
+        waitlistModalTitle.textContent = division;
+        waitlistDivisionInput.value = division;
+        waitlistForm.classList.remove('hidden');
+        waitlistSuccessState.classList.add('hidden');
+        applyUserAutoFill();
+        waitlistModal.classList.remove('hidden');
+        waitlistModal.classList.add('flex');
+      }
+
+      function closeWaitlistModal() {
+        waitlistModal.classList.add('hidden');
+        waitlistModal.classList.remove('flex');
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.open-waitlist-btn');
+        if (trigger) {
+          openWaitlistModal(trigger.getAttribute('data-division'));
+        }
+      });
+
+      closeWaitlistBtn.addEventListener('click', closeWaitlistModal);
+      waitlistDoneBtn.addEventListener('click', closeWaitlistModal);
+      waitlistModal.addEventListener('click', (e) => {
+        if (e.target === waitlistModal) closeWaitlistModal();
+      });
+
+      waitlistForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const division = waitlistDivisionInput.value;
+        const name = document.getElementById('waitlistNameInput').value.trim();
+        const email = document.getElementById('waitlistEmailInput').value.trim();
+        const wa = document.getElementById('waitlistWaInput').value.trim();
+        if (!name || !wa) return;
+
+        const existing = JSON.parse(localStorage.getItem('hans_google_waitlist') || '[]');
+        existing.push({ division, name, email, wa, createdAt: new Date().toISOString() });
+        localStorage.setItem('hans_google_waitlist', JSON.stringify(existing));
+        refreshAccountStats();
+
+        waitlistConfirmedLabel.textContent = division;
+        const msg = `Halo Kak Raihan, saya ${name} (${wa}${email ? ', ' + email : ''}) mendaftar waitlist untuk ${division}.`;
+        waitlistWaDirectBtn.href = `https://wa.me/6285729637865?text=${encodeURIComponent(msg)}`;
+
+        waitlistForm.reset();
+        waitlistForm.classList.add('hidden');
+        waitlistSuccessState.classList.remove('hidden');
+      });
+
+      /* -------------------------------------------------------------------
+       * 8. GOOGLE DOODLE-STYLE MINI GAME: "DOODLE RUNNER" + WEB AUDIO SFX
+       * ------------------------------------------------------------------- */
+      const doodleModal = document.getElementById('doodleModal');
+      const topDoodleBtn = document.getElementById('topDoodleBtn');
+      const footerGameBtn = document.getElementById('footerGameBtn');
+      const closeDoodleBtn = document.getElementById('closeDoodleBtn');
+      const startRunnerBtn = document.getElementById('startRunnerBtn');
+      const runnerCanvasWrapper = document.getElementById('runnerCanvasWrapper');
+      const runnerCanvas = document.getElementById('runnerCanvas');
+      const ctx = runnerCanvas.getContext('2d');
+      const runnerScoreEl = document.getElementById('runnerScoreEl');
+      const runnerBestEl = document.getElementById('runnerBestEl');
+      const runnerStatusText = document.getElementById('runnerStatusText');
+
+      let runnerBest = parseInt(localStorage.getItem('hans_runner_best') || '0', 10);
+      runnerBestEl.textContent = runnerBest;
+
+      let audioCtx = null;
+      function playTone(freq, duration = 0.08, type = 'sine') {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      let runnerState = {
+        running: false,
+        gameOver: false,
+        score: 0,
+        speed: 5,
+        frameId: null,
+        spawnTimer: 0,
+        player: { x: 44, y: 0, w: 24, h: 24, vy: 0, grounded: true },
+        obstacles: []
+      };
+
+      function resizeRunnerCanvas() {
+        const rect = runnerCanvasWrapper.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        runnerCanvas.width = Math.max(280, Math.floor(rect.width * dpr));
+        runnerCanvas.height = Math.max(140, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const groundY = rect.height - 26;
+        if (runnerState.player.grounded) {
+          runnerState.player.y = groundY - runnerState.player.h;
+        }
+        drawRunnerFrame();
+      }
+
+      function jumpRunner() {
+        if (!runnerState.running) {
+          startRunnerGame();
+          return;
+        }
+        if (runnerState.player.grounded) {
+          runnerState.player.vy = -10.5;
+          runnerState.player.grounded = false;
+          playTone(520, 0.09, 'triangle');
+        }
+      }
+
+      function startRunnerGame() {
+        const rect = runnerCanvasWrapper.getBoundingClientRect();
+        const groundY = rect.height - 26;
+        runnerState = {
+          running: true,
+          gameOver: false,
+          score: 0,
+          speed: 5.2,
+          frameId: null,
+          spawnTimer: 45,
+          player: { x: 44, y: groundY - 24, w: 24, h: 24, vy: 0, grounded: true },
+          obstacles: []
+        };
+        runnerScoreEl.textContent = '0';
+        runnerStatusText.textContent = 'Sedang berlari... Lompati rintangan!';
+        startRunnerBtn.textContent = 'Ulangi';
+        cancelAnimationFrame(runnerState.frameId);
+        runnerLoop();
+      }
+
+      function drawRunnerFrame() {
+        const width = runnerCanvasWrapper.clientWidth || 420;
+        const height = runnerCanvasWrapper.clientHeight || 176;
+        const groundY = height - 26;
+        const isDark = htmlEl.classList.contains('dark');
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Ground Line
+        ctx.strokeStyle = isDark ? '#5F6368' : '#DADCE0';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(width, groundY);
+        ctx.stroke();
+
+        // Player Squircle Bot
+        const p = runnerState.player;
+        ctx.fillStyle = '#1BD898';
+        ctx.beginPath();
+        ctx.roundRect(p.x, p.y, p.w, p.h, 6);
+        ctx.fill();
+
+        ctx.fillStyle = '#124060';
+        ctx.fillRect(p.x + p.w - 8, p.y + 6, 4, 4);
+
+        // Obstacles
+        runnerState.obstacles.forEach(obs => {
+          ctx.fillStyle = isDark ? '#FDD315' : '#1D4ED8';
+          ctx.beginPath();
+          ctx.roundRect(obs.x, obs.y, obs.w, obs.h, 4);
+          ctx.fill();
+        });
+      }
+
+      function runnerLoop() {
+        if (!runnerState.running) return;
+
+        const width = runnerCanvasWrapper.clientWidth || 420;
+        const height = runnerCanvasWrapper.clientHeight || 176;
+        const groundY = height - 26;
+        const p = runnerState.player;
+
+        p.y += p.vy;
+        if (p.y + p.h < groundY) {
+          p.vy += 0.58;
+          p.grounded = false;
+        } else {
+          p.y = groundY - p.h;
+          p.vy = 0;
+          p.grounded = true;
+        }
+
+        runnerState.spawnTimer -= 1;
+        if (runnerState.spawnTimer <= 0) {
+          const obsH = Math.random() > 0.45 ? 24 : 32;
+          runnerState.obstacles.push({
+            x: width + 10,
+            y: groundY - obsH,
+            w: 16,
+            h: obsH
+          });
+          runnerState.spawnTimer = Math.floor(55 + Math.random() * 45);
+        }
+
+        for (let i = runnerState.obstacles.length - 1; i >= 0; i--) {
+          const obs = runnerState.obstacles[i];
+          obs.x -= runnerState.speed;
+
+          if (
+            p.x + 3 < obs.x + obs.w - 2 &&
+            p.x + p.w - 3 > obs.x + 2 &&
+            p.y + 3 < obs.y + obs.h - 2 &&
+            p.y + p.h - 2 > obs.y + 2
+          ) {
+            runnerState.running = false;
+            runnerState.gameOver = true;
+            playTone(190, 0.18, 'sawtooth');
+            if (runnerState.score > runnerBest) {
+              runnerBest = runnerState.score;
+              localStorage.setItem('hans_runner_best', String(runnerBest));
+              runnerBestEl.textContent = runnerBest;
+              refreshAccountStats();
+            }
+            runnerStatusText.textContent = `Selesai! Skor akhir: ${runnerState.score}.`;
+            startRunnerBtn.textContent = 'Main Lagi';
+            drawRunnerFrame();
+            return;
+          }
+
+          if (obs.x + obs.w < 0) {
+            runnerState.obstacles.splice(i, 1);
+            runnerState.score += 10;
+            runnerScoreEl.textContent = String(runnerState.score);
+            if (runnerState.score % 50 === 0) playTone(780, 0.07, 'sine');
+            runnerState.speed = Math.min(10.5, 5.2 + runnerState.score * 0.008);
+          }
+        }
+
+        drawRunnerFrame();
+        runnerState.frameId = requestAnimationFrame(runnerLoop);
+      }
+
+      function openDoodleModal() {
+        doodleModal.classList.remove('hidden');
+        doodleModal.classList.add('flex');
+        setTimeout(resizeRunnerCanvas, 20);
+      }
+
+      function closeDoodleModal() {
+        runnerState.running = false;
+        cancelAnimationFrame(runnerState.frameId);
+        doodleModal.classList.add('hidden');
+        doodleModal.classList.remove('flex');
+      }
+
+      topDoodleBtn.addEventListener('click', openDoodleModal);
+      footerGameBtn.addEventListener('click', openDoodleModal);
+      closeDoodleBtn.addEventListener('click', closeDoodleModal);
+      doodleModal.addEventListener('click', (e) => {
+        if (e.target === doodleModal) closeDoodleModal();
+      });
+
+      startRunnerBtn.addEventListener('click', startRunnerGame);
+      runnerCanvasWrapper.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        jumpRunner();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !doodleModal.classList.contains('hidden')) {
+          e.preventDefault();
+          jumpRunner();
+        }
+        if (e.key === 'Escape') {
+          closeAutocomplete();
+          wafflePopover.classList.add('hidden');
+          accountPopover.classList.add('hidden');
+          closeAboutModal();
+          closeConsultModal();
+          closeWaitlistModal();
+          closeDoodleModal();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!doodleModal.classList.contains('hidden')) {
+          resizeRunnerCanvas();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
