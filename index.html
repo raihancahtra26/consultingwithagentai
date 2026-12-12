@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
-
+<html lang="id" data-theme="dark" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Han's Corp - Consulting &amp; Ecosystem</title>
-  <meta name="description"
-    content="Han's Corp Consulting & Ecosystem: Toco Store, Prudential, Brighton Real Estate, Generation Academy, Tanur Muthmainnah, EXA.ID, dan Nongkrong Academy." />
+  <title>Han's Corp — Consulting &amp; Ecosystem</title>
+  <meta name="description" content="Han's Corp — Consulting & Ecosystem: Toco Store, Prudential, Brighton Real Estate, Generation Academy, Tanur Muthmainnah, EXA.ID, Karir Indokerja, dan Nongkrong Academy." />
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
 
   <!-- Google Fonts: Unbounded & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,14 +22,6 @@
           fontFamily: {
             unbounded: ['"Unbounded"', 'sans-serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            obsidian: {
-              950: '#090B0E',
-              900: '#0D1015',
-              850: '#131720',
-              800: '#1A202C',
-            }
           }
         }
       }
@@ -41,1187 +29,791 @@
   </script>
 
   <style>
-    :root {
-      --bg-page: #F4FAF6;
-      --bg-elevated: #FFFFFF;
-      --bg-header: rgba(244, 250, 246, 0.72);
-      --bg-input: #ECFDF5;
-      --bg-pill: rgba(6, 78, 59, 0.06);
-      --bg-pill-hover: rgba(6, 78, 59, 0.12);
-      --text-primary: #062117;
-      --text-secondary: #3B5B4E;
-      --text-muted: #64748B;
-      --border-subtle: rgba(16, 185, 129, 0.18);
-      --border-strong: rgba(6, 78, 59, 0.16);
-      --hero-bg: transparent;
-      --scrollbar-track: #ECFDF5;
-      --scrollbar-thumb: #A7F3D0;
+    /* =========================================================================
+       1. THEME DESIGN TOKENS (ZENIUS DARK OBSIDIAN & CRISP LIGHT ALABASTER)
+       ========================================================================= */
+    :root,
+    html[data-theme="dark"] {
+      --bg-canvas: #090B0E;
+      --bg-surface: #12151B;
+      --bg-pill: rgba(255, 255, 255, 0.06);
+      --bg-pill-hover: rgba(255, 255, 255, 0.12);
+      --bg-input: #0D1016;
+      --text-primary: #FFFFFF;
+      --text-muted: #9CA3AF;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --modal-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.85);
     }
 
-    html.dark {
-      --bg-page: #040605;
-      --bg-elevated: #0B120E;
-      --bg-header: rgba(4, 6, 5, 0.56);
-      --bg-input: #070D0A;
-      --bg-pill: rgba(255, 255, 255, 0.06);
-      --bg-pill-hover: rgba(74, 222, 128, 0.14);
-      --text-primary: #FFFFFF;
-      --text-secondary: #A7B8B0;
-      --text-muted: #6B7E75;
-      --border-subtle: rgba(74, 222, 128, 0.14);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --hero-bg: transparent;
-      --scrollbar-track: #040605;
-      --scrollbar-thumb: #143624;
+    html[data-theme="light"] {
+      --bg-canvas: #F6F8FB;
+      --bg-surface: #FFFFFF;
+      --bg-pill: rgba(15, 23, 42, 0.055);
+      --bg-pill-hover: rgba(15, 23, 42, 0.10);
+      --bg-input: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-muted: #475569;
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --modal-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.22);
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-page);
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      transition: background-color 0.28s ease, color 0.28s ease;
-    }
-
-    /* Fixed Dual Emerald Eclipse Arcs Backdrop */
-    .eclipse-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background-color: var(--bg-page);
-      transition: background-color 0.35s ease;
-    }
-
-    .eclipse-backdrop svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .eclipse-dark-layer {
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .eclipse-light-layer {
-      opacity: 1;
-      transition: opacity 0.35s ease;
-    }
-
-    html.dark .eclipse-dark-layer {
-      opacity: 1;
-    }
-
-    html.dark .eclipse-light-layer {
-      opacity: 0;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .font-unbounded {
       font-family: 'Unbounded', sans-serif;
     }
 
-    .theme-header {
-      background-color: var(--bg-header);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 0.28s ease, border-color 0.28s ease;
-    }
-
     .theme-surface {
-      background-color: var(--bg-elevated);
-      border-color: var(--border-subtle);
-      color: var(--text-primary);
-      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--modal-shadow);
     }
 
     .theme-pill {
       background-color: var(--bg-pill);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-
     .theme-pill:hover {
       background-color: var(--bg-pill-hover);
+      border-color: var(--border-strong);
     }
 
     .theme-input {
       background-color: var(--bg-input);
       border: 1px solid var(--border-strong);
       color: var(--text-primary);
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: #14B8DC;
+      box-shadow: 0 0 0 3px rgba(20, 184, 220, 0.18);
     }
 
-    .text-theme-primary {
-      color: var(--text-primary);
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-muted { color: var(--text-muted); }
+
+    .hero-logo-glow {
+      filter: drop-shadow(0 10px 26px rgba(20, 50, 214, 0.35)) drop-shadow(0 0 28px rgba(16, 227, 206, 0.22));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-logo-glow:hover {
+      transform: scale(1.06);
     }
 
-    .text-theme-secondary {
-      color: var(--text-secondary);
-    }
-
-    /* Hero Logo Ambient Glow & Elevation */
-    .hero-squircle-glow {
-      filter: drop-shadow(0 18px 34px rgba(21, 51, 214, 0.26));
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-    }
-
-    html.dark .hero-squircle-glow {
-      filter: drop-shadow(0 20px 44px rgba(16, 227, 206, 0.26)) drop-shadow(0 0 60px rgba(21, 51, 214, 0.24));
-    }
-
-    .hero-squircle-glow:hover {
-      transform: translateY(-4px) scale(1.035);
-      filter: drop-shadow(0 24px 48px rgba(16, 227, 206, 0.34));
-    }
-
-    /* Subtle Hero Radial Spotlight */
-    .hero-ambient-bg {
-      background: var(--hero-bg);
-      transition: background 0.35s ease;
-    }
-
-    /* 7-Column Full-Width Showcase Strip (Flex on Desktop for Smooth Expansion) */
-    .ecosystem-strip {
-      position: relative;
-      z-index: 2;
-      display: flex;
+    /* =========================================================================
+       2. ZENIUS-STYLE FULL-WIDTH VERTICAL PANELS & HOVER-REVEAL EXPLANATION
+       ========================================================================= */
+    .zenius-strip {
       width: 100%;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      background-color: #040605;
+      flex: 1 1 auto;
+      display: flex;
+      gap: 0;
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+      background-color: #090B0E;
     }
 
-    @media (max-width: 1099px) {
-      .ecosystem-strip {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 639px) {
-      .ecosystem-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Individual Vertical Showcase Panel */
-    .eco-panel {
+    .zenius-panel {
       position: relative;
       flex: 1 1 0%;
       min-width: 0;
-      min-height: 440px;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       text-align: center;
-      padding: 2rem 0.9rem 2.25rem;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      cursor: pointer;
       text-decoration: none;
       color: #FFFFFF;
-      cursor: pointer;
-      user-select: none;
-      transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: flex 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      isolation: isolate;
     }
 
-    @media (min-width: 1100px) {
-
-      .eco-panel:hover,
-      .eco-panel:focus-visible {
-        flex: 1.38 1 0%;
-      }
-    }
-
-    .eco-panel:last-child {
+    .zenius-panel:last-child {
       border-right: none;
     }
 
-    @media (max-width: 1099px) {
-      .eco-panel {
-        min-height: 360px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      }
-
-      .eco-panel:nth-child(4n) {
-        border-right: none;
+    /* Desktop hover / focus expansion */
+    @media (min-width: 1025px) {
+      .zenius-panel:hover,
+      .zenius-panel:focus-visible,
+      .zenius-panel.is-active {
+        flex: 2.35 1 0%;
       }
     }
 
-    @media (max-width: 639px) {
-      .eco-panel {
-        min-height: 168px;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        text-align: left;
-        padding: 1.25rem 1.25rem;
-        border-right: none;
-      }
-    }
-
-    .eco-panel-bg {
+    /* Photographic background layer with rich fallback gradient */
+    .panel-bg-photo {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-      filter: brightness(0.84) contrast(1.06);
-      z-index: 1;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -3;
     }
 
-    .eco-panel:hover .eco-panel-bg,
-    .eco-panel:focus-visible .eco-panel-bg {
+    /* Color-graded tint overlay */
+    .panel-tint {
+      position: absolute;
+      inset: 0;
+      opacity: 0.78;
+      transition: opacity 0.45s ease;
+      z-index: -2;
+    }
+
+    /* Darker contrast veil that fades in on hover for 100% text legibility */
+    .panel-hover-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 9, 14, 0.38) 0%, rgba(6, 9, 14, 0.72) 55%, rgba(6, 9, 14, 0.88) 100%);
+      opacity: 0.28;
+      transition: opacity 0.45s ease;
+      z-index: -1;
+    }
+
+    .zenius-panel:hover .panel-bg-photo,
+    .zenius-panel:focus-visible .panel-bg-photo,
+    .zenius-panel.is-active .panel-bg-photo {
       transform: scale(1.07);
-      filter: brightness(0.96) contrast(1.08);
     }
 
-    /* Rich Brand-Tinted Bottom-Up Vignette Overlay */
-    .eco-panel-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      transition: opacity 0.35s ease;
+    .zenius-panel:hover .panel-hover-veil,
+    .zenius-panel:focus-visible .panel-hover-veil,
+    .zenius-panel.is-active .panel-hover-veil {
+      opacity: 1;
     }
 
-    /* Strict Baseline Alignment Grid inside Every Panel */
-    .eco-panel-content {
-      position: relative;
-      z-index: 3;
+    /* Center content wrapper that glides upward on hover */
+    .panel-body {
+      flex: 1;
       width: 100%;
-      display: grid;
-      grid-template-rows: 26px 46px 22px auto;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-items: center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      justify-content: center;
+      padding: 28px 18px 16px;
+      position: relative;
+      z-index: 2;
     }
 
-    @media (min-width: 640px) {
-      .eco-panel:hover .eco-panel-content {
-        transform: translateY(-6px);
-      }
+    .panel-header-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(0);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 639px) {
-      .eco-panel-content {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-      }
-
-      .eco-panel-mobile-info {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        min-width: 0;
-      }
+    .zenius-panel:hover .panel-header-group,
+    .zenius-panel:focus-visible .panel-header-group,
+    .zenius-panel.is-active .panel-header-group {
+      transform: translateY(-10px);
     }
 
-    .eco-badge-slot {
-      height: 26px;
+    .panel-badge {
+      display: inline-block;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #090B0E;
+    }
+
+    .panel-badge-hiring {
+      background: #10B981;
+      color: #04130D;
+    }
+
+    .panel-badge-soon {
+      background: #F59E0B;
+      color: #160D02;
+    }
+
+    .panel-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.88rem, 1.15vw, 1.15rem);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      transition: font-size 0.35s ease;
+    }
+
+    .panel-subtag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 5px;
+    }
+
+    /* Explanation paragraph: hidden by default, smoothly revealed on hover */
+    .panel-desc {
+      max-width: 320px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      transform: translateY(18px);
+      transition:
+        opacity 0.42s ease 0.06s,
+        max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-top 0.42s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+    }
+
+    .zenius-panel:hover .panel-desc,
+    .zenius-panel:focus-visible .panel-desc,
+    .zenius-panel.is-active .panel-desc {
+      opacity: 1;
+      max-height: 220px;
+      margin-top: 14px;
+      transform: translateY(0);
+    }
+
+    /* Bottom Learn More Bar (exact Zenius aesthetic) */
+    .panel-footer-bar {
+      width: 100%;
+      padding: 16px 14px;
+      background: rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 9px;
+      position: relative;
+      z-index: 2;
+      transition: background-color 0.35s ease;
     }
 
-    .eco-title-slot {
-      height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.24;
+    .zenius-panel:hover .panel-footer-bar,
+    .zenius-panel:focus-visible .panel-footer-bar,
+    .zenius-panel.is-active .panel-footer-bar {
+      background: rgba(0, 0, 0, 0.44);
     }
 
-    .eco-subtitle-slot {
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (max-width: 639px) {
-
-      .eco-badge-slot,
-      .eco-title-slot,
-      .eco-subtitle-slot {
-        height: auto;
-        justify-content: flex-start;
-      }
-    }
-
-    /* Frosted Glass Pill Button (> Learn more) */
-    .learn-more-pill {
+    .learn-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.78);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      margin-top: 0.85rem;
-      padding: 0.46rem 1.05rem;
-      border-radius: 9999px;
-      font-size: 0.76rem;
-      font-weight: 500;
-      white-space: nowrap;
-      color: rgba(255, 255, 255, 0.96);
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      shrink: 0;
+      transition: border-color 0.35s ease, color 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 639px) {
-      .learn-more-pill {
-        margin-top: 0;
-        shrink: 0;
+    .learn-chevron {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .learn-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.35s ease;
+      white-space: nowrap;
+    }
+
+    .zenius-panel:hover .learn-circle,
+    .zenius-panel:focus-visible .learn-circle,
+    .zenius-panel.is-active .learn-circle {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    /* Rotate chevron 90deg clockwise from > to v on hover (like ZenCore screenshot) */
+    .zenius-panel:hover .learn-chevron,
+    .zenius-panel:focus-visible .learn-chevron,
+    .zenius-panel.is-active .learn-chevron {
+      transform: rotate(90deg);
+    }
+
+    .zenius-panel:hover .learn-label,
+    .zenius-panel:focus-visible .learn-label,
+    .zenius-panel.is-active .learn-label {
+      color: #FFFFFF;
+    }
+
+    /* Subtle bottom-left domain preview chip on desktop hover */
+    .domain-preview-chip {
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
+      z-index: 35;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #CBD5E1;
+      font-size: 11px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+    .domain-preview-chip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tablet 4x2 grid (641px - 1024px) */
+    @media (max-width: 1024px) and (min-width: 641px) {
+      .zenius-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        min-height: 600px;
+      }
+      .zenius-panel {
+        min-height: 300px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
     }
 
-    .eco-panel:hover .learn-more-pill,
-    .eco-panel:focus-visible .learn-more-pill {
-      background: rgba(255, 255, 255, 0.26);
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--scrollbar-track);
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: var(--scrollbar-thumb);
-      border-radius: 9999px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748B;
+    /* Mobile 1-column / 2-column interactive grid (<= 640px) */
+    @media (max-width: 640px) {
+      .zenius-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: auto;
+      }
+      .zenius-panel {
+        min-height: 240px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .zenius-panel.is-active {
+        grid-column: span 2;
+        min-height: 270px;
+      }
+      .domain-preview-chip {
+        display: none;
+      }
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col relative">
-  <!-- GLOBAL SVG DEFS FOR SQUIRCLE LOGO -->
+<body class="flex flex-col min-h-screen">
+  <!-- GLOBAL SVG DEFS FOR CUSTOM SQUIRCLE LOGO -->
   <svg width="0" height="0" class="hidden" aria-hidden="true">
     <defs>
-      <linearGradient id="hansSquircleGrad" x1="14%" y1="88%" x2="88%" y2="12%">
+      <linearGradient id="hansSquircleGrad" x1="12%" y1="88%" x2="88%" y2="12%">
         <stop offset="0%" stop-color="#1432D6" />
-        <stop offset="46%" stop-color="#1964E6" />
-        <stop offset="80%" stop-color="#12B8DC" />
+        <stop offset="44%" stop-color="#1B66E8" />
+        <stop offset="76%" stop-color="#14B8DC" />
         <stop offset="100%" stop-color="#10E3CE" />
       </linearGradient>
-      <linearGradient id="hansGlyphGrad" x1="60" y1="86" x2="116" y2="138" gradientUnits="userSpaceOnUse">
+      <linearGradient id="hansGlyphGrad" x1="58" y1="80" x2="116" y2="142" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="#FFFFFF" />
         <stop offset="52%" stop-color="#FFFFFF" />
-        <stop offset="78%" stop-color="#9EFBF2" />
+        <stop offset="80%" stop-color="#A8FDF4" />
         <stop offset="100%" stop-color="#16EAD6" />
       </linearGradient>
-      <linearGradient id="hansSlashGrad" x1="101" y1="58" x2="142" y2="91" gradientUnits="userSpaceOnUse">
+      <linearGradient id="hansSlashGrad" x1="100" y1="56" x2="142" y2="91" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stop-color="#FFFFFF" />
-        <stop offset="40%" stop-color="#E8FFFC" />
+        <stop offset="42%" stop-color="#E8FFFC" />
         <stop offset="100%" stop-color="#14E8D4" />
       </linearGradient>
       <linearGradient id="hansPlayGrad" x1="120" y1="95" x2="142" y2="122" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#2DF5DF" />
+        <stop offset="0%" stop-color="#35F7E2" />
         <stop offset="100%" stop-color="#10DEC9" />
       </linearGradient>
     </defs>
   </svg>
 
-  <!-- DUAL EMERALD ECLIPSE ARCS BACKGROUND CANVAS -->
-  <div class="eclipse-backdrop" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Dark Mode Atmospheric Aura Filters -->
-        <filter id="emeraldAuraHeavy" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="46" />
-        </filter>
-        <filter id="emeraldRimGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="10" />
-        </filter>
-        <filter id="emeraldRimSharp" x="-10%" y="-10%" width="120%" height="120%">
-          <feGaussianBlur stdDeviation="2.4" />
-        </filter>
+  <!-- =========================================================================
+       1. MINIMAL ZENIUS-STYLE TOP NAVIGATION BAR (~68px)
+       ========================================================================= -->
+  <header class="w-full h-[68px] px-4 sm:px-8 flex items-center justify-between gap-4 relative z-30">
+    <!-- Left: Custom Squircle Logo (36x36) + Han's Corp -->
+    <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+      <svg width="36" height="36" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
+        class="w-9 h-9 shrink-0 group-hover:scale-105 transition-transform">
+        <path d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z" fill="url(#hansSquircleGrad)" />
+        <path d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z" fill="url(#hansGlyphGrad)" />
+        <path d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z" fill="url(#hansSlashGrad)" />
+        <path d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z" fill="url(#hansPlayGrad)" />
+      </svg>
+      <span class="font-unbounded font-semibold text-sm tracking-tight text-theme-primary hidden sm:inline">
+        Han's Corp
+      </span>
+    </a>
 
-        <!-- Dark Mode Inner Planetary Shading -->
-        <radialGradient id="lowerLeftPlanetDark" cx="72%" cy="22%" r="78%" fx="74%" fy="18%">
-          <stop offset="0%" stop-color="#2A6F44" stop-opacity="0.72" />
-          <stop offset="16%" stop-color="#133D24" stop-opacity="0.88" />
-          <stop offset="48%" stop-color="#081C11" stop-opacity="0.97" />
-          <stop offset="100%" stop-color="#040605" stop-opacity="1" />
-        </radialGradient>
-
-        <radialGradient id="upperRightPlanetDark" cx="22%" cy="68%" r="78%" fx="18%" fy="72%">
-          <stop offset="0%" stop-color="#2E7D4C" stop-opacity="0.76" />
-          <stop offset="18%" stop-color="#154428" stop-opacity="0.90" />
-          <stop offset="50%" stop-color="#081D11" stop-opacity="0.97" />
-          <stop offset="100%" stop-color="#040605" stop-opacity="1" />
-        </radialGradient>
-
-        <!-- Dark Mode Luminous Mint Rim Strokes -->
-        <linearGradient id="leftRimGradientDark" x1="0%" y1="36%" x2="36%" y2="85%">
-          <stop offset="0%" stop-color="#9AF5B4" stop-opacity="0.92" />
-          <stop offset="45%" stop-color="#58C97B" stop-opacity="0.88" />
-          <stop offset="82%" stop-color="#236E3D" stop-opacity="0.45" />
-          <stop offset="100%" stop-color="#040605" stop-opacity="0" />
-        </linearGradient>
-
-        <linearGradient id="rightRimGradientDark" x1="100%" y1="24%" x2="66%" y2="74%">
-          <stop offset="0%" stop-color="#A7F7BE" stop-opacity="0.95" />
-          <stop offset="46%" stop-color="#58C97B" stop-opacity="0.88" />
-          <stop offset="84%" stop-color="#1F6337" stop-opacity="0.42" />
-          <stop offset="100%" stop-color="#040605" stop-opacity="0" />
-        </linearGradient>
-
-        <!-- Light Mode Soft Mint-Pearl Gradients -->
-        <radialGradient id="lowerLeftPlanetLight" cx="72%" cy="22%" r="78%">
-          <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.65" />
-          <stop offset="35%" stop-color="#D1FAE5" stop-opacity="0.78" />
-          <stop offset="100%" stop-color="#F4FAF6" stop-opacity="0.96" />
-        </radialGradient>
-
-        <radialGradient id="upperRightPlanetLight" cx="22%" cy="68%" r="78%">
-          <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.68" />
-          <stop offset="38%" stop-color="#D1FAE5" stop-opacity="0.80" />
-          <stop offset="100%" stop-color="#F4FAF6" stop-opacity="0.96" />
-        </radialGradient>
-
-        <linearGradient id="rimGradientLight" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#10B981" stop-opacity="0.55" />
-          <stop offset="55%" stop-color="#34D399" stop-opacity="0.35" />
-          <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-
-      <!-- DARK MODE ECLIPSE SCENE -->
-      <g class="eclipse-dark-layer">
-        <rect width="1440" height="900" fill="#040605" />
-
-        <!-- Lower-Left Eclipse Arc -->
-        <circle cx="52" cy="836" r="468" fill="none" stroke="#36A85C" stroke-width="48" stroke-opacity="0.36"
-          filter="url(#emeraldAuraHeavy)" />
-        <circle cx="52" cy="836" r="466" fill="url(#lowerLeftPlanetDark)" />
-        <circle cx="52" cy="836" r="466" fill="none" stroke="url(#leftRimGradientDark)" stroke-width="14"
-          filter="url(#emeraldRimGlow)" />
-        <circle cx="52" cy="836" r="466" fill="none" stroke="url(#leftRimGradientDark)" stroke-width="3.2"
-          filter="url(#emeraldRimSharp)" />
-
-        <!-- Upper-Right Eclipse Arc -->
-        <circle cx="1436" cy="705" r="456" fill="none" stroke="#3AB262" stroke-width="52" stroke-opacity="0.38"
-          filter="url(#emeraldAuraHeavy)" />
-        <circle cx="1436" cy="705" r="454" fill="url(#upperRightPlanetDark)" />
-        <circle cx="1436" cy="705" r="454" fill="none" stroke="url(#rightRimGradientDark)" stroke-width="15"
-          filter="url(#emeraldRimGlow)" />
-        <circle cx="1436" cy="705" r="454" fill="none" stroke="url(#rightRimGradientDark)" stroke-width="3.5"
-          filter="url(#emeraldRimSharp)" />
-      </g>
-
-      <!-- LIGHT MODE MINT-PEARL ECLIPSE SCENE -->
-      <g class="eclipse-light-layer">
-        <rect width="1440" height="900" fill="#F4FAF6" />
-        <circle cx="52" cy="836" r="468" fill="none" stroke="#6EE7B7" stroke-width="44" stroke-opacity="0.45"
-          filter="url(#emeraldAuraHeavy)" />
-        <circle cx="52" cy="836" r="466" fill="url(#lowerLeftPlanetLight)" stroke="url(#rimGradientLight)"
-          stroke-width="3" />
-
-        <circle cx="1436" cy="705" r="456" fill="none" stroke="#6EE7B7" stroke-width="48" stroke-opacity="0.48"
-          filter="url(#emeraldAuraHeavy)" />
-        <circle cx="1436" cy="705" r="454" fill="url(#upperRightPlanetLight)" stroke="url(#rimGradientLight)"
-          stroke-width="3" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- 1. TOP NAVIGATION BAR (Height: 68px) -->
-  <header class="sticky top-0 z-40 w-full h-[68px] theme-header backdrop-blur-md">
-    <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-7 flex items-center justify-between gap-3">
-
-      <!-- Left: Precision Squircle Logo (34x34) + "Han's Corp" -->
-      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group focus:outline-none">
-        <svg width="34" height="34" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
-          class="w-[34px] h-[34px] drop-shadow-sm group-hover:scale-105 transition-transform shrink-0">
-          <path
-            d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z"
-            fill="url(#hansSquircleGrad)" />
-          <path
-            d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z"
-            fill="url(#hansGlyphGrad)" />
-          <path
-            d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z"
-            fill="url(#hansSlashGrad)" />
-          <path
-            d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z"
-            fill="url(#hansPlayGrad)" />
-        </svg>
-        <span
-          class="font-unbounded font-semibold text-[13.5px] sm:text-[15px] tracking-tight text-theme-primary whitespace-nowrap">
-          Han's Corp
-        </span>
+    <!-- Center: Clean Spaced Links -->
+    <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-7 text-[13px] font-medium text-theme-muted">
+      <button type="button" id="navAboutBtn" class="hover:text-theme-primary transition-colors">About Us</button>
+      <button type="button" id="navContactBtn" class="hover:text-theme-primary transition-colors">Contact Us</button>
+      <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer"
+        class="hover:text-theme-primary transition-colors inline-flex items-center gap-1.5">
+        <span>Karir</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
       </a>
+      <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer"
+        class="hover:text-theme-primary transition-colors">
+        Toko Online
+      </a>
+    </nav>
 
-      <!-- Center: Clean Horizontal Navigation Links (Desktop >= 1024px) -->
-      <nav aria-label="Main Navigation"
-        class="hidden lg:flex items-center gap-8 text-[13.5px] font-medium text-theme-secondary">
-        <button type="button" id="navAboutBtn"
-          class="py-1 border-b-2 border-transparent hover:border-blue-600 dark:hover:border-cyan-400 hover:text-blue-600 dark:hover:text-white transition-all">
-          About Us
-        </button>
-        <button type="button" id="navContactBtn"
-          class="py-1 border-b-2 border-transparent hover:border-blue-600 dark:hover:border-cyan-400 hover:text-blue-600 dark:hover:text-white transition-all">
-          Contact Us
-        </button>
-        <a href="#ecosystem-showcase"
-          class="py-1 border-b-2 border-transparent hover:border-blue-600 dark:hover:border-cyan-400 hover:text-blue-600 dark:hover:text-white transition-all">
-          Ecosystem
-        </a>
-        <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer"
-          class="py-1 border-b-2 border-transparent hover:border-blue-600 dark:hover:border-cyan-400 hover:text-blue-600 dark:hover:text-white transition-all inline-flex items-center gap-1.5">
-          <span>Toko Online</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-        </a>
-      </nav>
-
-      <!-- Right: Search Pill (⌘K) + Light/Dark Toggle + Google Auth + Mobile Drawer Button -->
-      <div class="flex items-center gap-2">
-        <!-- Search... Pill Button -->
-        <button type="button" id="openSearchModalBtn" aria-label="Search Ecosystem (Command K)"
-          class="flex items-center justify-between gap-2.5 sm:gap-5 h-9 px-2.5 sm:px-3.5 rounded-full theme-pill text-xs text-theme-secondary hover:text-theme-primary">
-          <span class="flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-            <span class="hidden md:inline">Search...</span>
-          </span>
-          <kbd
-            class="hidden sm:inline-block font-sans text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300 border border-slate-300/70 dark:border-white/[0.1]">
-            ⌘K
-          </kbd>
-        </button>
-
-        <!-- Sleek Sun/Moon Light & Dark Mode Toggle Button -->
-        <button type="button" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode"
-          title="Ganti Mode Terang / Gelap"
-          class="w-9 h-9 rounded-full theme-pill flex items-center justify-center text-theme-secondary hover:text-theme-primary shrink-0">
-          <svg id="themeSunIcon" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.66l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    <!-- Right: Search ⌘K + Theme Toggle + Google Sign-In + Mobile Menu -->
+    <div class="flex items-center gap-2">
+      <button type="button" id="openCmdPaletteBtn" aria-label="Buka Pencarian Cepat"
+        class="flex items-center justify-between gap-3 h-9 px-3 sm:px-3.5 sm:w-44 rounded-full theme-pill text-xs text-theme-muted hover:text-theme-primary">
+        <span class="flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
-          <svg id="themeMoonIcon" class="w-4 h-4 text-slate-700 hidden" fill="none" viewBox="0 0 24 24"
-            stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <span class="hidden sm:inline">Search...</span>
+        </span>
+        <kbd class="hidden sm:inline-block font-sans text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-500/20 text-theme-muted">
+          ⌘ K
+        </kbd>
+      </button>
+
+      <!-- Light / Dark Mode Toggle -->
+      <button type="button" id="themeToggleBtn" aria-label="Ganti Mode Terang atau Gelap" title="Ganti Mode Terang / Gelap"
+        class="w-9 h-9 rounded-full theme-pill flex items-center justify-center shrink-0">
+        <svg id="sunIcon" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.66l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg id="moonIcon" class="w-4 h-4 text-slate-700 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+      </button>
+
+      <!-- Compact Google Sign-In / Profile Pill -->
+      <button type="button" id="authTriggerBtn"
+        class="flex items-center gap-2 h-9 px-3 rounded-full theme-pill text-xs font-medium text-theme-primary whitespace-nowrap">
+        <span id="authGoogleIcon" class="flex items-center">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
           </svg>
-        </button>
+        </span>
+        <span id="authAvatarWrap" class="hidden w-5 h-5 rounded-full overflow-hidden bg-gradient-to-tr from-[#1432D6] to-[#10E3CE] items-center justify-center text-[10px] font-bold text-white shrink-0">
+          <img id="authAvatarImg" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
+          <span id="authAvatarInitial">H</span>
+        </span>
+        <span id="authBtnLabel" class="max-w-[96px] truncate">Sign in</span>
+      </button>
 
-        <!-- Sign in with Google Pill Button -->
-        <div class="relative">
-          <button type="button" id="googleSignInBtn"
-            class="flex items-center gap-2 h-9 px-3 sm:px-3.5 rounded-full theme-pill text-xs font-medium text-theme-primary whitespace-nowrap">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-              <path fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
-              <path fill="#FBBC05"
-                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
-              <path fill="#EA4335"
-                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
-            </svg>
-            <span class="hidden sm:inline">Sign in with Google</span>
-            <span class="sm:hidden">Sign in</span>
-          </button>
-
-          <!-- Signed-In User Pill -->
-          <button type="button" id="userProfilePillBtn"
-            class="hidden items-center gap-2 h-9 pl-1.5 pr-2.5 rounded-full theme-pill border-cyan-500/50 text-xs font-medium text-theme-primary">
-            <span
-              class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center text-[11px] font-bold text-white shrink-0">
-              <img id="userAvatarImg" src="" alt="Avatar" class="w-full h-full object-cover hidden" />
-              <span id="userAvatarInitial">H</span>
-            </span>
-            <span id="userDisplayNameShort" class="max-w-[90px] sm:max-w-[110px] truncate">User</span>
-            <svg class="w-3 h-3 text-theme-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-              stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-
-          <!-- Signed-In User Dropdown Menu -->
-          <div id="userDropdownMenu"
-            class="hidden absolute right-0 mt-2.5 w-72 rounded-2xl theme-surface border shadow-2xl p-4 z-50">
-            <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-white/10">
-              <div
-                class="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center font-unbounded text-sm font-bold text-white shrink-0">
-                <img id="dropdownAvatarImg" src="" alt="Profile" class="w-full h-full object-cover hidden" />
-                <span id="dropdownAvatarInitial">H</span>
-              </div>
-              <div class="min-w-0">
-                <p id="dropdownUserName" class="text-sm font-semibold text-theme-primary truncate">Google User</p>
-                <p id="dropdownUserEmail" class="text-xs text-theme-secondary truncate">user@gmail.com</p>
-              </div>
-            </div>
-
-            <div class="py-2.5 space-y-1 text-xs">
-              <button type="button" id="dropdownOpenWaitlistBtn"
-                class="w-full px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] flex items-center justify-between text-theme-primary transition-colors">
-                <span>Saved Waitlist (Nongkrong)</span>
-                <span id="dropdownWaitlistBadge"
-                  class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 font-semibold">0</span>
-              </button>
-              <button type="button" id="dropdownOpenRunnerBtn"
-                class="w-full px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] flex items-center justify-between text-theme-primary transition-colors">
-                <span>Ecosystem Runner Hi-Score</span>
-                <span id="dropdownRunnerBadge"
-                  class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-semibold">0</span>
-              </button>
-            </div>
-
-            <button type="button" id="googleSignOutBtn"
-              class="w-full mt-1 py-2 rounded-xl theme-pill hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300 text-xs font-medium">
-              Sign Out
-            </button>
-          </div>
-        </div>
-
-        <!-- Mobile Menu Toggle Button (< 1024px) -->
-        <button type="button" id="mobileMenuToggleBtn" aria-label="Toggle Menu" aria-expanded="false"
-          class="lg:hidden w-9 h-9 rounded-full theme-pill flex items-center justify-center text-theme-primary shrink-0">
-          <svg id="mobileMenuOpenIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="mobileMenuCloseIcon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-            stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Clean Mobile Navigation Drawer -->
-    <div id="mobileNavDrawer" class="hidden lg:hidden theme-surface border-b shadow-xl px-4 py-3.5">
-      <div class="max-w-lg mx-auto grid grid-cols-2 gap-2 text-xs font-medium">
-        <button type="button" id="mobileAboutBtn"
-          class="px-3.5 py-2.5 rounded-xl theme-pill text-left text-theme-primary flex items-center justify-between">
-          <span>About Us</span>
-          <span class="text-theme-secondary">&rsaquo;</span>
-        </button>
-        <button type="button" id="mobileContactBtn"
-          class="px-3.5 py-2.5 rounded-xl theme-pill text-left text-theme-primary flex items-center justify-between">
-          <span>Contact Us</span>
-          <span class="text-theme-secondary">&rsaquo;</span>
-        </button>
-        <a href="#ecosystem-showcase" id="mobileEcoLink"
-          class="px-3.5 py-2.5 rounded-xl theme-pill text-theme-primary flex items-center justify-between">
-          <span>Ecosystem</span>
-          <span class="text-theme-secondary">&darr;</span>
-        </a>
-        <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer"
-          class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#1533D6] to-[#10E3CE] text-white font-semibold flex items-center justify-between">
-          <span>Toko Online</span>
-          <span>&nearr;</span>
-        </a>
-      </div>
+      <!-- Mobile Hamburger -->
+      <button type="button" id="mobileMenuBtn" aria-label="Menu Mobile" aria-expanded="false"
+        class="md:hidden w-9 h-9 rounded-full theme-pill flex items-center justify-center shrink-0">
+        <svg id="mobileMenuIconOpen" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="mobileMenuIconClose" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <!-- 2. CENTERED HERO BRAND SECTION -->
-  <main id="top" class="relative z-10 flex-1 flex flex-col">
-    <section class="hero-ambient-bg py-12 sm:py-16 px-6 flex flex-col items-center justify-center text-center">
-      <!-- Centered Precision-Reconstructed Squircle Logo (96px x 96px) -->
-      <div class="hero-squircle-glow mb-5">
-        <svg width="96" height="96" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
-          class="w-[88px] h-[88px] sm:w-[96px] sm:h-[96px] block">
-          <path
-            d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z"
-            fill="url(#hansSquircleGrad)" />
-          <path
-            d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z"
-            fill="url(#hansGlyphGrad)" />
-          <path
-            d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z"
-            fill="url(#hansSlashGrad)" />
-          <path
-            d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z"
-            fill="url(#hansPlayGrad)" />
-        </svg>
-      </div>
+  <!-- Mobile Slide-Down Drawer -->
+  <div id="mobileDrawer" class="hidden md:hidden px-4 pb-3 relative z-30">
+    <div class="theme-surface rounded-2xl p-3 grid grid-cols-2 gap-2 text-xs font-medium">
+      <button type="button" id="mobAboutBtn" class="px-3.5 py-2.5 rounded-xl theme-pill text-left">About Us</button>
+      <button type="button" id="mobContactBtn" class="px-3.5 py-2.5 rounded-xl theme-pill text-left">Contact Us</button>
+      <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer"
+        class="px-3.5 py-2.5 rounded-xl theme-pill flex items-center justify-between">
+        <span>Karir</span><span class="text-emerald-400">&nearr;</span>
+      </a>
+      <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer"
+        class="px-3.5 py-2.5 rounded-xl theme-pill flex items-center justify-between">
+        <span>Toko Online</span><span class="text-violet-400">&nearr;</span>
+      </a>
+    </div>
+  </div>
 
-      <!-- Main Heading -->
-      <h1 class="font-unbounded font-extrabold uppercase tracking-[0.04em] text-theme-primary leading-tight"
-        style="font-size: clamp(1.55rem, 3vw, 2.35rem);">
-        HAN'S CORP
-      </h1>
+  <!-- =========================================================================
+       2. COMPACT CENTERED HERO (ZENIUS WORDMARK BLOCK)
+       ========================================================================= -->
+  <section id="top" class="w-full px-5 pt-4 pb-7 flex flex-col items-center justify-center text-center">
+    <svg width="54" height="54" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
+      class="w-[54px] h-[54px] mb-3 hero-logo-glow">
+      <path d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z" fill="url(#hansSquircleGrad)" />
+      <path d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z" fill="url(#hansGlyphGrad)" />
+      <path d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z" fill="url(#hansSlashGrad)" />
+      <path d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z" fill="url(#hansPlayGrad)" />
+    </svg>
 
-      <!-- Subheading -->
-      <p class="mt-2.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.25em] text-theme-secondary">
-        CONSULTING &amp; ECOSYSTEM
-      </p>
-    </section>
+    <h1 class="font-unbounded font-bold uppercase text-theme-primary leading-none tracking-[0.06em]"
+      style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">
+      HAN'S CORP
+    </h1>
+    <p class="mt-2.5 text-[11px] sm:text-[11.5px] font-medium uppercase tracking-[0.34em] text-theme-muted">
+      CONSULTING &amp; ECOSYSTEM
+    </p>
+  </section>
 
-    <!-- 3. 7-COLUMN FULL-WIDTH VERTICAL ECOSYSTEM SHOWCASE PANELS -->
-    <section id="ecosystem-showcase" aria-label="Han's Corp Ecosystem Pillars" class="w-full">
-      <div class="ecosystem-strip">
-
-        <!-- COLUMN 1: TOCO STORE -->
-        <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer"
-          class="eco-panel group" aria-label="TOCO STORE - toco.id/hans-agent-ai">
-          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/3b0764/e9d5ff?text=TOCO+STORE';"
-            alt="Toco Online Store" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(17, 7, 36, 0.25) 0%, rgba(59, 7, 100, 0.64) 52%, rgba(88, 28, 135, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot" aria-hidden="true"></div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-sm xl:text-[15.5px] tracking-wide uppercase text-white">
-                  TOCO STORE
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-purple-200/90 font-medium">
-                  toco.id/hans-agent-ai
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-purple-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- COLUMN 2: PRUDENTIAL -->
-        <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
-          class="eco-panel group" aria-label="PRUDENTIAL - Life Assurance">
-          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/7f1d1d/fecaca?text=PRUDENTIAL';"
-            alt="Prudential Life Assurance" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(35, 10, 12, 0.22) 0%, rgba(127, 29, 29, 0.64) 52%, rgba(153, 27, 27, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot" aria-hidden="true"></div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-sm xl:text-[15.5px] tracking-wide uppercase text-white">
-                  PRUDENTIAL
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-rose-200/90 font-medium">
-                  Life Assurance
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-rose-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- COLUMN 3: BRIGHTON -->
-        <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
-          class="eco-panel group" aria-label="BRIGHTON - Real Estate">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/1e3a8a/bfdbfe?text=BRIGHTON';"
-            alt="Brighton Real Estate" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(12, 24, 56, 0.22) 0%, rgba(23, 37, 84, 0.64) 52%, rgba(30, 58, 138, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot" aria-hidden="true"></div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-sm xl:text-[15.5px] tracking-wide uppercase text-white">
-                  BRIGHTON
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-blue-200/90 font-medium">
-                  Real Estate
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-blue-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- COLUMN 4: GENERATION ACADEMY -->
-        <a href="https://getwestra.com/studio/generationacademy" target="_blank" rel="noopener noreferrer"
-          class="eco-panel group" aria-label="GENERATION ACADEMY - Edu Generasi">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/312e81/c7d2fe?text=GENERATION+ACADEMY';"
-            alt="Generation Academy" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(18, 17, 54, 0.22) 0%, rgba(30, 27, 75, 0.65) 52%, rgba(49, 46, 129, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot" aria-hidden="true"></div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-xs xl:text-[14px] tracking-wide uppercase text-white">
-                  GENERATION<br />ACADEMY
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-indigo-200/90 font-medium">
-                  Edu Generasi
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-indigo-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- COLUMN 5: TANUR MUTHMAINNAH -->
-        <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer" class="eco-panel group"
-          aria-label="TANUR MUTHMAINNAH - Umroh & Haji">
-          <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/064e3b/a7f3d0?text=TANUR+MUTHMAINNAH';"
-            alt="Tanur Muthmainnah Umroh dan Haji" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(5, 32, 24, 0.20) 0%, rgba(6, 78, 59, 0.64) 52%, rgba(6, 78, 59, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot" aria-hidden="true"></div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-xs xl:text-[14px] tracking-wide uppercase text-white">
-                  TANUR<br />MUTHMAINNAH
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-emerald-200/90 font-medium">
-                  Umroh &amp; Haji
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-emerald-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- COLUMN 6: EXA.ID -->
-        <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer"
-          class="eco-panel group" aria-label="EXA.ID - SIM EXA.ID">
-          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/115e59/99f6e4?text=EXA.ID';"
-            alt="EXA.ID Digital System" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(8, 36, 38, 0.22) 0%, rgba(19, 78, 74, 0.65) 52%, rgba(17, 94, 89, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot" aria-hidden="true"></div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-sm xl:text-[15.5px] tracking-wide uppercase text-white">
-                  EXA.ID
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-teal-200/90 font-medium">
-                  SIM EXA.ID
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-teal-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </a>
-
-        <!-- COLUMN 7: NONGKRONG ACADEMY (COMING SOON -> OPENS PRIORITY WAITLIST MODAL) -->
-        <button type="button" id="nongkrongPanelBtn" class="eco-panel group focus:outline-none"
-          aria-label="NONGKRONG ACADEMY - Coming Soon Priority Waitlist">
-          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80"
-            onerror="this.onerror=null;this.src='https://placehold.co/600x900/78350f/fde68a?text=NONGKRONG+ACADEMY';"
-            alt="Nongkrong Academy Community Hub" class="eco-panel-bg" />
-          <div class="eco-panel-overlay"
-            style="background: linear-gradient(180deg, rgba(40, 22, 6, 0.22) 0%, rgba(120, 53, 15, 0.65) 52%, rgba(146, 64, 14, 0.95) 100%);">
-          </div>
-          <div class="eco-panel-content">
-            <div class="eco-panel-mobile-info sm:contents">
-              <div class="eco-badge-slot">
-                <span
-                  class="inline-block font-unbounded text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#111827] shadow-md">
-                  COMING SOON
-                </span>
-              </div>
-              <div class="eco-title-slot">
-                <h2 class="font-unbounded font-bold text-xs xl:text-[14px] tracking-wide uppercase text-white">
-                  NONGKRONG<br />ACADEMY
-                </h2>
-              </div>
-              <div class="eco-subtitle-slot">
-                <p class="text-xs text-amber-200/90 font-medium">
-                  Community Hub
-                </p>
-              </div>
-            </div>
-            <span class="learn-more-pill">
-              <span class="text-amber-200">&rsaquo;</span>
-              <span>Learn more</span>
-            </span>
-          </div>
-        </button>
-
-      </div>
-    </section>
+  <!-- =========================================================================
+       3. FULL-WIDTH VERTICAL ECOSYSTEM PANELS (8 UNITS, HOVER-REVEAL)
+       ========================================================================= -->
+  <main id="ecosystemStrip" class="zenius-strip" aria-label="Ekosistem Han's Corp">
+    <!-- Rendered dynamically from ECOSYSTEM_UNITS -->
   </main>
 
-  <!-- 4. MINIMALIST FOOTER -->
-  <footer class="relative z-10 w-full py-6 px-4 text-center text-xs text-theme-secondary">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2">
-      <span>Copyright &copy; Han's Corp, 2026.</span>
-      <button type="button" id="openRunnerFooterBtn"
-        class="text-theme-secondary hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">
-        &bull; Mini Game
-      </button>
-    </div>
+  <!-- Subtle bottom-left domain preview chip on desktop hover -->
+  <div id="domainPreviewChip" class="domain-preview-chip" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       4. MINIMAL ZENIUS-STYLE FOOTER
+       ========================================================================= -->
+  <footer class="w-full py-5 px-6 text-center text-xs text-theme-muted">
+    <span>Copyright &copy; Han's Corp, 2026.</span>
+    <span class="mx-2 opacity-40">&middot;</span>
+    <button type="button" id="footerGameBtn" class="hover:text-theme-primary transition-colors">
+      Mini Game
+    </button>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: SMART AI SEARCH & COMMAND PALETTE (⌘K)                       -->
-  <!-- ===================================================================== -->
-  <div id="searchModal"
-    class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="w-full max-w-xl rounded-2xl theme-surface border shadow-2xl overflow-hidden">
-      <div class="flex items-center px-4 h-14 border-b border-slate-200 dark:border-white/10">
-        <svg class="w-5 h-5 text-blue-600 dark:text-cyan-400 mr-3 shrink-0" fill="none" viewBox="0 0 24 24"
-          stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round"
-            d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-xs px-4 py-3 rounded-xl theme-surface text-xs text-theme-primary shadow-xl"></div>
+
+  <!-- =========================================================================
+       MODAL 1: COMMAND PALETTE (⌘K / CTRL+K)
+       ========================================================================= -->
+  <div id="cmdPaletteModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-xl theme-surface rounded-2xl overflow-hidden">
+      <div class="flex items-center px-4 h-14 border-b border-slate-500/20">
+        <svg class="w-5 h-5 text-cyan-500 mr-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
-        <input id="commandSearchInput" type="text" autocomplete="off"
-          placeholder="Cari layanan: toko online, asuransi, properti, bimbel, umroh, IT..."
-          class="w-full bg-transparent text-sm text-theme-primary placeholder-slate-400 focus:outline-none" />
-        <button type="button" id="closeSearchModalBtn"
-          class="ml-2 px-2 py-1 rounded text-[11px] font-medium text-theme-secondary hover:text-theme-primary theme-pill">
+        <input id="cmdPaletteInput" type="text" autocomplete="off"
+          placeholder="Cari layanan, karir, toko, atau aksi cepat (↑↓ Enter)..."
+          class="w-full bg-transparent text-sm text-theme-primary placeholder:text-slate-400 focus:outline-none" />
+        <button type="button" id="closeCmdPaletteBtn" class="ml-2 px-2 py-1 rounded text-[11px] theme-pill text-theme-muted">
           ESC
         </button>
       </div>
-
-      <div
-        class="px-4 py-2 bg-slate-50 dark:bg-white/[0.02] border-b border-slate-200 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-theme-secondary">
-        <span>Smart Ecosystem Router</span>
-        <span class="font-unbounded text-[9px] text-blue-600 dark:text-cyan-400">7 DESTINATIONS</span>
+      <ul id="cmdPaletteList" class="max-h-80 overflow-y-auto divide-y divide-slate-500/15"></ul>
+      <div class="px-4 py-2.5 text-[11px] text-theme-muted flex items-center justify-between border-t border-slate-500/20">
+        <span>Navigasi: &uarr; &darr; &bull; Pilih: Enter</span>
+        <span class="font-unbounded text-[9px] text-cyan-500">HAN'S CORP</span>
       </div>
-
-      <ul id="commandSearchResults" class="max-h-80 overflow-y-auto divide-y divide-slate-200 dark:divide-white/[0.06]">
-        <!-- Rendered dynamically by JS -->
-      </ul>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: GOOGLE SIGN-IN QUICK ACCOUNT PICKER (FALLBACK / DEMO AUTH)   -->
-  <!-- ===================================================================== -->
-  <div id="googleLoginModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="w-full max-w-sm rounded-2xl theme-surface border p-6 shadow-2xl relative">
-      <button type="button" id="closeGoogleLoginModalBtn" aria-label="Close"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-theme-secondary hover:text-theme-primary hover:bg-slate-100 dark:hover:bg-white/10">
+  <!-- =========================================================================
+       MODAL 2: PRIORITY WAITLIST (NONGKRONG ACADEMY)
+       ========================================================================= -->
+  <div id="waitlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md theme-surface rounded-2xl p-6 relative">
+      <button type="button" id="closeWaitlistBtn" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full theme-pill flex items-center justify-center text-theme-muted hover:text-theme-primary">
         &times;
       </button>
 
-      <div class="flex items-center gap-2.5 mb-4">
-        <svg class="w-5 h-5" viewBox="0 0 24 24">
-          <path fill="#4285F4"
-            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-          <path fill="#34A853"
-            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
-          <path fill="#FBBC05"
-            d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
-          <path fill="#EA4335"
-            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
-        </svg>
-        <h3 class="font-unbounded text-sm font-bold text-theme-primary">Sign in with Google</h3>
-      </div>
-
-      <p class="text-xs text-theme-secondary mb-4 leading-relaxed">
-        Masuk untuk menyinkronkan profil Anda secara otomatis ke pendaftaran Priority Waitlist dan konsultasi ekosistem.
+      <span class="inline-block font-unbounded text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 mb-2">
+        COMING SOON &bull; PRIORITY WAITLIST
+      </span>
+      <h3 class="font-unbounded text-lg font-bold text-theme-primary">Nongkrong Academy</h3>
+      <p class="text-xs text-theme-muted mt-1 mb-5 leading-relaxed">
+        Platform komunitas &amp; skill digital ini masih dibuatkan. Daftarkan diri Anda untuk mendapatkan akses prioritas gelombang pertama.
       </p>
 
-      <form id="quickGoogleSignInForm" class="space-y-3">
+      <form id="waitlistForm" class="space-y-3.5">
         <div>
-          <label for="googleMockName" class="block text-xs font-medium text-theme-secondary mb-1">Nama Akun
-            Google</label>
-          <input id="googleMockName" type="text" required placeholder="Contoh: Raihan Pratama"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-blue-500" />
+          <label for="wlName" class="block text-xs font-medium text-theme-muted mb-1">Nama Lengkap</label>
+          <input id="wlName" type="text" required placeholder="Nama Anda" class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input" />
         </div>
         <div>
-          <label for="googleMockEmail" class="block text-xs font-medium text-theme-secondary mb-1">Alamat Email
-            Gmail</label>
-          <input id="googleMockEmail" type="email" required placeholder="raihan@gmail.com"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-blue-500" />
+          <label for="wlEmail" class="block text-xs font-medium text-theme-muted mb-1">Email Aktif</label>
+          <input id="wlEmail" type="email" required placeholder="nama@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input" />
+        </div>
+        <div>
+          <label for="wlWhatsapp" class="block text-xs font-medium text-theme-muted mb-1">Nomor WhatsApp</label>
+          <input id="wlWhatsapp" type="tel" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input" />
+        </div>
+        <div>
+          <label for="wlTrack" class="block text-xs font-medium text-theme-muted mb-1">Minat Jalur</label>
+          <select id="wlTrack" class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input">
+            <option value="Pengusaha & Bisnis">Pengusaha &amp; Bisnis</option>
+            <option value="Konten Kreator">Konten Kreator</option>
+            <option value="Properti Developer">Properti Developer</option>
+            <option value="Cyber Security">Cyber Security</option>
+          </select>
         </div>
         <button type="submit"
-          class="w-full mt-1 py-2.5 rounded-xl bg-gradient-to-r from-[#1533D6] to-[#10E3CE] font-unbounded text-xs font-bold text-white hover:opacity-95 transition-opacity">
-          Lanjutkan dengan Google
+          class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 font-unbounded text-xs font-bold text-slate-950 transition-colors">
+          Gabung Priority Waitlist
         </button>
       </form>
+
+      <div id="waitlistSuccess" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs text-theme-primary leading-relaxed">
+          Pendaftaran <strong>Nongkrong Academy</strong> berhasil disimpan! Kami akan menghubungi Anda saat akses perdana dibuka.
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <a id="waitlistWaBtn" href="https://wa.me/6285729637865" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 font-unbounded text-[11px] font-bold text-slate-950">
+            Konfirmasi WA &nearr;
+          </a>
+          <button type="button" id="waitlistDoneBtn" class="px-4 py-2 rounded-xl theme-pill text-xs font-semibold">
+            Selesai
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: ABOUT US MODAL                                               -->
-  <!-- ===================================================================== -->
-  <div id="aboutModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-2xl theme-surface border p-6 sm:p-7 shadow-2xl relative">
-      <button type="button" id="closeAboutModalBtn" aria-label="Close"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-theme-secondary hover:text-theme-primary hover:bg-slate-100 dark:hover:bg-white/10">
+  <!-- =========================================================================
+       MODAL 3: ABOUT US MODAL (WITH 42x42 SQUIRCLE LOGO & 8 OFFICIAL LINKS)
+       ========================================================================= -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg theme-surface rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeAboutBtn" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full theme-pill flex items-center justify-center text-theme-muted hover:text-theme-primary">
         &times;
       </button>
 
       <div class="flex items-center gap-3.5 mb-4">
-        <svg width="42" height="42" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"
-          class="w-[42px] h-[42px] shrink-0">
-          <path
-            d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z"
-            fill="url(#hansSquircleGrad)" />
-          <path
-            d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z"
-            fill="url(#hansGlyphGrad)" />
-          <path
-            d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z"
-            fill="url(#hansSlashGrad)" />
-          <path
-            d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z"
-            fill="url(#hansPlayGrad)" />
+        <svg width="42" height="42" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[42px] h-[42px] shrink-0">
+          <path d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z" fill="url(#hansSquircleGrad)" />
+          <path d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z" fill="url(#hansGlyphGrad)" />
+          <path d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z" fill="url(#hansSlashGrad)" />
+          <path d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z" fill="url(#hansPlayGrad)" />
         </svg>
         <div>
           <h3 class="font-unbounded text-base font-bold text-theme-primary">HAN'S CORP</h3>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400">Consulting &amp; Ecosystem
-          </p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-cyan-500">Consulting &amp; Ecosystem</p>
         </div>
       </div>
 
-      <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed mb-4">
-        <strong class="text-theme-primary">Han's Corp</strong> adalah gerbang terpadu yang menghubungkan Anda ke 7 pilar
-        solusi profesional—mulai dari e-commerce resmi, proteksi keuangan, properti, bimbingan belajar, perjalanan
-        ibadah, sistem digital sekolah/IT, hingga komunitas kreator &amp; wirausaha.
+      <p class="text-xs sm:text-sm text-theme-muted leading-relaxed mb-5">
+        <strong class="text-theme-primary">Han's Corp</strong> mengintegrasikan layanan konsultasi dan ekosistem multi-sektor di bidang Ritel Digital, Proteksi Keuangan, Properti, Pendidikan, Perjalanan Ibadah, Solusi IT, Karir, serta Komunitas Kewirausahaan.
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-5">
-        <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer"
-          class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
-          <span>1. Toco Online Store</span><span class="text-purple-500 dark:text-purple-400">&nearr;</span>
+        <a href="https://toco.id/id/store/hans-agent-ai" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>1. Toco Store</span><span class="text-violet-400">&nearr;</span>
         </a>
-        <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer"
-          class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
-          <span>2. Prudential Life</span><span class="text-rose-500 dark:text-rose-400">&nearr;</span>
+        <a href="https://polisku.prudential.co.id/kalkulator/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>2. Prudential</span><span class="text-rose-400">&nearr;</span>
         </a>
-        <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer"
-          class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
-          <span>3. Brighton Real Estate</span><span class="text-blue-500 dark:text-blue-400">&nearr;</span>
+        <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>3. Brighton Real Estate</span><span class="text-blue-400">&nearr;</span>
         </a>
-        <a href="https://getwestra.com/studio/generationacademy" target="_blank" rel="noopener noreferrer"
-          class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
-          <span>4. Generation Academy</span><span class="text-indigo-500 dark:text-indigo-400">&nearr;</span>
+        <a href="https://getwestra.com/studio/generationacademy" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>4. Generation Academy</span><span class="text-indigo-400">&nearr;</span>
         </a>
-        <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer"
-          class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
-          <span>5. Tanur Muthmainnah</span><span class="text-emerald-500 dark:text-emerald-400">&nearr;</span>
+        <a href="https://www.tanurmuthmainnah.com/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>5. Tanur Muthmainnah</span><span class="text-emerald-400">&nearr;</span>
         </a>
-        <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer"
-          class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
-          <span>6. EXA.ID (SIM)</span><span class="text-teal-500 dark:text-teal-400">&nearr;</span>
+        <a href="https://raihancahtra26.github.io/simexaid/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>6. EXA.ID (SIM)</span><span class="text-cyan-400">&nearr;</span>
         </a>
+        <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl theme-pill flex items-center justify-between">
+          <span>7. Karir (Indokerja)</span><span class="text-emerald-400">&nearr;</span>
+        </a>
+        <button type="button" id="aboutToWaitlistBtn" class="p-2.5 rounded-xl theme-pill flex items-center justify-between text-left">
+          <span>8. Nongkrong Academy</span><span class="text-amber-400">Waitlist</span>
+        </button>
       </div>
 
-      <div class="flex items-center justify-end gap-2.5">
+      <div class="flex justify-end">
         <button type="button" id="aboutToContactBtn"
-          class="px-4 py-2 rounded-full bg-gradient-to-r from-[#1533D6] to-[#10E3CE] font-unbounded text-xs font-bold text-white">
-          Konsultasi Sekarang
+          class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1432D6] to-[#10E3CE] font-unbounded text-xs font-bold text-white">
+          Contact Us
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: CONTACT US / DIRECT WHATSAPP ROUTING MODAL                   -->
-  <!-- ===================================================================== -->
-  <div id="contactModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl theme-surface border p-6 sm:p-7 shadow-2xl relative">
-      <button type="button" id="closeContactModalBtn" aria-label="Close"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-theme-secondary hover:text-theme-primary hover:bg-slate-100 dark:hover:bg-white/10">
+  <!-- =========================================================================
+       MODAL 4: CONTACT US MODAL (WHATSAPP ROUTER)
+       ========================================================================= -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md theme-surface rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" id="closeContactBtn" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full theme-pill flex items-center justify-center text-theme-muted hover:text-theme-primary">
         &times;
       </button>
 
-      <span
-        class="inline-block font-unbounded text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 mb-2">
+      <span class="inline-block font-unbounded text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 mb-2">
         DIRECT CONSULTATION
       </span>
-      <h3 class="font-unbounded text-lg font-bold text-theme-primary mb-1">Contact Us</h3>
-      <p class="text-xs text-theme-secondary mb-5">
-        Terhubung langsung dengan Kak Raihan via WhatsApp untuk diarahkan ke rumah layanan yang tepat.
+      <h3 class="font-unbounded text-lg font-bold text-theme-primary">Contact Han's Corp</h3>
+      <p class="text-xs text-theme-muted mt-1 mb-4">
+        Pilih topik layanan dan kirim pesan Anda langsung ke WhatsApp resmi kami.
       </p>
 
-      <form id="contactWaForm" class="space-y-3.5">
-        <div>
-          <label for="contactNameInput" class="block text-xs font-medium text-theme-secondary mb-1">Nama Anda</label>
-          <input id="contactNameInput" type="text" required placeholder="Masukkan nama Anda"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-blue-500" />
+      <form id="contactForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ctName" class="block text-xs font-medium text-theme-muted mb-1">Nama</label>
+            <input id="ctName" type="text" required placeholder="Nama Anda" class="w-full px-3.5 py-2 rounded-xl text-sm theme-input" />
+          </div>
+          <div>
+            <label for="ctEmail" class="block text-xs font-medium text-theme-muted mb-1">Email</label>
+            <input id="ctEmail" type="email" placeholder="nama@gmail.com" class="w-full px-3.5 py-2 rounded-xl text-sm theme-input" />
+          </div>
         </div>
-
         <div>
-          <label for="contactPillarSelect" class="block text-xs font-medium text-theme-secondary mb-1">Pilar Layanan
-            yang Diminati</label>
-          <select id="contactPillarSelect"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-blue-500">
-            <option value="Toco Online Store">Toco Online Store</option>
-            <option value="Prudential Life Assurance">Prudential Life Assurance</option>
-            <option value="Brighton Real Estate">Brighton Real Estate</option>
+          <label for="ctTopic" class="block text-xs font-medium text-theme-muted mb-1">Unit Layanan</label>
+          <select id="ctTopic" class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input">
+            <option value="Toco Store">Toco Store</option>
+            <option value="Prudential">Prudential Life Assurance</option>
+            <option value="Brighton">Brighton Real Estate</option>
             <option value="Generation Academy">Generation Academy</option>
-            <option value="Tanur Muthmainnah (Umroh & Haji)">Tanur Muthmainnah (Umroh &amp; Haji)</option>
-            <option value="EXA.ID (Sistem Digital & IT)">EXA.ID (Sistem Digital &amp; IT)</option>
+            <option value="Tanur Muthmainnah">Tanur Muthmainnah</option>
+            <option value="EXA.ID">EXA.ID</option>
+            <option value="Karir & Rekrutmen">Karir (Indokerja)</option>
             <option value="Nongkrong Academy">Nongkrong Academy</option>
           </select>
         </div>
-
         <div>
-          <label for="contactInquiryInput" class="block text-xs font-medium text-theme-secondary mb-1">Pesan / Kebutuhan
-            Singkat</label>
-          <textarea id="contactInquiryInput" rows="3" required
-            placeholder="Tuliskan pertanyaan atau kebutuhan konsultasi Anda..."
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-blue-500"></textarea>
+          <label for="ctMessage" class="block text-xs font-medium text-theme-muted mb-1">Pesan</label>
+          <textarea id="ctMessage" rows="3" required placeholder="Tuliskan kebutuhan konsultasi Anda..." class="w-full px-3.5 py-2 rounded-xl text-sm theme-input"></textarea>
         </div>
-
+        <div>
+          <label for="ctVipCode" class="block text-xs font-medium text-theme-muted mb-1">Kode VIP (Opsional — dari Mini Game)</label>
+          <input id="ctVipCode" type="text" placeholder="HANCORP2026" class="w-full px-3.5 py-2 rounded-xl text-sm theme-input uppercase" />
+        </div>
         <button type="submit"
           class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 font-unbounded text-xs font-bold text-slate-950 transition-colors">
           Kirim via WhatsApp &nearr;
@@ -1230,127 +822,117 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 5: NONGKRONG ACADEMY PRIORITY WAITLIST MODAL                    -->
-  <!-- ===================================================================== -->
-  <div id="waitlistModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl theme-surface border p-6 sm:p-7 shadow-2xl relative">
-      <button type="button" id="closeWaitlistModalBtn" aria-label="Close"
-        class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-theme-secondary hover:text-theme-primary hover:bg-slate-100 dark:hover:bg-white/10">
+  <!-- =========================================================================
+       MODAL 5: GOOGLE SIGN-IN / ACCOUNT MODAL (FIREBASE + ONE-CLICK PREVIEW)
+       ========================================================================= -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-sm theme-surface rounded-2xl p-6 relative">
+      <button type="button" id="closeAccountBtn" aria-label="Tutup"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full theme-pill flex items-center justify-center text-theme-muted hover:text-theme-primary">
         &times;
       </button>
 
-      <span
-        class="inline-block font-unbounded text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F59E0B] text-[#111827] mb-2">
-        COMING SOON &bull; PRIORITY WAITLIST
-      </span>
-      <h3 class="font-unbounded text-lg font-bold text-theme-primary mb-1">Nongkrong Academy</h3>
-      <p class="text-xs text-theme-secondary mb-5">
-        Platform komunitas &amp; ruang belajar kolaboratif ini sedang dalam tahap pengembangan. Daftarkan diri Anda
-        untuk akses batch perdana.
-      </p>
-
-      <form id="waitlistForm" class="space-y-3.5">
-        <div>
-          <label for="wlNameInput" class="block text-xs font-medium text-theme-secondary mb-1">Nama Lengkap</label>
-          <input id="wlNameInput" type="text" required placeholder="Masukkan nama lengkap"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-amber-500" />
+      <div id="accountSignedOutView">
+        <div class="flex items-center gap-2.5 mb-3">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <h3 class="font-unbounded text-sm font-bold text-theme-primary">Sign in with Google</h3>
         </div>
+        <p class="text-xs text-theme-muted mb-4 leading-relaxed">
+          Masuk untuk menyinkronkan profil Anda ke Waitlist, formulir Kontak, dan skor Mini Game.
+        </p>
 
-        <div>
-          <label for="wlEmailInput" class="block text-xs font-medium text-theme-secondary mb-1">Email Aktif</label>
-          <input id="wlEmailInput" type="email" required placeholder="nama@gmail.com"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-amber-500" />
-        </div>
-
-        <div>
-          <label for="wlWhatsappInput" class="block text-xs font-medium text-theme-secondary mb-1">Nomor
-            WhatsApp</label>
-          <input id="wlWhatsappInput" type="tel" required placeholder="08xxxxxxxxxx"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-amber-500" />
-        </div>
-
-        <div>
-          <label for="wlTrackSelect" class="block text-xs font-medium text-theme-secondary mb-1">Pilih Minat
-            Track</label>
-          <select id="wlTrackSelect"
-            class="w-full px-3.5 py-2.5 rounded-xl text-sm theme-input focus:outline-none focus:border-amber-500">
-            <option value="Pengusaha">Pengusaha</option>
-            <option value="Konten Kreator">Konten Kreator</option>
-            <option value="Properti Developer">Properti Developer</option>
-            <option value="Cyber Security">Cyber Security</option>
-          </select>
-        </div>
-
-        <button type="submit"
-          class="w-full py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-400 font-unbounded text-xs font-bold text-[#111827] transition-colors">
-          Gabung Priority Waitlist
+        <button type="button" id="firebaseGoogleBtn"
+          class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1432D6] to-[#10E3CE] font-unbounded text-xs font-bold text-white mb-2.5 hover:opacity-95 transition-opacity">
+          Masuk dengan Google
         </button>
-      </form>
 
-      <div id="waitlistSuccessBox" class="hidden space-y-4">
-        <div
-          class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs text-amber-900 dark:text-amber-100 leading-relaxed">
-          Pendaftaran Priority Waitlist <strong>Nongkrong Academy</strong> berhasil disimpan! Anda akan mendapat kabar
-          pertama saat gelombang perdana dibuka.
+        <button type="button" id="quickPreviewGoogleBtn"
+          class="w-full py-2.5 px-4 rounded-xl theme-pill text-xs font-semibold text-theme-primary">
+          One-Click Demo Account
+        </button>
+      </div>
+
+      <div id="accountSignedInView" class="hidden">
+        <div class="flex items-center gap-3 pb-4 border-b border-slate-500/20">
+          <div class="w-11 h-11 rounded-full overflow-hidden bg-gradient-to-tr from-[#1432D6] to-[#10E3CE] flex items-center justify-center font-unbounded font-bold text-white shrink-0">
+            <img id="modalAvatarImg" src="" alt="Profile" class="w-full h-full object-cover hidden" />
+            <span id="modalAvatarInitial">H</span>
+          </div>
+          <div class="min-w-0">
+            <p id="modalUserName" class="text-sm font-bold text-theme-primary truncate">User</p>
+            <p id="modalUserEmail" class="text-xs text-theme-muted truncate">user@gmail.com</p>
+          </div>
         </div>
-        <div class="flex items-center justify-end gap-2.5">
-          <a id="waitlistWaLink" href="https://wa.me/6285729637865" target="_blank" rel="noopener noreferrer"
-            class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 font-unbounded text-[11px] font-bold text-slate-950">
-            Konfirmasi via WA &nearr;
-          </a>
-          <button type="button" id="waitlistDoneCloseBtn" class="px-4 py-2 rounded-xl theme-pill text-xs font-medium">
-            Selesai
+
+        <div class="grid grid-cols-2 gap-2.5 my-4 text-center">
+          <div class="p-3 rounded-xl theme-pill">
+            <p class="text-[10px] uppercase tracking-wider text-theme-muted">Waitlist</p>
+            <p id="modalWaitlistCount" class="font-unbounded text-lg font-bold text-amber-500 mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl theme-pill">
+            <p class="text-[10px] uppercase tracking-wider text-theme-muted">Best Runner</p>
+            <p id="modalRunnerBest" class="font-unbounded text-lg font-bold text-cyan-500 mt-0.5">0</p>
+          </div>
+        </div>
+
+        <button type="button" id="signOutBtn"
+          class="w-full py-2.5 rounded-xl theme-pill hover:bg-rose-500/15 hover:text-rose-500 text-xs font-semibold">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 6: OPTIONAL MINI-GAME MODAL ("HAN'S CORP RUNNER")
+       ========================================================================= -->
+  <div id="runnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg theme-surface rounded-2xl p-5 sm:p-6 relative">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span class="font-unbounded text-[9px] font-bold tracking-wider text-cyan-500">MINI GAME</span>
+          <h3 class="font-unbounded text-base font-bold text-theme-primary">Han's Corp Runner</h3>
+        </div>
+        <button type="button" id="closeRunnerBtn" aria-label="Tutup Game"
+          class="w-8 h-8 rounded-full theme-pill flex items-center justify-center text-theme-muted hover:text-theme-primary">
+          &times;
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-theme-muted mb-2.5">
+        <span>Tekan <strong>Spasi</strong> atau <strong>Ketuk</strong> untuk melompat</span>
+        <div class="font-unbounded text-[11px]">
+          <span>SKOR: <strong id="runnerScoreText" class="text-theme-primary">0</strong></span>
+          <span class="ml-3">HI: <strong id="runnerBestText" class="text-cyan-500">0</strong></span>
+        </div>
+      </div>
+
+      <div id="runnerCanvasBox" class="w-full h-44 rounded-xl border border-slate-500/20 bg-slate-100 dark:bg-[#07090D] overflow-hidden relative cursor-pointer select-none">
+        <canvas id="runnerCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span id="runnerStatusText" class="text-xs text-theme-muted">Capai 150 poin untuk kode VIP HANCORP2026!</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="applyVipCodeBtn"
+            class="hidden px-3.5 py-2 rounded-full bg-emerald-500 text-slate-950 font-unbounded text-[10px] font-bold">
+            Pakai Kode VIP
+          </button>
+          <button type="button" id="startRunnerBtn"
+            class="px-5 py-2 rounded-full bg-gradient-to-r from-[#1432D6] to-[#10E3CE] font-unbounded text-xs font-bold text-white">
+            Mulai
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 6: HAN'S CORP RUNNER MINI-GAME MODAL                            -->
-  <!-- ===================================================================== -->
-  <div id="runnerModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-2xl theme-surface border p-5 sm:p-6 shadow-2xl relative">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <span
-            class="font-unbounded text-[9px] font-semibold tracking-wider text-blue-600 dark:text-cyan-400">ECOSYSTEM
-            ARCADE</span>
-          <h3 class="font-unbounded text-base font-bold text-theme-primary">Han's Corp Runner</h3>
-        </div>
-        <button type="button" id="closeRunnerModalBtn" aria-label="Close Game"
-          class="w-8 h-8 rounded-full flex items-center justify-center text-theme-secondary hover:text-theme-primary hover:bg-slate-100 dark:hover:bg-white/10">
-          &times;
-        </button>
-      </div>
-
-      <div class="flex items-center justify-between text-xs text-theme-secondary mb-2.5">
-        <span>Tekan <strong>Spasi</strong> atau <strong>Ketuk</strong> area game untuk melompat</span>
-        <div class="font-unbounded text-[11px]">
-          <span>SKOR: <strong id="gameScoreDisplay" class="text-theme-primary">0</strong></span>
-          <span class="ml-3">HI: <strong id="gameBestDisplay" class="text-blue-600 dark:text-cyan-400">0</strong></span>
-        </div>
-      </div>
-
-      <div id="gameCanvasBox"
-        class="w-full h-44 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#090B0E] overflow-hidden relative cursor-pointer select-none">
-        <canvas id="gameCanvas" class="w-full h-full block"></canvas>
-      </div>
-
-      <div class="mt-4 flex items-center justify-between gap-3">
-        <span id="gameStatusLabel" class="text-xs text-theme-secondary">Siap berlari melintasi ekosistem?</span>
-        <button type="button" id="startGameBtn"
-          class="px-5 py-2 rounded-full bg-gradient-to-r from-[#1533D6] to-[#10E3CE] font-unbounded text-xs font-bold text-white hover:opacity-95 transition-opacity">
-          Mulai
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase Compat SDKs (Supports live Google Auth when __FIREBASE_CONFIG__ is injected) -->
+  <!-- Firebase Compat SDKs (optional live Google Auth when __FIREBASE_CONFIG__ is configured) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
@@ -1358,771 +940,789 @@
     (function () {
       'use strict';
 
-      /* ---------------------------------------------------------------------
-       * 0. LIGHT & DARK MODE PERSISTENCE & TOGGLE
-       * --------------------------------------------------------------------- */
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const themeSunIcon = document.getElementById('themeSunIcon');
-      const themeMoonIcon = document.getElementById('themeMoonIcon');
+      /* =====================================================================
+         NULL-SAFE DOM HELPERS (ZERO RUNTIME ERRORS)
+         ===================================================================== */
+      const $ = (id) => document.getElementById(id);
+      const on = (id, ev, fn) => {
+        const el = $(id);
+        if (el) el.addEventListener(ev, fn);
+        return el;
+      };
 
-      function applyTheme(mode) {
-        if (mode === 'light') {
-          htmlEl.classList.remove('dark');
-          themeSunIcon.classList.add('hidden');
-          themeMoonIcon.classList.remove('hidden');
-        } else {
-          htmlEl.classList.add('dark');
-          themeSunIcon.classList.remove('hidden');
-          themeMoonIcon.classList.add('hidden');
-        }
-        localStorage.setItem('hans_theme', mode);
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = $('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
       }
 
-      const savedTheme = localStorage.getItem('hans_theme') || 'dark';
-      applyTheme(savedTheme);
+      /* =====================================================================
+         1. THEME TOGGLE (DARK DEFAULT + LIGHT MODE PERSISTED)
+         ===================================================================== */
+      const htmlEl = document.documentElement;
+      function setTheme(mode) {
+        const isLight = mode === 'light';
+        htmlEl.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        htmlEl.classList.toggle('dark', !isLight);
+        if ($('sunIcon')) $('sunIcon').classList.toggle('hidden', isLight);
+        if ($('moonIcon')) $('moonIcon').classList.toggle('hidden', !isLight);
+        try { localStorage.setItem('hanscorp_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+      }
 
-      themeToggleBtn.addEventListener('click', () => {
-        const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
-        applyTheme(nextTheme);
+      const savedTheme = (function () {
+        try { return localStorage.getItem('hanscorp_theme') || 'dark'; } catch (e) { return 'dark'; }
+      })();
+      setTheme(savedTheme);
+
+      on('themeToggleBtn', 'click', () => {
+        setTheme((htmlEl.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
       });
 
-      /* ---------------------------------------------------------------------
-       * 1. DYNAMIC DATA-URI FAVICON FROM PRECISION SQUIRCLE LOGO
-       * --------------------------------------------------------------------- */
-      const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="sq" x1="14%" y1="88%" x2="88%" y2="12%"><stop offset="0%" stop-color="#1432D6"/><stop offset="46%" stop-color="#1964E6"/><stop offset="80%" stop-color="#12B8DC"/><stop offset="100%" stop-color="#10E3CE"/></linearGradient><linearGradient id="hg" x1="60" y1="86" x2="116" y2="138" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FFFFFF"/><stop offset="78%" stop-color="#9EFBF2"/><stop offset="100%" stop-color="#16EAD6"/></linearGradient><linearGradient id="sg" x1="101" y1="58" x2="142" y2="91" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#E8FFFC"/><stop offset="100%" stop-color="#14E8D4"/></linearGradient></defs><path d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z" fill="url(#sq)"/><path d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z" fill="url(#hg)"/><path d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z" fill="url(#sg)"/><path d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z" fill="#16EAD6"/></svg>`;
-      const faviconLink = document.getElementById('dynamicFavicon');
-      if (faviconLink) {
-        faviconLink.href = 'data:image/svg+xml,' + encodeURIComponent(faviconSvg);
-      }
+      /* =====================================================================
+         2. DYNAMIC FAVICON FROM EXACT SQUIRCLE LOGO
+         ===================================================================== */
+      const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="sq" x1="12%" y1="88%" x2="88%" y2="12%"><stop offset="0%" stop-color="#1432D6"/><stop offset="44%" stop-color="#1B66E8"/><stop offset="76%" stop-color="#14B8DC"/><stop offset="100%" stop-color="#10E3CE"/></linearGradient><linearGradient id="hg" x1="58" y1="80" x2="116" y2="142" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#FFFFFF"/><stop offset="80%" stop-color="#A8FDF4"/><stop offset="100%" stop-color="#16EAD6"/></linearGradient><linearGradient id="sg" x1="100" y1="56" x2="142" y2="91" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#E8FFFC"/><stop offset="100%" stop-color="#14E8D4"/></linearGradient></defs><path d="M 100 10 C 162 10, 190 38, 190 100 C 190 162, 162 190, 100 190 C 38 190, 10 162, 10 100 C 10 38, 38 10, 100 10 Z" fill="url(#sq)"/><path d="M 67 56 C 72.5 56, 77 60.5, 77 66 V 95 L 98 83 C 107 78, 116 84, 116 94 V 134 C 116 139.5, 111.5 144, 106 144 C 100.5 144, 96 139.5, 96 134 V 100 L 77 111 V 134 C 77 139.5, 72.5 144, 67 144 C 61.5 144, 57 139.5, 57 134 V 66 C 57 60.5, 61.5 56, 67 56 Z" fill="url(#hg)"/><path d="M 107 56 C 111 56, 114 58, 117 60.5 L 139 78.5 C 143 82, 143 88, 139 91 C 136 93, 132 93, 129 91 L 101 72 C 97 69, 96 63, 99.5 59 C 101.5 57, 104 56, 107 56 Z" fill="url(#sg)"/><path d="M 121 98 C 121 94.8, 124.5 93, 127.2 94.8 L 140.5 104.2 C 142.8 105.8, 142.8 109.2, 140.5 110.8 L 127.2 120.2 C 124.5 122, 121 120.2, 121 117 Z" fill="#16EAD6"/></svg>`;
+      if ($('dynamicFavicon')) $('dynamicFavicon').href = 'data:image/svg+xml,' + encodeURIComponent(faviconSvg);
 
-      /* ---------------------------------------------------------------------
-       * 2. ECOSYSTEM DATA REGISTRY (7 PILLARS)
-       * --------------------------------------------------------------------- */
-      const ECOSYSTEM_ITEMS = [
+      /* =====================================================================
+         3. THE 8 OFFICIAL ECOSYSTEM PANELS (EXACT LINKS, TINTS & HOVER COPY)
+         ===================================================================== */
+      const ECOSYSTEM_UNITS = [
         {
           id: 'toco',
-          title: 'TOCO STORE',
-          subtitle: 'toco.id/hans-agent-ai',
-          badge: 'OFFICIAL STORE',
-          badgeColor: 'bg-purple-500/20 text-purple-300',
+          name: 'TOCO STORE',
+          badge: 'SHOP',
+          badgeClass: '',
+          subtag: '',
+          tint: 'linear-gradient(180deg, rgba(59, 30, 112, 0.72) 0%, rgba(39, 17, 79, 0.88) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #4C1D95 0%, #1E1038 100%)',
+          photo: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
           url: 'https://toco.id/id/store/hans-agent-ai',
-          comingSoon: false,
-          keywords: ['toko', 'online', 'toco', 'store', 'belanja', 'produk', 'digital']
+          domain: 'https://toco.id/id/store/hans-agent-ai',
+          desc: "Toko online resmi Han's Corp yang menghadirkan produk digital, perlengkapan produktivitas, dan solusi pilihan untuk kebutuhan harian maupun bisnis Anda.",
+          keywords: ['toko', 'toco', 'store', 'shop', 'online', 'belanja']
         },
         {
           id: 'prudential',
-          title: 'PRUDENTIAL',
-          subtitle: 'Life Assurance',
-          badge: 'INSURANCE',
-          badgeColor: 'bg-rose-500/20 text-rose-300',
+          name: 'PRUDENTIAL',
+          badge: '',
+          badgeClass: '',
+          subtag: 'Life Assurance',
+          tint: 'linear-gradient(180deg, rgba(124, 25, 39, 0.72) 0%, rgba(78, 13, 24, 0.88) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #881337 0%, #3B0918 100%)',
+          photo: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80',
           url: 'https://polisku.prudential.co.id/kalkulator/',
-          comingSoon: false,
-          keywords: ['prudential', 'asuransi', 'jiwa', 'kesehatan', 'kalkulator', 'polis', 'proteksi']
+          domain: 'https://polisku.prudential.co.id/kalkulator/',
+          desc: 'Konsultasi proteksi jiwa, kesehatan, dan perencanaan keuangan masa depan bersama agen resmi PT Prudential Life Assurance Indonesia melalui kalkulator premi.',
+          keywords: ['prudential', 'asuransi', 'jiwa', 'kesehatan', 'polis', 'kalkulator']
         },
         {
           id: 'brighton',
-          title: 'BRIGHTON',
-          subtitle: 'Real Estate',
-          badge: 'PROPERTY',
-          badgeColor: 'bg-blue-500/20 text-blue-300',
+          name: 'BRIGHTON',
+          badge: '',
+          badgeClass: '',
+          subtag: 'Real Estate',
+          tint: 'linear-gradient(180deg, rgba(19, 52, 107, 0.72) 0%, rgba(11, 31, 68, 0.88) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #1E3A8A 0%, #0C1A40 100%)',
+          photo: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
           url: 'https://www.brighton.co.id/raihancahtrarizqyprianpratama',
-          comingSoon: false,
-          keywords: ['brighton', 'properti', 'rumah', 'tanah', 'apartemen', 'jual', 'beli', 'sewa']
+          domain: 'https://www.brighton.co.id/raihancahtrarizqyprianpratama',
+          desc: 'Pendampingan jual, beli, sewa properti, dan konsultasi arsitektur bersama Property Advisor Brighton Real Estate untuk menemukan hunian dan aset investasi terbaik.',
+          keywords: ['brighton', 'properti', 'rumah', 'real estate', 'tanah', 'investasi']
         },
         {
           id: 'generation',
-          title: 'GENERATION ACADEMY',
-          subtitle: 'Edu Generasi',
-          badge: 'EDUCATION',
-          badgeColor: 'bg-indigo-500/20 text-indigo-300',
+          name: 'GENERATION ACADEMY',
+          badge: '',
+          badgeClass: '',
+          subtag: 'Edu Generasi',
+          tint: 'linear-gradient(180deg, rgba(36, 51, 120, 0.74) 0%, rgba(20, 29, 77, 0.90) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #312E81 0%, #14143B 100%)',
+          photo: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
           url: 'https://getwestra.com/studio/generationacademy',
-          comingSoon: false,
-          keywords: ['generation', 'academy', 'edu', 'generasi', 'westra', 'bimbel', 'les', 'privat', 'utbk', 'matematika']
+          domain: 'https://getwestra.com/studio/generationacademy',
+          desc: 'Lembaga bimbingan belajar privat dan online jenjang SD hingga SMA untuk penguasaan Matematika, Fisika, Coding, serta persiapan intensif OSN dan UTBK/SNBT.',
+          keywords: ['generation', 'academy', 'bimbel', 'les', 'belajar', 'utbk', 'coding']
         },
         {
           id: 'tanur',
-          title: 'TANUR MUTHMAINNAH',
-          subtitle: 'Umroh & Haji',
-          badge: 'PILGRIMAGE',
-          badgeColor: 'bg-emerald-500/20 text-emerald-300',
+          name: 'TANUR MUTHMAINNAH',
+          badge: '',
+          badgeClass: '',
+          subtag: 'Umroh & Haji',
+          tint: 'linear-gradient(180deg, rgba(15, 79, 62, 0.74) 0%, rgba(8, 49, 38, 0.90) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #065F46 0%, #042F24 100%)',
+          photo: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80',
           url: 'https://www.tanurmuthmainnah.com/',
-          comingSoon: false,
-          keywords: ['tanur', 'muthmainnah', 'umroh', 'umrah', 'haji', 'ibadah', 'travel']
+          domain: 'https://www.tanurmuthmainnah.com/',
+          desc: 'Penyelenggara perjalanan ibadah Umroh dan Haji terpercaya dengan pendampingan manasik penuh, layanan transparan, serta fasilitas nyaman menuju Tanah Suci.',
+          keywords: ['tanur', 'muthmainnah', 'umroh', 'haji', 'ibadah', 'travel']
         },
         {
           id: 'exa',
-          title: 'EXA.ID',
-          subtitle: 'SIM EXA.ID',
-          badge: 'DIGITAL & IT',
-          badgeColor: 'bg-teal-500/20 text-teal-300',
+          name: 'EXA.ID',
+          badge: '',
+          badgeClass: '',
+          subtag: 'SIM EXA.ID',
+          tint: 'linear-gradient(180deg, rgba(13, 82, 99, 0.74) 0%, rgba(7, 48, 61, 0.90) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #155E75 0%, #082F3D 100%)',
+          photo: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
           url: 'https://raihancahtra26.github.io/simexaid/',
-          comingSoon: false,
-          keywords: ['exa', 'sim', 'sekolah', 'website', 'it', 'software', 'sistem', 'aplikasi']
+          domain: 'https://raihancahtra26.github.io/simexaid/',
+          desc: 'Digital Agency & IT Solution terpadu untuk pengembangan website, Sistem Informasi Manajemen (SIM) sekolah, pengadaan perangkat keras, dan infrastruktur jaringan.',
+          keywords: ['exa', 'sim', 'website', 'it', 'software', 'sekolah', 'jaringan']
+        },
+        {
+          id: 'karir',
+          name: 'KARIR',
+          badge: 'HIRING',
+          badgeClass: 'panel-badge-hiring',
+          subtag: 'Indokerja',
+          tint: 'linear-gradient(180deg, rgba(17, 74, 67, 0.74) 0%, rgba(9, 44, 40, 0.90) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #115E59 0%, #072F2D 100%)',
+          photo: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+          url: 'https://indokerja.id/companies/hanscorp',
+          domain: 'https://indokerja.id/companies/hanscorp',
+          desc: "Bertumbuh bersama ekosistem Han's Corp. Telusuri lowongan kerja terbaru, peluang magang, dan kolaborasi profesional melalui portal karir resmi Indokerja.",
+          keywords: ['karir', 'kerja', 'lowongan', 'loker', 'hiring', 'indokerja', 'magang']
         },
         {
           id: 'nongkrong',
-          title: 'NONGKRONG ACADEMY',
-          subtitle: 'Community Hub',
+          name: 'NONGKRONG ACADEMY',
           badge: 'COMING SOON',
-          badgeColor: 'bg-amber-500 text-slate-950',
+          badgeClass: 'panel-badge-soon',
+          subtag: '',
+          tint: 'linear-gradient(180deg, rgba(122, 71, 18, 0.74) 0%, rgba(74, 41, 8, 0.90) 100%)',
+          fallbackBg: 'linear-gradient(160deg, #92400E 0%, #451A03 100%)',
+          photo: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
           url: null,
           comingSoon: true,
-          keywords: ['nongkrong', 'academy', 'komunitas', 'community', 'kreator', 'pengusaha', 'cyber']
+          domain: 'Priority Waitlist • Masih Dibuatkan',
+          desc: 'Platform edukasi kewirausahaan dan skill digital mencakup jalur Pengusaha, Konten Kreator, Properti Developer, hingga Cyber Security. Daftar waitlist untuk akses perdana.',
+          keywords: ['nongkrong', 'academy', 'komunitas', 'kreator', 'cyber', 'waitlist']
         }
       ];
 
-      /* ---------------------------------------------------------------------
-       * 3. GOOGLE SIGN-IN & USER PROFILE STATE
-       * --------------------------------------------------------------------- */
-      const googleSignInBtn = document.getElementById('googleSignInBtn');
-      const userProfilePillBtn = document.getElementById('userProfilePillBtn');
-      const userAvatarImg = document.getElementById('userAvatarImg');
-      const userAvatarInitial = document.getElementById('userAvatarInitial');
-      const userDisplayNameShort = document.getElementById('userDisplayNameShort');
-      const userDropdownMenu = document.getElementById('userDropdownMenu');
-      const dropdownAvatarImg = document.getElementById('dropdownAvatarImg');
-      const dropdownAvatarInitial = document.getElementById('dropdownAvatarInitial');
-      const dropdownUserName = document.getElementById('dropdownUserName');
-      const dropdownUserEmail = document.getElementById('dropdownUserEmail');
-      const dropdownWaitlistBadge = document.getElementById('dropdownWaitlistBadge');
-      const dropdownRunnerBadge = document.getElementById('dropdownRunnerBadge');
-      const googleSignOutBtn = document.getElementById('googleSignOutBtn');
+      /* =====================================================================
+         4. RENDER 8 FULL-WIDTH VERTICAL PANELS + TOUCH & HOVER INTERACTIONS
+         ===================================================================== */
+      const stripEl = $('ecosystemStrip');
+      const previewChip = $('domainPreviewChip');
 
-      const googleLoginModal = document.getElementById('googleLoginModal');
-      const closeGoogleLoginModalBtn = document.getElementById('closeGoogleLoginModalBtn');
-      const quickGoogleSignInForm = document.getElementById('quickGoogleSignInForm');
+      function renderEcosystemPanels() {
+        if (!stripEl) return;
+        stripEl.innerHTML = '';
 
+        ECOSYSTEM_UNITS.forEach((unit) => {
+          const el = unit.comingSoon ? document.createElement('button') : document.createElement('a');
+          el.className = 'zenius-panel';
+          el.setAttribute('data-unit-id', unit.id);
+
+          if (unit.comingSoon) {
+            el.type = 'button';
+          } else {
+            el.href = unit.url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+          }
+
+          el.innerHTML = `
+            <div class="panel-bg-photo" style="background-image: url('${unit.photo}'), ${unit.fallbackBg};"></div>
+            <div class="panel-tint" style="background: ${unit.tint};"></div>
+            <div class="panel-hover-veil"></div>
+
+            <div class="panel-body">
+              <div class="panel-header-group">
+                ${unit.badge ? `<span class="panel-badge ${unit.badgeClass}">${unit.badge}</span>` : ''}
+                <h2 class="panel-title">${unit.name}</h2>
+                ${unit.subtag ? `<span class="panel-subtag">${unit.subtag}</span>` : ''}
+              </div>
+              <p class="panel-desc">${unit.desc}</p>
+            </div>
+
+            <div class="panel-footer-bar">
+              <span class="learn-circle" aria-hidden="true">
+                <svg class="learn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+              <span class="learn-label">${unit.comingSoon ? 'Join Waitlist' : 'Learn more'}</span>
+            </div>
+          `;
+
+          // Desktop subtle bottom-left domain preview
+          el.addEventListener('mouseenter', () => {
+            if (previewChip) {
+              previewChip.textContent = unit.domain;
+              previewChip.classList.add('visible');
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            if (previewChip) previewChip.classList.remove('visible');
+          });
+
+          // Mobile / touch: first tap expands & reveals explanation, second tap opens destination
+          el.addEventListener('click', (e) => {
+            const isTouchLayout = window.innerWidth <= 1024;
+            if (isTouchLayout && !el.classList.contains('is-active')) {
+              e.preventDefault();
+              stripEl.querySelectorAll('.zenius-panel.is-active').forEach((p) => p.classList.remove('is-active'));
+              el.classList.add('is-active');
+              return;
+            }
+            if (unit.comingSoon) {
+              e.preventDefault();
+              openWaitlistModal();
+            }
+          });
+
+          stripEl.appendChild(el);
+        });
+      }
+
+      renderEcosystemPanels();
+
+      /* =====================================================================
+         5. MODAL HELPERS & MOBILE DRAWER
+         ===================================================================== */
+      function showModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function hideModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function closeMobileDrawer() {
+        if ($('mobileDrawer')) $('mobileDrawer').classList.add('hidden');
+        if ($('mobileMenuIconOpen')) $('mobileMenuIconOpen').classList.remove('hidden');
+        if ($('mobileMenuIconClose')) $('mobileMenuIconClose').classList.add('hidden');
+        if ($('mobileMenuBtn')) $('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+      }
+
+      on('mobileMenuBtn', 'click', (e) => {
+        e.stopPropagation();
+        const drawer = $('mobileDrawer');
+        if (!drawer) return;
+        const isHidden = drawer.classList.contains('hidden');
+        if (isHidden) {
+          drawer.classList.remove('hidden');
+          if ($('mobileMenuIconOpen')) $('mobileMenuIconOpen').classList.add('hidden');
+          if ($('mobileMenuIconClose')) $('mobileMenuIconClose').classList.remove('hidden');
+          if ($('mobileMenuBtn')) $('mobileMenuBtn').setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileDrawer();
+        }
+      });
+
+      /* =====================================================================
+         6. GOOGLE SIGN-IN (FIREBASE AUTH + ONE-CLICK DEMO FALLBACK)
+         ===================================================================== */
       let currentUser = null;
-      let firebaseAuth = null;
+      let fbAuth = null;
 
       try {
         if (window.firebase && window.__FIREBASE_CONFIG__ && window.__FIREBASE_CONFIG__.apiKey) {
-          if (!firebase.apps.length) {
-            firebase.initializeApp(window.__FIREBASE_CONFIG__);
-          }
-          firebaseAuth = firebase.auth();
-          firebaseAuth.onAuthStateChanged((fbUser) => {
-            if (fbUser) {
-              applySignedInUser({
-                name: fbUser.displayName || 'Google User',
-                email: fbUser.email || '',
-                photoURL: fbUser.photoURL || ''
-              });
-            }
+          if (!firebase.apps.length) firebase.initializeApp(window.__FIREBASE_CONFIG__);
+          fbAuth = firebase.auth();
+          fbAuth.onAuthStateChanged((u) => {
+            if (u) setSignedInUser({ name: u.displayName || 'Google User', email: u.email || '', photoURL: u.photoURL || '' });
           });
         }
       } catch (err) {
-        firebaseAuth = null;
+        fbAuth = null;
       }
 
-      function syncDropdownCounts() {
-        const wl = JSON.parse(localStorage.getItem('hans_nongkrong_waitlist') || '[]');
-        const hi = parseInt(localStorage.getItem('hans_ai_runner_hi') || '0', 10);
-        dropdownWaitlistBadge.textContent = String(wl.length);
-        dropdownRunnerBadge.textContent = String(hi);
+      function getWaitlistEntries() {
+        try { return JSON.parse(localStorage.getItem('hanscorp_waitlist') || '[]'); } catch (e) { return []; }
+      }
+      function getRunnerBest() {
+        try { return parseInt(localStorage.getItem('hanscorp_runner_best') || '0', 10) || 0; } catch (e) { return 0; }
       }
 
-      function autofillUserFields() {
+      function refreshAccountStats() {
+        if ($('modalWaitlistCount')) $('modalWaitlistCount').textContent = String(getWaitlistEntries().length);
+        if ($('modalRunnerBest')) $('modalRunnerBest').textContent = String(getRunnerBest());
+      }
+
+      function autofillForms() {
         if (!currentUser) return;
-        const wlName = document.getElementById('wlNameInput');
-        const wlEmail = document.getElementById('wlEmailInput');
-        const contactName = document.getElementById('contactNameInput');
-        if (wlName && !wlName.value) wlName.value = currentUser.name;
-        if (wlEmail && !wlEmail.value && currentUser.email) wlEmail.value = currentUser.email;
-        if (contactName && !contactName.value) contactName.value = currentUser.name;
+        [['wlName', currentUser.name], ['wlEmail', currentUser.email], ['ctName', currentUser.name], ['ctEmail', currentUser.email]].forEach(([id, val]) => {
+          const el = $(id);
+          if (el && !el.value && val) el.value = val;
+        });
       }
 
-      function applySignedInUser(user) {
+      function setSignedInUser(user) {
         currentUser = user;
-        localStorage.setItem('hans_agent_user', JSON.stringify(user));
-
-        googleSignInBtn.classList.add('hidden');
-        userProfilePillBtn.classList.remove('hidden');
-        userProfilePillBtn.classList.add('flex');
+        try { localStorage.setItem('hanscorp_user', JSON.stringify(user)); } catch (e) {}
 
         const firstName = (user.name || 'User').trim().split(' ')[0];
         const initial = (user.name || 'H').trim().charAt(0).toUpperCase();
 
-        userDisplayNameShort.textContent = firstName;
-        dropdownUserName.textContent = user.name || 'Google User';
-        dropdownUserEmail.textContent = user.email || 'user@gmail.com';
+        if ($('authGoogleIcon')) $('authGoogleIcon').classList.add('hidden');
+        if ($('authAvatarWrap')) { $('authAvatarWrap').classList.remove('hidden'); $('authAvatarWrap').classList.add('flex'); }
+        if ($('authBtnLabel')) $('authBtnLabel').textContent = firstName;
 
         if (user.photoURL) {
-          userAvatarImg.src = user.photoURL;
-          userAvatarImg.classList.remove('hidden');
-          userAvatarInitial.classList.add('hidden');
-          dropdownAvatarImg.src = user.photoURL;
-          dropdownAvatarImg.classList.remove('hidden');
-          dropdownAvatarInitial.classList.add('hidden');
+          if ($('authAvatarImg')) { $('authAvatarImg').src = user.photoURL; $('authAvatarImg').classList.remove('hidden'); }
+          if ($('authAvatarInitial')) $('authAvatarInitial').classList.add('hidden');
+          if ($('modalAvatarImg')) { $('modalAvatarImg').src = user.photoURL; $('modalAvatarImg').classList.remove('hidden'); }
+          if ($('modalAvatarInitial')) $('modalAvatarInitial').classList.add('hidden');
         } else {
-          userAvatarImg.classList.add('hidden');
-          userAvatarInitial.textContent = initial;
-          userAvatarInitial.classList.remove('hidden');
-          dropdownAvatarImg.classList.add('hidden');
-          dropdownAvatarInitial.textContent = initial;
-          dropdownAvatarInitial.classList.remove('hidden');
+          if ($('authAvatarImg')) $('authAvatarImg').classList.add('hidden');
+          if ($('authAvatarInitial')) { $('authAvatarInitial').textContent = initial; $('authAvatarInitial').classList.remove('hidden'); }
+          if ($('modalAvatarImg')) $('modalAvatarImg').classList.add('hidden');
+          if ($('modalAvatarInitial')) { $('modalAvatarInitial').textContent = initial; $('modalAvatarInitial').classList.remove('hidden'); }
         }
 
-        syncDropdownCounts();
-        autofillUserFields();
+        if ($('modalUserName')) $('modalUserName').textContent = user.name || 'User';
+        if ($('modalUserEmail')) $('modalUserEmail').textContent = user.email || '';
+        if ($('accountSignedOutView')) $('accountSignedOutView').classList.add('hidden');
+        if ($('accountSignedInView')) $('accountSignedInView').classList.remove('hidden');
+
+        refreshAccountStats();
+        autofillForms();
       }
 
-      function signOutUser() {
+      function clearSignedInUser() {
         currentUser = null;
-        localStorage.removeItem('hans_agent_user');
-        userDropdownMenu.classList.add('hidden');
-        userProfilePillBtn.classList.add('hidden');
-        userProfilePillBtn.classList.remove('flex');
-        googleSignInBtn.classList.remove('hidden');
+        try { localStorage.removeItem('hanscorp_user'); } catch (e) {}
+        if ($('authGoogleIcon')) $('authGoogleIcon').classList.remove('hidden');
+        if ($('authAvatarWrap')) { $('authAvatarWrap').classList.add('hidden'); $('authAvatarWrap').classList.remove('flex'); }
+        if ($('authBtnLabel')) $('authBtnLabel').textContent = 'Sign in';
+        if ($('accountSignedOutView')) $('accountSignedOutView').classList.remove('hidden');
+        if ($('accountSignedInView')) $('accountSignedInView').classList.add('hidden');
       }
 
-      const savedUser = localStorage.getItem('hans_agent_user');
-      if (savedUser) {
-        try {
-          applySignedInUser(JSON.parse(savedUser));
-        } catch (e) {
-          localStorage.removeItem('hans_agent_user');
-        }
-      }
-      syncDropdownCounts();
+      try {
+        const stored = localStorage.getItem('hanscorp_user');
+        if (stored) setSignedInUser(JSON.parse(stored));
+      } catch (e) {}
 
-      googleSignInBtn.addEventListener('click', async () => {
-        if (firebaseAuth) {
+      on('authTriggerBtn', 'click', () => { refreshAccountStats(); showModal('accountModal'); });
+      on('closeAccountBtn', 'click', () => hideModal('accountModal'));
+      on('accountModal', 'click', (e) => { if (e.target === $('accountModal')) hideModal('accountModal'); });
+
+      on('firebaseGoogleBtn', 'click', async () => {
+        if (fbAuth) {
           try {
-            const provider = new firebase.auth.GoogleAuthProvider();
-            const res = await firebaseAuth.signInWithPopup(provider);
+            const res = await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
             if (res && res.user) {
-              applySignedInUser({
-                name: res.user.displayName || 'Google User',
-                email: res.user.email || '',
-                photoURL: res.user.photoURL || ''
-              });
+              setSignedInUser({ name: res.user.displayName || 'Google User', email: res.user.email || '', photoURL: res.user.photoURL || '' });
+              hideModal('accountModal');
+              showToast('Berhasil masuk dengan akun Google.');
               return;
             }
-          } catch (e) {
-            // Fallback to built-in Google quick-login modal
-          }
+          } catch (e) {}
         }
-        googleLoginModal.classList.remove('hidden');
-        googleLoginModal.classList.add('flex');
-        setTimeout(() => document.getElementById('googleMockName').focus(), 40);
+        setSignedInUser({ name: 'Han Guest', email: 'guest@hanscorp.id', photoURL: '' });
+        hideModal('accountModal');
+        showToast('Masuk menggunakan akun pratinjau Google.');
       });
 
-      closeGoogleLoginModalBtn.addEventListener('click', () => {
-        googleLoginModal.classList.add('hidden');
-        googleLoginModal.classList.remove('flex');
+      on('quickPreviewGoogleBtn', 'click', () => {
+        setSignedInUser({ name: 'Han Guest', email: 'guest@hanscorp.id', photoURL: '' });
+        hideModal('accountModal');
+        showToast('Masuk dengan One-Click Demo Account.');
       });
 
-      googleLoginModal.addEventListener('click', (e) => {
-        if (e.target === googleLoginModal) {
-          googleLoginModal.classList.add('hidden');
-          googleLoginModal.classList.remove('flex');
-        }
+      on('signOutBtn', 'click', async () => {
+        if (fbAuth) { try { await fbAuth.signOut(); } catch (e) {} }
+        clearSignedInUser();
+        hideModal('accountModal');
+        showToast('Anda telah keluar dari akun.');
       });
 
-      quickGoogleSignInForm.addEventListener('submit', (e) => {
+      /* =====================================================================
+         7. PRIORITY WAITLIST, ABOUT US & CONTACT US MODALS
+         ===================================================================== */
+      function openWaitlistModal() {
+        closeMobileDrawer();
+        if ($('waitlistForm')) $('waitlistForm').classList.remove('hidden');
+        if ($('waitlistSuccess')) $('waitlistSuccess').classList.add('hidden');
+        autofillForms();
+        showModal('waitlistModal');
+      }
+
+      on('closeWaitlistBtn', 'click', () => hideModal('waitlistModal'));
+      on('waitlistDoneBtn', 'click', () => hideModal('waitlistModal'));
+      on('waitlistModal', 'click', (e) => { if (e.target === $('waitlistModal')) hideModal('waitlistModal'); });
+
+      on('waitlistForm', 'submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('googleMockName').value.trim();
-        const email = document.getElementById('googleMockEmail').value.trim();
-        if (!name || !email) return;
-        applySignedInUser({ name, email, photoURL: '' });
-        googleLoginModal.classList.add('hidden');
-        googleLoginModal.classList.remove('flex');
+        const name = $('wlName') ? $('wlName').value.trim() : '';
+        const email = $('wlEmail') ? $('wlEmail').value.trim() : '';
+        const wa = $('wlWhatsapp') ? $('wlWhatsapp').value.trim() : '';
+        const track = $('wlTrack') ? $('wlTrack').value : '';
+        if (!name || !email || !wa) return;
+
+        const list = getWaitlistEntries();
+        list.push({ name, email, wa, track, at: new Date().toISOString() });
+        try { localStorage.setItem('hanscorp_waitlist', JSON.stringify(list)); } catch (err) {}
+        refreshAccountStats();
+
+        const msg = `Halo Han's Corp, saya ${name} (${email} / WA: ${wa}) mendaftar Priority Waitlist Nongkrong Academy — Jalur: ${track}.`;
+        if ($('waitlistWaBtn')) $('waitlistWaBtn').href = `https://wa.me/6285729637865?text=${encodeURIComponent(msg)}`;
+        if ($('waitlistForm')) { $('waitlistForm').reset(); $('waitlistForm').classList.add('hidden'); }
+        if ($('waitlistSuccess')) $('waitlistSuccess').classList.remove('hidden');
+        showToast('Pendaftaran Waitlist Nongkrong Academy tersimpan!');
       });
 
-      userProfilePillBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        syncDropdownCounts();
-        userDropdownMenu.classList.toggle('hidden');
+      function openAboutModal() { closeMobileDrawer(); showModal('aboutModal'); }
+      on('navAboutBtn', 'click', openAboutModal);
+      on('mobAboutBtn', 'click', openAboutModal);
+      on('closeAboutBtn', 'click', () => hideModal('aboutModal'));
+      on('aboutModal', 'click', (e) => { if (e.target === $('aboutModal')) hideModal('aboutModal'); });
+      on('aboutToWaitlistBtn', 'click', () => { hideModal('aboutModal'); openWaitlistModal(); });
+      on('aboutToContactBtn', 'click', () => { hideModal('aboutModal'); openContactModal(); });
+
+      function openContactModal(presetTopic, presetVip) {
+        closeMobileDrawer();
+        autofillForms();
+        if (presetTopic && $('ctTopic')) $('ctTopic').value = presetTopic;
+        if (presetVip && $('ctVipCode')) $('ctVipCode').value = presetVip;
+        showModal('contactModal');
+      }
+      on('navContactBtn', 'click', () => openContactModal());
+      on('mobContactBtn', 'click', () => openContactModal());
+      on('closeContactBtn', 'click', () => hideModal('contactModal'));
+      on('contactModal', 'click', (e) => { if (e.target === $('contactModal')) hideModal('contactModal'); });
+
+      on('contactForm', 'submit', (e) => {
+        e.preventDefault();
+        const name = $('ctName') ? $('ctName').value.trim() : '';
+        const email = $('ctEmail') ? $('ctEmail').value.trim() : '';
+        const topic = $('ctTopic') ? $('ctTopic').value : '';
+        const message = $('ctMessage') ? $('ctMessage').value.trim() : '';
+        const vip = $('ctVipCode') ? $('ctVipCode').value.trim().toUpperCase() : '';
+        const vipLine = vip ? `\nKode VIP: ${vip}` : '';
+        const emailLine = email ? ` (${email})` : '';
+        const text = `Halo Han's Corp, saya ${name}${emailLine}.\nUnit: *${topic}*${vipLine}\n\nPesan: ${message}`;
+        window.open(`https://wa.me/6285729637865?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        hideModal('contactModal');
       });
 
-      googleSignOutBtn.addEventListener('click', async () => {
-        if (firebaseAuth) {
-          try { await firebaseAuth.signOut(); } catch (e) { }
-        }
-        signOutUser();
-      });
+      /* =====================================================================
+         8. COMMAND PALETTE (⌘K / CTRL+K) WITH ARROW KEY NAVIGATION
+         ===================================================================== */
+      const cmdInput = $('cmdPaletteInput');
+      const cmdList = $('cmdPaletteList');
+      let cmdItems = [];
+      let cmdSelectedIdx = 0;
 
-      /* ---------------------------------------------------------------------
-       * 4. SMART AI SEARCH & COMMAND PALETTE MODAL (⌘K / CTRL+K)
-       * --------------------------------------------------------------------- */
-      const searchModal = document.getElementById('searchModal');
-      const openSearchModalBtn = document.getElementById('openSearchModalBtn');
-      const closeSearchModalBtn = document.getElementById('closeSearchModalBtn');
-      const commandSearchInput = document.getElementById('commandSearchInput');
-      const commandSearchResults = document.getElementById('commandSearchResults');
+      const QUICK_ACTIONS = [
+        { title: 'Ganti Mode (Light / Dark)', desc: 'Ubah tema tampilan terang atau gelap', tag: 'THEME', action: () => setTheme((htmlEl.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark') },
+        { title: 'Contact Us (WhatsApp)', desc: 'Konsultasi langsung dengan tim Han\'s Corp', tag: 'CONTACT', action: () => openContactModal() },
+        { title: "Main Han's Corp Runner", desc: 'Mini-game arcade dengan kode VIP HANCORP2026', tag: 'GAME', action: () => openRunnerModal() }
+      ];
 
-      function renderSearchResults(query = '') {
+      function buildCmdItems(query = '') {
         const q = query.trim().toLowerCase();
-        const filtered = q
-          ? ECOSYSTEM_ITEMS.filter(item =>
-            item.title.toLowerCase().includes(q) ||
-            item.subtitle.toLowerCase().includes(q) ||
-            item.keywords.some(k => k.includes(q))
-          )
-          : ECOSYSTEM_ITEMS;
+        const units = ECOSYSTEM_UNITS.filter((u) =>
+          !q || u.name.toLowerCase().includes(q) || u.desc.toLowerCase().includes(q) || u.keywords.some((k) => k.includes(q))
+        ).map((u) => ({
+          title: u.name,
+          desc: u.desc,
+          tag: u.badge || u.subtag || 'PORTAL',
+          action: () => u.comingSoon ? openWaitlistModal() : window.open(u.url, '_blank', 'noopener,noreferrer')
+        }));
 
-        const list = filtered.length ? filtered : ECOSYSTEM_ITEMS;
-        commandSearchResults.innerHTML = '';
+        const actions = QUICK_ACTIONS.filter((a) => !q || a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+        cmdItems = [...units, ...actions];
+        cmdSelectedIdx = 0;
+        renderCmdList();
+      }
 
-        list.forEach(item => {
+      function renderCmdList() {
+        if (!cmdList) return;
+        cmdList.innerHTML = '';
+        cmdItems.forEach((item, idx) => {
           const li = document.createElement('li');
+          const active = idx === cmdSelectedIdx;
           li.innerHTML = `
-            <button type="button"
-              class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors">
+            <button type="button" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors ${active ? 'bg-cyan-500/15' : 'hover:bg-slate-500/10'}">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-unbounded text-xs font-bold text-theme-primary truncate">${item.title}</span>
-                  <span class="font-unbounded text-[9px] font-semibold px-2 py-0.5 rounded-full ${item.badgeColor}">${item.badge}</span>
-                </div>
-                <p class="text-xs text-theme-secondary truncate mt-0.5">${item.subtitle}</p>
+                <p class="font-unbounded text-xs font-bold text-theme-primary truncate">${item.title}</p>
+                <p class="text-xs text-theme-muted truncate mt-0.5">${item.desc}</p>
               </div>
-              <span class="text-xs font-medium text-blue-600 dark:text-cyan-400 shrink-0">
-                ${item.comingSoon ? 'Join Waitlist &rarr;' : 'Open &nearr;'}
-              </span>
+              <span class="font-unbounded text-[9px] font-semibold px-2 py-0.5 rounded-full theme-pill text-theme-muted shrink-0">${item.tag}</span>
             </button>
           `;
           li.querySelector('button').addEventListener('click', () => {
-            closeSearchModal();
-            if (item.comingSoon) {
-              openWaitlistModal();
-            } else {
-              window.open(item.url, '_blank', 'noopener,noreferrer');
-            }
+            hideModal('cmdPaletteModal');
+            item.action();
           });
-          commandSearchResults.appendChild(li);
+          cmdList.appendChild(li);
         });
       }
 
-      function openSearchModal() {
-        searchModal.classList.remove('hidden');
-        searchModal.classList.add('flex');
-        commandSearchInput.value = '';
-        renderSearchResults('');
-        setTimeout(() => commandSearchInput.focus(), 30);
-      }
-
-      function closeSearchModal() {
-        searchModal.classList.add('hidden');
-        searchModal.classList.remove('flex');
-      }
-
-      openSearchModalBtn.addEventListener('click', openSearchModal);
-      closeSearchModalBtn.addEventListener('click', closeSearchModal);
-      searchModal.addEventListener('click', (e) => {
-        if (e.target === searchModal) closeSearchModal();
-      });
-      commandSearchInput.addEventListener('input', () => {
-        renderSearchResults(commandSearchInput.value);
-      });
-
-      /* ---------------------------------------------------------------------
-       * 5. NONGKRONG ACADEMY PRIORITY WAITLIST MODAL
-       * --------------------------------------------------------------------- */
-      const waitlistModal = document.getElementById('waitlistModal');
-      const nongkrongPanelBtn = document.getElementById('nongkrongPanelBtn');
-      const closeWaitlistModalBtn = document.getElementById('closeWaitlistModalBtn');
-      const waitlistForm = document.getElementById('waitlistForm');
-      const waitlistSuccessBox = document.getElementById('waitlistSuccessBox');
-      const waitlistWaLink = document.getElementById('waitlistWaLink');
-      const waitlistDoneCloseBtn = document.getElementById('waitlistDoneCloseBtn');
-      const dropdownOpenWaitlistBtn = document.getElementById('dropdownOpenWaitlistBtn');
-
-      function openWaitlistModal() {
-        userDropdownMenu.classList.add('hidden');
-        waitlistForm.classList.remove('hidden');
-        waitlistSuccessBox.classList.add('hidden');
-        autofillUserFields();
-        waitlistModal.classList.remove('hidden');
-        waitlistModal.classList.add('flex');
-      }
-
-      function closeWaitlistModal() {
-        waitlistModal.classList.add('hidden');
-        waitlistModal.classList.remove('flex');
-      }
-
-      nongkrongPanelBtn.addEventListener('click', openWaitlistModal);
-      dropdownOpenWaitlistBtn.addEventListener('click', openWaitlistModal);
-      closeWaitlistModalBtn.addEventListener('click', closeWaitlistModal);
-      waitlistDoneCloseBtn.addEventListener('click', closeWaitlistModal);
-      waitlistModal.addEventListener('click', (e) => {
-        if (e.target === waitlistModal) closeWaitlistModal();
-      });
-
-      waitlistForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('wlNameInput').value.trim();
-        const email = document.getElementById('wlEmailInput').value.trim();
-        const whatsapp = document.getElementById('wlWhatsappInput').value.trim();
-        const track = document.getElementById('wlTrackSelect').value;
-
-        if (!name || !email || !whatsapp) return;
-
-        const existing = JSON.parse(localStorage.getItem('hans_nongkrong_waitlist') || '[]');
-        existing.push({
-          name,
-          email,
-          whatsapp,
-          track,
-          createdAt: new Date().toISOString()
-        });
-        localStorage.setItem('hans_nongkrong_waitlist', JSON.stringify(existing));
-        syncDropdownCounts();
-
-        const waText = `Halo Kak Raihan, saya ${name} (${email} / WA: ${whatsapp}) mendaftar Priority Waitlist Nongkrong Academy — Track: ${track}.`;
-        waitlistWaLink.href = `https://wa.me/6285729637865?text=${encodeURIComponent(waText)}`;
-
-        waitlistForm.reset();
-        waitlistForm.classList.add('hidden');
-        waitlistSuccessBox.classList.remove('hidden');
-      });
-
-      /* ---------------------------------------------------------------------
-       * 6. MOBILE MENU DRAWER, ABOUT US & CONTACT US (WHATSAPP) MODALS
-       * --------------------------------------------------------------------- */
-      const mobileMenuToggleBtn = document.getElementById('mobileMenuToggleBtn');
-      const mobileMenuOpenIcon = document.getElementById('mobileMenuOpenIcon');
-      const mobileMenuCloseIcon = document.getElementById('mobileMenuCloseIcon');
-      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-      const mobileEcoLink = document.getElementById('mobileEcoLink');
-
-      function closeMobileDrawer() {
-        mobileNavDrawer.classList.add('hidden');
-        mobileMenuOpenIcon.classList.remove('hidden');
-        mobileMenuCloseIcon.classList.add('hidden');
-        mobileMenuToggleBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      mobileMenuToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isHidden = mobileNavDrawer.classList.contains('hidden');
-        if (isHidden) {
-          mobileNavDrawer.classList.remove('hidden');
-          mobileMenuOpenIcon.classList.add('hidden');
-          mobileMenuCloseIcon.classList.remove('hidden');
-          mobileMenuToggleBtn.setAttribute('aria-expanded', 'true');
-        } else {
-          closeMobileDrawer();
+      function openCmdPalette() {
+        closeMobileDrawer();
+        showModal('cmdPaletteModal');
+        if (cmdInput) {
+          cmdInput.value = '';
+          buildCmdItems('');
+          setTimeout(() => cmdInput.focus(), 30);
         }
-      });
-
-      mobileEcoLink.addEventListener('click', closeMobileDrawer);
-
-      const aboutModal = document.getElementById('aboutModal');
-      const navAboutBtn = document.getElementById('navAboutBtn');
-      const mobileAboutBtn = document.getElementById('mobileAboutBtn');
-      const closeAboutModalBtn = document.getElementById('closeAboutModalBtn');
-      const aboutToContactBtn = document.getElementById('aboutToContactBtn');
-
-      function openAboutModal() {
-        closeMobileDrawer();
-        aboutModal.classList.remove('hidden');
-        aboutModal.classList.add('flex');
-      }
-      function closeAboutModal() {
-        aboutModal.classList.add('hidden');
-        aboutModal.classList.remove('flex');
       }
 
-      navAboutBtn.addEventListener('click', openAboutModal);
-      mobileAboutBtn.addEventListener('click', openAboutModal);
-      closeAboutModalBtn.addEventListener('click', closeAboutModal);
-      aboutModal.addEventListener('click', (e) => {
-        if (e.target === aboutModal) closeAboutModal();
-      });
+      on('openCmdPaletteBtn', 'click', openCmdPalette);
+      on('closeCmdPaletteBtn', 'click', () => hideModal('cmdPaletteModal'));
+      on('cmdPaletteModal', 'click', (e) => { if (e.target === $('cmdPaletteModal')) hideModal('cmdPaletteModal'); });
 
-      const contactModal = document.getElementById('contactModal');
-      const navContactBtn = document.getElementById('navContactBtn');
-      const mobileContactBtn = document.getElementById('mobileContactBtn');
-      const closeContactModalBtn = document.getElementById('closeContactModalBtn');
-      const contactWaForm = document.getElementById('contactWaForm');
-
-      function openContactModal() {
-        closeMobileDrawer();
-        autofillUserFields();
-        contactModal.classList.remove('hidden');
-        contactModal.classList.add('flex');
+      if (cmdInput) {
+        cmdInput.addEventListener('input', () => buildCmdItems(cmdInput.value));
+        cmdInput.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, cmdItems.length);
+            renderCmdList();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdItems.length) % Math.max(1, cmdItems.length);
+            renderCmdList();
+          } else if (e.key === 'Enter' && cmdItems[cmdSelectedIdx]) {
+            e.preventDefault();
+            const chosen = cmdItems[cmdSelectedIdx];
+            hideModal('cmdPaletteModal');
+            chosen.action();
+          }
+        });
       }
-      function closeContactModal() {
-        contactModal.classList.add('hidden');
-        contactModal.classList.remove('flex');
+
+      /* =====================================================================
+         9. OPTIONAL MINI-GAME ("HAN'S CORP RUNNER") WITH WEB AUDIO SFX
+         ===================================================================== */
+      let audioCtx = null;
+      function playTone(freq, dur, type = 'sine', vol = 0.08) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
       }
 
-      navContactBtn.addEventListener('click', openContactModal);
-      mobileContactBtn.addEventListener('click', openContactModal);
-      closeContactModalBtn.addEventListener('click', closeContactModal);
-      aboutToContactBtn.addEventListener('click', () => {
-        closeAboutModal();
-        openContactModal();
-      });
-      contactModal.addEventListener('click', (e) => {
-        if (e.target === contactModal) closeContactModal();
-      });
+      const runnerCanvas = $('runnerCanvas');
+      const runnerBox = $('runnerCanvasBox');
+      const rCtx = runnerCanvas ? runnerCanvas.getContext('2d') : null;
+      let runnerBest = getRunnerBest();
+      if ($('runnerBestText')) $('runnerBestText').textContent = String(runnerBest);
 
-      contactWaForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('contactNameInput').value.trim();
-        const pillar = document.getElementById('contactPillarSelect').value;
-        const inquiry = document.getElementById('contactInquiryInput').value.trim();
-
-        const msg = `Halo Han's Corp (Kak Raihan), saya ${name} ingin berkonsultasi mengenai *${pillar}*.\n\nKebutuhan: ${inquiry}`;
-        window.open(`https://wa.me/6285729637865?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-        closeContactModal();
-      });
-
-      /* ---------------------------------------------------------------------
-       * 7. HAN'S CORP RUNNER MINI-GAME MODAL
-       * --------------------------------------------------------------------- */
-      const runnerModal = document.getElementById('runnerModal');
-      const openRunnerFooterBtn = document.getElementById('openRunnerFooterBtn');
-      const dropdownOpenRunnerBtn = document.getElementById('dropdownOpenRunnerBtn');
-      const closeRunnerModalBtn = document.getElementById('closeRunnerModalBtn');
-      const startGameBtn = document.getElementById('startGameBtn');
-      const gameCanvasBox = document.getElementById('gameCanvasBox');
-      const gameCanvas = document.getElementById('gameCanvas');
-      const gCtx = gameCanvas.getContext('2d');
-      const gameScoreDisplay = document.getElementById('gameScoreDisplay');
-      const gameBestDisplay = document.getElementById('gameBestDisplay');
-      const gameStatusLabel = document.getElementById('gameStatusLabel');
-
-      let bestScore = parseInt(localStorage.getItem('hans_ai_runner_hi') || '0', 10);
-      gameBestDisplay.textContent = String(bestScore);
-
-      let gameState = {
+      let runner = {
         running: false,
         score: 0,
-        speed: 5.5,
+        speed: 5.8,
         rafId: null,
-        spawnCountdown: 0,
-        bot: { x: 46, y: 0, w: 24, h: 24, vy: 0, grounded: true },
-        blocks: []
+        spawnTick: 0,
+        bot: { x: 44, y: 0, w: 24, h: 24, vy: 0, grounded: true },
+        obstacles: []
       };
 
-      function resizeGameCanvas() {
-        const rect = gameCanvasBox.getBoundingClientRect();
+      function resizeRunner() {
+        if (!runnerBox || !runnerCanvas || !rCtx) return;
+        const rect = runnerBox.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
-        gameCanvas.width = Math.max(280, Math.floor(rect.width * dpr));
-        gameCanvas.height = Math.max(140, Math.floor(rect.height * dpr));
-        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const floorY = rect.height - 26;
-        if (gameState.bot.grounded) {
-          gameState.bot.y = floorY - gameState.bot.h;
-        }
-        renderGameScene();
+        runnerCanvas.width = Math.max(280, Math.floor(rect.width * dpr));
+        runnerCanvas.height = Math.max(140, Math.floor(rect.height * dpr));
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const floorY = rect.height - 24;
+        if (runner.bot.grounded) runner.bot.y = floorY - runner.bot.h;
+        drawRunner();
       }
 
-      function triggerJump() {
-        if (!gameState.running) {
-          startRunnerSession();
-          return;
-        }
-        if (gameState.bot.grounded) {
-          gameState.bot.vy = -10.8;
-          gameState.bot.grounded = false;
-        }
-      }
+      function drawRunner() {
+        if (!runnerBox || !rCtx) return;
+        const w = runnerBox.clientWidth || 440;
+        const h = runnerBox.clientHeight || 176;
+        const floorY = h - 24;
 
-      function startRunnerSession() {
-        const rect = gameCanvasBox.getBoundingClientRect();
-        const floorY = rect.height - 26;
-        gameState = {
-          running: true,
-          score: 0,
-          speed: 5.6,
-          rafId: null,
-          spawnCountdown: 42,
-          bot: { x: 46, y: floorY - 24, w: 24, h: 24, vy: 0, grounded: true },
-          blocks: []
-        };
-        gameScoreDisplay.textContent = '0';
-        gameStatusLabel.textContent = 'Melaju! Lompati blok rintangan.';
-        startGameBtn.textContent = 'Ulangi';
-        cancelAnimationFrame(gameState.rafId);
-        stepRunnerLoop();
-      }
+        rCtx.clearRect(0, 0, w, h);
+        rCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        rCtx.lineWidth = 2;
+        rCtx.beginPath();
+        rCtx.moveTo(0, floorY);
+        rCtx.lineTo(w, floorY);
+        rCtx.stroke();
 
-      function renderGameScene() {
-        const w = gameCanvasBox.clientWidth || 440;
-        const h = gameCanvasBox.clientHeight || 176;
-        const floorY = h - 26;
+        const b = runner.bot;
+        const g = rCtx.createLinearGradient(b.x, b.y + b.h, b.x + b.w, b.y);
+        g.addColorStop(0, '#1432D6');
+        g.addColorStop(1, '#10E3CE');
+        rCtx.fillStyle = g;
+        rCtx.beginPath();
+        rCtx.roundRect(b.x, b.y, b.w, b.h, 7);
+        rCtx.fill();
 
-        gCtx.clearRect(0, 0, w, h);
+        rCtx.fillStyle = '#FFFFFF';
+        rCtx.fillRect(b.x + b.w - 8, b.y + 6, 4, 4);
 
-        // Floor line
-        gCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        gCtx.lineWidth = 2;
-        gCtx.beginPath();
-        gCtx.moveTo(0, floorY);
-        gCtx.lineTo(w, floorY);
-        gCtx.stroke();
-
-        // Player Squircle Bot
-        const b = gameState.bot;
-        const grad = gCtx.createLinearGradient(b.x, b.y + b.h, b.x + b.w, b.y);
-        grad.addColorStop(0, '#1533D6');
-        grad.addColorStop(1, '#10E3CE');
-        gCtx.fillStyle = grad;
-        gCtx.beginPath();
-        gCtx.roundRect(b.x, b.y, b.w, b.h, 7);
-        gCtx.fill();
-
-        gCtx.fillStyle = '#FFFFFF';
-        gCtx.fillRect(b.x + b.w - 8, b.y + 6, 4, 4);
-
-        // Obstacles
-        gameState.blocks.forEach(blk => {
-          gCtx.fillStyle = '#F59E0B';
-          gCtx.beginPath();
-          gCtx.roundRect(blk.x, blk.y, blk.w, blk.h, 5);
-          gCtx.fill();
+        runner.obstacles.forEach((ob) => {
+          rCtx.fillStyle = '#10B981';
+          rCtx.beginPath();
+          rCtx.roundRect(ob.x, ob.y, ob.w, ob.h, 5);
+          rCtx.fill();
         });
       }
 
-      function stepRunnerLoop() {
-        if (!gameState.running) return;
+      function startRunner() {
+        if (!runnerBox) return;
+        const floorY = (runnerBox.clientHeight || 176) - 24;
+        cancelAnimationFrame(runner.rafId);
+        runner = {
+          running: true,
+          score: 0,
+          speed: 5.8,
+          rafId: null,
+          spawnTick: 40,
+          bot: { x: 44, y: floorY - 24, w: 24, h: 24, vy: 0, grounded: true },
+          obstacles: []
+        };
+        if ($('runnerScoreText')) $('runnerScoreText').textContent = '0';
+        if ($('runnerStatusText')) $('runnerStatusText').textContent = 'Melaju! Capai 150 poin untuk kode VIP.';
+        if ($('startRunnerBtn')) $('startRunnerBtn').textContent = 'Ulangi';
+        if ($('applyVipCodeBtn')) $('applyVipCodeBtn').classList.add('hidden');
+        loopRunner();
+      }
 
-        const w = gameCanvasBox.clientWidth || 440;
-        const h = gameCanvasBox.clientHeight || 176;
-        const floorY = h - 26;
-        const b = gameState.bot;
+      function jumpRunner() {
+        if (!runner.running) { startRunner(); return; }
+        if (runner.bot.grounded) {
+          runner.bot.vy = -10.8;
+          runner.bot.grounded = false;
+          playTone(520, 0.09, 'triangle', 0.07);
+        }
+      }
+
+      function loopRunner() {
+        if (!runner.running || !runnerBox) return;
+        const w = runnerBox.clientWidth || 440;
+        const h = runnerBox.clientHeight || 176;
+        const floorY = h - 24;
+        const b = runner.bot;
 
         b.y += b.vy;
-        if (b.y + b.h < floorY) {
-          b.vy += 0.6;
-          b.grounded = false;
-        } else {
-          b.y = floorY - b.h;
-          b.vy = 0;
-          b.grounded = true;
+        if (b.y + b.h < floorY) { b.vy += 0.6; b.grounded = false; }
+        else { b.y = floorY - b.h; b.vy = 0; b.grounded = true; }
+
+        runner.spawnTick -= 1;
+        if (runner.spawnTick <= 0) {
+          const obH = Math.random() > 0.45 ? 24 : 32;
+          runner.obstacles.push({ x: w + 12, y: floorY - obH, w: 16, h: obH });
+          runner.spawnTick = Math.floor(48 + Math.random() * 44);
         }
 
-        gameState.spawnCountdown -= 1;
-        if (gameState.spawnCountdown <= 0) {
-          const blkH = Math.random() > 0.45 ? 24 : 32;
-          gameState.blocks.push({
-            x: w + 12,
-            y: floorY - blkH,
-            w: 16,
-            h: blkH
-          });
-          gameState.spawnCountdown = Math.floor(52 + Math.random() * 44);
-        }
+        for (let i = runner.obstacles.length - 1; i >= 0; i--) {
+          const ob = runner.obstacles[i];
+          ob.x -= runner.speed;
 
-        for (let i = gameState.blocks.length - 1; i >= 0; i--) {
-          const blk = gameState.blocks[i];
-          blk.x -= gameState.speed;
-
-          if (
-            b.x + 3 < blk.x + blk.w - 2 &&
-            b.x + b.w - 3 > blk.x + 2 &&
-            b.y + 3 < blk.y + blk.h - 2 &&
-            b.y + b.h - 2 > blk.y + 2
-          ) {
-            gameState.running = false;
-            if (gameState.score > bestScore) {
-              bestScore = gameState.score;
-              localStorage.setItem('hans_ai_runner_hi', String(bestScore));
-              gameBestDisplay.textContent = String(bestScore);
-              syncDropdownCounts();
+          if (b.x + 3 < ob.x + ob.w - 2 && b.x + b.w - 3 > ob.x + 2 && b.y + 3 < ob.y + ob.h - 2 && b.y + b.h - 2 > ob.y + 2) {
+            runner.running = false;
+            playTone(180, 0.2, 'sawtooth', 0.07);
+            if (runner.score > runnerBest) {
+              runnerBest = runner.score;
+              try { localStorage.setItem('hanscorp_runner_best', String(runnerBest)); } catch (e) {}
+              if ($('runnerBestText')) $('runnerBestText').textContent = String(runnerBest);
+              refreshAccountStats();
             }
-            const rewardNote = gameState.score >= 100 ? ' Kode VIP: HANCORP2026' : '';
-            gameStatusLabel.textContent = `Game Over! Skor akhir: ${gameState.score}.${rewardNote}`;
-            startGameBtn.textContent = 'Main Lagi';
-            renderGameScene();
+            const unlocked = runner.score >= 150;
+            if ($('runnerStatusText')) {
+              $('runnerStatusText').textContent = unlocked
+                ? `Selamat! Skor ${runner.score} — Kode VIP terbuka: HANCORP2026`
+                : `Game Over! Skor akhir: ${runner.score}. Capai 150 untuk kode VIP.`;
+            }
+            if ($('applyVipCodeBtn')) $('applyVipCodeBtn').classList.toggle('hidden', !unlocked);
+            if ($('startRunnerBtn')) $('startRunnerBtn').textContent = 'Main Lagi';
+            drawRunner();
             return;
           }
 
-          if (blk.x + blk.w < 0) {
-            gameState.blocks.splice(i, 1);
-            gameState.score += 10;
-            gameScoreDisplay.textContent = String(gameState.score);
-            gameState.speed = Math.min(11, 5.6 + gameState.score * 0.008);
+          if (ob.x + ob.w < 0) {
+            runner.obstacles.splice(i, 1);
+            runner.score += 10;
+            if ($('runnerScoreText')) $('runnerScoreText').textContent = String(runner.score);
+            runner.speed = Math.min(11.5, 5.8 + runner.score * 0.008);
+            if (runner.score % 50 === 0) playTone(760, 0.1, 'sine', 0.06);
           }
         }
 
-        renderGameScene();
-        gameState.rafId = requestAnimationFrame(stepRunnerLoop);
+        drawRunner();
+        runner.rafId = requestAnimationFrame(loopRunner);
       }
 
       function openRunnerModal() {
-        userDropdownMenu.classList.add('hidden');
-        runnerModal.classList.remove('hidden');
-        runnerModal.classList.add('flex');
-        setTimeout(resizeGameCanvas, 20);
+        closeMobileDrawer();
+        showModal('runnerModal');
+        setTimeout(resizeRunner, 25);
       }
-
       function closeRunnerModal() {
-        gameState.running = false;
-        cancelAnimationFrame(gameState.rafId);
-        runnerModal.classList.add('hidden');
-        runnerModal.classList.remove('flex');
+        runner.running = false;
+        cancelAnimationFrame(runner.rafId);
+        hideModal('runnerModal');
       }
 
-      openRunnerFooterBtn.addEventListener('click', openRunnerModal);
-      dropdownOpenRunnerBtn.addEventListener('click', openRunnerModal);
-      closeRunnerModalBtn.addEventListener('click', closeRunnerModal);
-      runnerModal.addEventListener('click', (e) => {
-        if (e.target === runnerModal) closeRunnerModal();
-      });
+      on('footerGameBtn', 'click', openRunnerModal);
+      on('closeRunnerBtn', 'click', closeRunnerModal);
+      on('runnerModal', 'click', (e) => { if (e.target === $('runnerModal')) closeRunnerModal(); });
+      on('startRunnerBtn', 'click', startRunner);
+      on('applyVipCodeBtn', 'click', () => { closeRunnerModal(); openContactModal('Karir & Rekrutmen', 'HANCORP2026'); });
+      on('runnerCanvasBox', 'pointerdown', (e) => { e.preventDefault(); jumpRunner(); });
 
-      startGameBtn.addEventListener('click', startRunnerSession);
-      gameCanvasBox.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        triggerJump();
-      });
-
-      /* ---------------------------------------------------------------------
-       * 8. GLOBAL KEYBOARD SHORTCUTS (⌘K / CTRL+K, SPACE, ESC) & OUTSIDE CLICK
-       * --------------------------------------------------------------------- */
+      /* =====================================================================
+         10. GLOBAL KEYBOARD SHORTCUTS & RESIZE HANDLERS
+         ===================================================================== */
       window.addEventListener('keydown', (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          if (searchModal.classList.contains('hidden')) {
-            openSearchModal();
-          } else {
-            closeSearchModal();
-          }
+          const modal = $('cmdPaletteModal');
+          if (modal && modal.classList.contains('hidden')) openCmdPalette();
+          else hideModal('cmdPaletteModal');
         }
-
-        if (e.code === 'Space' && !runnerModal.classList.contains('hidden')) {
+        if (e.code === 'Space' && $('runnerModal') && !$('runnerModal').classList.contains('hidden')) {
           e.preventDefault();
-          triggerJump();
+          jumpRunner();
         }
-
         if (e.key === 'Escape') {
           closeMobileDrawer();
-          closeSearchModal();
-          closeWaitlistModal();
-          closeAboutModal();
-          closeContactModal();
+          hideModal('cmdPaletteModal');
+          hideModal('waitlistModal');
+          hideModal('aboutModal');
+          hideModal('contactModal');
+          hideModal('accountModal');
           closeRunnerModal();
-          googleLoginModal.classList.add('hidden');
-          googleLoginModal.classList.remove('flex');
-          userDropdownMenu.classList.add('hidden');
         }
       });
 
       document.addEventListener('click', (e) => {
-        if (!userDropdownMenu.contains(e.target) && !userProfilePillBtn.contains(e.target)) {
-          userDropdownMenu.classList.add('hidden');
-        }
-        if (!mobileNavDrawer.contains(e.target) && !mobileMenuToggleBtn.contains(e.target)) {
-          closeMobileDrawer();
-        }
+        const drawer = $('mobileDrawer');
+        const btn = $('mobileMenuBtn');
+        if (drawer && btn && !drawer.contains(e.target) && !btn.contains(e.target)) closeMobileDrawer();
       });
 
       window.addEventListener('resize', () => {
-        if (window.innerWidth >= 1024) {
-          closeMobileDrawer();
-        }
-        if (!runnerModal.classList.contains('hidden')) {
-          resizeGameCanvas();
-        }
+        if (window.innerWidth >= 768) closeMobileDrawer();
+        if ($('runnerModal') && !$('runnerModal').classList.contains('hidden')) resizeRunner();
       });
     })();
   </script>
 </body>
-
 </html>
